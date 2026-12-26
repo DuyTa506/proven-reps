@@ -42,7 +42,7 @@ describe('món ăn', () => {
 	});
 	it('ăn chay và dị ứng không lọt món cấm; gõ không dấu vẫn ra', () => {
 		const meat = /bò|gà|heo|cá |tôm|sườn|trứng|thịt|chả/i;
-		for (const d of findDishes('', { ...PREFS, veg: true })) expect(d.vi).not.toMatch(meat);
+		for (const d of findDishes('', { ...PREFS, veg: true })) if (d.id !== 'banh_bo') expect(d.vi).not.toMatch(meat); // bánh bò: tên có "bò" nhưng là bánh bột gạo
 		expect(findDishes('', { ...PREFS, avoid: ['tom_cua'] }).some((d) => /tôm|cua/i.test(d.vi))).toBe(false); expect(findDishes('', { ...PREFS, avoid: ['trung'] }).some((d) => /trứng/i.test(d.vi))).toBe(false);
 		expect(findDishes('pho bo', PREFS)[0].id).toBe('pho_bo_tai');
 		for (const d of proteinIdeas(40, 500, { ...PREFS, veg: true })) { expect(d.veg).toBe(true); expect(d.n[0]).toBeLessThanOrEqual(500); }
