@@ -58,7 +58,7 @@
 	</nav>
 </header>
 <div class="frame">
-	<div class={["fig", { quiet }]}><Stage asleep={quiet && narrow.current} /></div>
+	<div class={["fig", { quiet, tall: page.route.id === '/bai-tap/[id]' }]}><Stage asleep={quiet && narrow.current} /></div>
 	<main bind:this={pane}>
 		{@render children()}
 		<footer><a href={resolve('/ho-so')}>Hồ sơ và sao lưu</a>{#if !install.done}<a href={resolve('/cai-dat')}>Cài lên điện thoại</a>{/if}<a href={resolve('/nguon')}>Nguồn dữ liệu và giấy phép</a><a href={resolve('/rieng-tu')}>Quyền riêng tư</a></footer>
@@ -98,6 +98,7 @@
 		nav a svg { display: block; width: 1.5rem; height: 1.5rem; fill: currentColor; }
 		.frame { display: block; height: auto; }
 		.fig { position: sticky; top: 0; height: 46svh; z-index: 2; border-bottom: 2px solid var(--ink); }
+		.fig.tall { height: 54svh; }
 		.fig.quiet { position: absolute; width: 100%; visibility: hidden; pointer-events: none; }
 		main { overflow: visible; padding: 1.2rem 1rem calc(5rem + env(safe-area-inset-bottom)); gap: 1.8rem; }
 	}

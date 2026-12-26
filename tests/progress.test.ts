@@ -60,6 +60,6 @@ describe('ghi bữa bằng một câu', () => {
 		expect(f('1,5 tô phở gà')).toEqual([['Phở gà', 1.5]]);
 		expect(f('2 cơm')).toEqual([['Cơm trắng', 2]]);
 	});
-	it('món lạ thì nói là chưa có', () => { expect(f('1 pizza, 1 chuối')).toEqual([[null, 1], ['Chuối', 1]]); });
+	it('món lạ thì nói là chưa có', () => { expect(f('1 sushi, 1 chuối')).toEqual([[null, 1], ['Chuối', 1]]); });
 	it('tìm món bình thường không bị hiểu thành cả bữa', () => { for (const q of ['pho bo', 'cơm tấm', 'bún riêu', '2']) expect(looksLikeMeal(q)).toBe(false); });
 });

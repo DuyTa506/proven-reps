@@ -835,5 +835,230 @@
       20,
       0.1
     ]
+  },
+  "167765": {
+    "en": "Watermelon, raw",
+    "n": [
+      30.0,
+      0.61,
+      7.55,
+      0.15
+    ]
+  },
+  "169910": {
+    "en": "Mangos, raw",
+    "n": [
+      60.0,
+      0.82,
+      14.98,
+      0.38
+    ]
+  },
+  "169926": {
+    "en": "Papayas, raw",
+    "n": [
+      43.0,
+      0.47,
+      10.82,
+      0.26
+    ]
+  },
+  "169097": {
+    "en": "Oranges, raw, all commercial varieties",
+    "n": [
+      47.0,
+      0.94,
+      11.75,
+      0.12
+    ]
+  },
+  "171688": {
+    "en": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+    "n": [
+      52.0,
+      0.26,
+      13.81,
+      0.17
+    ]
+  },
+  "173044": {
+    "en": "Guavas, common, raw",
+    "n": [
+      68.0,
+      2.55,
+      14.32,
+      0.95
+    ]
+  },
+  "168746": {
+    "en": "Alcoholic beverage, beer, regular, all",
+    "n": [
+      43.0,
+      0.46,
+      3.55,
+      0.0
+    ]
+  },
+  "169098": {
+    "en": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
+    "n": [
+      45.0,
+      0.7,
+      10.4,
+      0.2
+    ]
+  },
+  "171177": {
+    "en": "Soup, ramen noodle, any flavor, dry",
+    "n": [
+      440.0,
+      10.17,
+      60.26,
+      17.59
+    ]
+  },
+  "173291": {
+    "en": "PIZZA HUT 14\" Cheese Pizza, Pan Crust",
+    "n": [
+      276.0,
+      10.85,
+      32.85,
+      11.25
+    ]
+  },
+  "170693": {
+    "en": "Fast foods, hamburger; single, regular patty; plain",
+    "n": [
+      297.0,
+      16.52,
+      31.5,
+      12.01
+    ]
+  },
+  "169141": {
+    "en": "Beans, snap, green, cooked, boiled, drained, without salt",
+    "n": [
+      35.0,
+      1.89,
+      7.88,
+      0.28
+    ]
+  },
+  "169976": {
+    "en": "Cabbage, cooked, boiled, drained, without salt",
+    "n": [
+      23.0,
+      1.27,
+      5.51,
+      0.06
+    ]
+  },
+  "169967": {
+    "en": "Broccoli, cooked, boiled, drained, without salt",
+    "n": [
+      35.0,
+      2.38,
+      7.18,
+      0.41
+    ]
+  },
+  "171051": {
+    "en": "Chicken, broilers or fryers, meat and skin, cooked, stewed",
+    "n": [
+      219.0,
+      24.68,
+      0.0,
+      12.56
+    ]
+  },
+  "171449": {
+    "en": "Chicken, broilers or fryers, meat and skin, cooked, fried, flour",
+    "n": [
+      269.0,
+      28.56,
+      3.15,
+      14.92
+    ]
+  },
+  "171450": {
+    "en": "Chicken, broilers or fryers, meat and skin, cooked, roasted",
+    "n": [
+      239.0,
+      27.3,
+      0.0,
+      13.6
+    ]
+  },
+  "168727": {
+    "en": "Beef, top sirloin, steak, separable lean and fat, trimmed to 1/8\" fat, all grades, cooked, broiled",
+    "n": [
+      243.0,
+      26.96,
+      0.0,
+      14.23
+    ]
+  },
+  "175177": {
+    "en": "Fish, tilapia, cooked, dry heat",
+    "n": [
+      128.0,
+      26.15,
+      0.0,
+      2.65
+    ]
+  },
+  "172451": {
+    "en": "Tofu, fried",
+    "n": [
+      270.0,
+      18.82,
+      8.86,
+      20.18
+    ]
+  },
+  "172185": {
+    "en": "Egg, whole, cooked, omelet",
+    "n": [
+      154.0,
+      10.57,
+      0.64,
+      11.66
+    ]
+  },
+  "173423": {
+    "en": "Egg, whole, cooked, fried",
+    "n": [
+      196.0,
+      13.61,
+      0.83,
+      14.84
+    ]
+  },
+  "168539": {
+    "en": "Corn, sweet, white, cooked, boiled, drained, without salt",
+    "n": [
+      97.0,
+      3.34,
+      21.71,
+      1.41
+    ]
+  },
+  "167672": {
+    "en": "DENNY'S, french fries",
+    "n": [
+      282.0,
+      3.41,
+      35.2,
+      14.13
+    ]
+  },
+  "2709234": {
+    "en": "Dragon fruit (FNDDS)",
+    "n": [
+      68,
+      0.68,
+      16.24,
+      0.21
+    ]
   }
 }

@@ -140,7 +140,7 @@ export class Viewer {
 	private last = 0;
 	private dirty = true;
 	private tween: { p0: THREE.Vector3; p1: THREE.Vector3; t0: THREE.Vector3; t1: THREE.Vector3; k: number } | null = null;
-	private view = { center: new THREE.Vector3(0, 0.87, 0), h: 1.85, w: 0.9, yaw: 18 };
+	private view = { center: new THREE.Vector3(0, 0.87, 0), h: 1.85, w: 0.9, yaw: 18, top: false };
 	private reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	/** Đang bị ẩn: không vẽ để đỡ tốn pin */
 	idle = false;
@@ -229,6 +229,7 @@ export class Viewer {
 		this.motion = m;
 		this.gear = gear;
 		this.time = 0;
+		this.glide = null;
 		this.effort = m ? 0 : 1;
 		if (!m) this.pose = fullPose();
 		this.buildGear(m, gear, kit);
@@ -244,7 +245,17 @@ export class Viewer {
 		this.updateProps();
 		this.dirty = true;
 	}
-	seek(progress: number) { if (this.motion) { this.time = progress * duration(this.motion); this.tick(0); } }
+	private glide: { from: number; to: number; k: number; s: number; done: () => void } | null = null;
+	/** Trôi tới một mốc rồi dừng, để thấy cử động ở giữa hai mốc */
+	stepTo(progress: number, done: () => void) {
+		if (!this.motion) return;
+		const T = duration(this.motion), from = ((this.time % T) + T) % T;
+		let to = progress * T;
+		if (to < from - 0.01 && from - to > T / 2) to += T; // từ mốc cuối về mốc đầu thì đi tiếp cho hết vòng
+		if (this.reduced || Math.abs(to - from) < 0.02) { this.seek(progress); done(); return; }
+		this.glide = { from, to, k: 0, s: Math.min(1.4, Math.max(0.4, Math.abs(to - from))), done };
+	}
+	seek(progress: number) { this.glide = null; if (this.motion) { this.time = progress * duration(this.motion); this.tick(0); } }
 
 	private place(p: FullPose, anchor: Anchor, y: number) { place(this.skel, p, anchor, y); this.posed = true; }
 
@@ -285,6 +296,7 @@ export class Viewer {
 		this.view.h = size.y + 0.22;
 		this.view.w = Math.abs(size.x * Math.cos(a)) + Math.abs(size.z * Math.sin(a)) + 0.28;
 		this.view.yaw = yaw;
+		this.view.top = false;
 		this.frame(instant);
 	}
 	/** Đưa máy quay tới một cấu trúc */
@@ -302,18 +314,27 @@ export class Viewer {
 		this.view.h = Math.max(0.75, r * 2.6);
 		this.view.w = Math.max(0.55, r * 2);
 		this.view.yaw = back ? 158 : 22;
+		this.view.top = false;
 		this.frame();
 	}
+	private _inset: [number, number] | null = null;
+	/** Số điểm ảnh bị nút che ở mép trên và mép dưới */
+	set inset(v: [number, number] | null) { if (String(v) === String(this._inset)) return; this._inset = v; if (this.motion) this.frame(); }
 	private frame(instant = false) {
 		const f = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)), a = THREE.MathUtils.degToRad(this.view.yaw);
-		const d = Math.max(this.view.h / 2 / f, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * (this.host.clientHeight < 560 ? 1.22 : 1.06) + 0.25;
+		const H = this.host.clientHeight, small = H < 560, [top, bottom] = this._inset ?? [0, 0], free = this._inset ? Math.max(0.3, (H - top - bottom) / H) : 1;
+		const d = this._inset ? Math.max(this.view.h / 2 / f / free, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * 1.02 + 0.1 : Math.max(this.view.h / 2 / f, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * (small ? 1.22 : 1.06) + 0.25;
 		// Chừa chỗ cho thanh điều khiển ở mép dưới
-		const t1 = this.view.center.clone().add(new THREE.Vector3(0, -d * f * (this.host.clientHeight < 560 ? 0.13 : 0.06), 0)), p1 = t1.clone().add(new THREE.Vector3(Math.sin(a) * d, d * 0.1, Math.cos(a) * d));
+		const t1 = this.view.center.clone(), drop = d * f * (this._inset ? (bottom - top) / H : small ? 0.13 : 0.06);
+		if (this.view.top) t1.add(new THREE.Vector3(Math.sin(a) * drop, 0, Math.cos(a) * drop)); else t1.y -= drop;
+		const p1 = t1.clone().add(this.view.top ? new THREE.Vector3(Math.sin(a) * d * 0.09, d, Math.cos(a) * d * 0.09) : new THREE.Vector3(Math.sin(a) * d, d * 0.1, Math.cos(a) * d));
 		if (instant || this.reduced) { this.camera.position.copy(p1); this.controls.target.copy(t1); this.controls.update(); this.dirty = true; }
 		else this.tween = { p0: this.camera.position.clone(), p1, t0: this.controls.target.clone(), t1, k: 0 };
 	}
 	zoom(k: number) { this.tween = null; const t = this.controls.target, d = this.camera.position.clone().sub(t); this.tween = { p0: this.camera.position.clone(), p1: t.clone().add(d.setLength(THREE.MathUtils.clamp(d.length() * k, this.controls.minDistance, this.controls.maxDistance))), t0: t.clone(), t1: t.clone(), k: 0 }; }
-	turn(deg: number) { this.view.yaw += deg; this.frame(); }
+	turn(deg: number) { this.view.yaw += deg; this.view.top = false; this.frame(); }
+	/** Nhìn từ một góc định sẵn, vẫn giữ nguyên thời điểm đang dừng */
+	look(yaw: number, top = false) { const t = this.time; this.fit(yaw, true); this.time = t; this.view.top = top; this.frame(); this.tick(0); }
 
 	// ── Chọn cơ bằng cách vẽ mã cấu trúc ra 1 điểm ảnh ──
 	pick(clientX: number, clientY: number): number {
@@ -413,7 +434,13 @@ export class Viewer {
 		if (this.idle) return;
 		const dt = Math.min(0.05, (now - this.last) / 1000);
 		this.last = now;
-		if (this.playing && this.motion) this.tick(dt);
+		if (this.glide && this.motion) {
+			const g = this.glide;
+			g.k = Math.min(1, g.k + (dt * this.speed) / g.s);
+			this.time = g.from + (g.to - g.from) * g.k;
+			this.tick(0);
+			if (g.k >= 1) { this.glide = null; g.done(); }
+		} else if (this.playing && this.motion) this.tick(dt);
 		if (this.tween) {
 			const w = this.tween;
 			w.k = Math.min(1, w.k + dt / 0.7);

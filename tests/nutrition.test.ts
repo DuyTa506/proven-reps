@@ -33,9 +33,9 @@ describe('mục tiêu ăn', () => {
 });
 describe('món ăn', () => {
 	it('số liệu khớp với đạm, bột, béo và nằm trong khoảng hợp lý', () => {
-		expect(DISHES.length).toBe(173);
+		expect(DISHES.length).toBe(205);
 		for (const d of DISHES) {
-			const [k, p, c, f] = d.n, calc = p * 4 + c * 4 + f * 9;
+			const [k, p, c, f] = d.n, calc = p * 4 + c * 4 + f * 9 + (d.id === 'bia' ? 90 : 0); // bia: phần còn lại là cồn, 7 kcal mỗi gam
 			expect(Math.abs(k - calc), d.id).toBeLessThan(Math.max(25, k * 0.12)); expect(k, d.id).toBeGreaterThan(20); expect(k, d.id).toBeLessThan(1000);
 			for (let i = 0; i < d.options.length; i++) expect(eat(d, 'trua', 1, [i]).n.every((x) => x >= 0), d.id).toBe(true);
 		}

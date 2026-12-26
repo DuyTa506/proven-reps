@@ -1,0 +1,211 @@
+{
+ "scale": 14,
+ "món cũ (72)": {
+  "ảnh": 5180,
+  "top1/3/5": [
+   86.1,
+   94.2,
+   96.2
+  ],
+  "đúng nguyên liệu": 86.3
+ },
+ "món mới (47)": {
+  "ảnh": 832,
+  "top1/3/5": [
+   78.6,
+   90.4,
+   92.9
+  ],
+  "đúng nguyên liệu": 81.0
+ },
+ "mọi món": {
+  "ảnh": 6012,
+  "top1/3/5": [
+   85.1,
+   93.7,
+   95.8
+  ],
+  "đúng nguyên liệu": 85.6
+ },
+ "validation sàn 0.5": {
+  "món thật bị từ chối %": 2.2,
+  "ảnh lạ bị từ chối %": 80.9
+ },
+ "validation sàn 0.6": {
+  "món thật bị từ chối %": 2.7,
+  "ảnh lạ bị từ chối %": 81.2
+ },
+ "validation sàn 0.65": {
+  "món thật bị từ chối %": 3.6,
+  "ảnh lạ bị từ chối %": 82.5
+ },
+ "validation sàn 0.7": {
+  "món thật bị từ chối %": 5.8,
+  "ảnh lạ bị từ chối %": 83.6
+ },
+ "validation sàn 0.75": {
+  "món thật bị từ chối %": 8.6,
+  "ảnh lạ bị từ chối %": 87.1
+ },
+ "test chắc>=0.6, sàn 0.65": {
+  "nói chắc %": 88.6,
+  "chắc và đúng món %": 91.4,
+  "chắc và đúng nguyên liệu %": 92.0,
+  "món thật bị từ chối %": 3.5,
+  "lệch kcal trung bình": 19,
+  "món hiếm chưa học: từ chối, nói chắc %": [
+   54.7,
+   28.0
+  ],
+  "đồ vật lạ: từ chối, nói chắc %": [
+   77.2,
+   12.9
+  ]
+ },
+ "test chắc>=0.7, sàn 0.65": {
+  "nói chắc %": 85.0,
+  "chắc và đúng món %": 92.9,
+  "chắc và đúng nguyên liệu %": 93.5,
+  "món thật bị từ chối %": 3.5,
+  "lệch kcal trung bình": 19,
+  "món hiếm chưa học: từ chối, nói chắc %": [
+   54.7,
+   24.0
+  ],
+  "đồ vật lạ: từ chối, nói chắc %": [
+   77.2,
+   12.3
+  ]
+ },
+ "test chắc>=0.8, sàn 0.65": {
+  "nói chắc %": 80.2,
+  "chắc và đúng món %": 94.4,
+  "chắc và đúng nguyên liệu %": 95.0,
+  "món thật bị từ chối %": 3.5,
+  "lệch kcal trung bình": 20,
+  "món hiếm chưa học: từ chối, nói chắc %": [
+   54.7,
+   12.0
+  ],
+  "đồ vật lạ: từ chối, nói chắc %": [
+   77.2,
+   10.5
+  ]
+ },
+ "yếu nhất": [
+  [
+   10,
+   "uc_ga",
+   10
+  ],
+  [
+   47,
+   "thit_xao",
+   15
+  ],
+  [
+   50,
+   "khoai_lang",
+   16
+  ],
+  [
+   50,
+   "tom_rang",
+   18
+  ],
+  [
+   55,
+   "pizza",
+   20
+  ],
+  [
+   56,
+   "ga_kho",
+   18
+  ],
+  [
+   56,
+   "rau_xao",
+   18
+  ],
+  [
+   60,
+   "bo_xao",
+   20
+  ],
+  [
+   62,
+   "bo-kho",
+   24
+  ],
+  [
+   62,
+   "bun-cha",
+   16
+  ],
+  [
+   64,
+   "banh-da-cua",
+   22
+  ],
+  [
+   64,
+   "chuoi",
+   14
+  ],
+  [
+   64,
+   "sua_chua",
+   11
+  ],
+  [
+   65,
+   "ca_chien",
+   20
+  ],
+  [
+   65,
+   "nui-xao",
+   20
+  ],
+  [
+   67,
+   "ga-chien-nuoc-mam",
+   30
+  ]
+ ],
+ "nhầm nhiều nhất": [
+  "bun-rieu → bun-bo-hue: 16",
+  "banh-canh → hu-tieu: 13",
+  "banh-tet → banh-chung: 10",
+  "bun-bo-hue → pho: 9",
+  "pho → bun-bo-hue: 9",
+  "banh-hoi → bun-thit-nuong: 8",
+  "bun-bo-hue → bun-rieu: 8",
+  "hu-tieu → pho: 8",
+  "pho → banh-canh: 8",
+  "banh-canh → bun-bo-hue: 7",
+  "canh-chua → bun-rieu: 7",
+  "banh-duc → khong_biet: 6",
+  "banh-hoi → bo-la-lot: 6",
+  "bun-bo-hue → banh-canh: 6"
+ ],
+ "ảnh trung-user.jpg": [
+  "sure",
+  "trung_luoc",
+  [
+   [
+    "trung_luoc",
+    0.99
+   ],
+   [
+    "trung-vit-lon",
+    0.58
+   ],
+   [
+    "ca_phe_sua",
+    0.53
+   ]
+  ]
+ ]
+}

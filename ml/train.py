@@ -12,6 +12,31 @@ HELD = ["banh-xeo", "com-tam", "bun-rieu", "goi-cuon", "banh-cuon", "cao-lau"]
 SRC = "https://huggingface.co/datasets/jeandeanny/vn-food-combined-2026/resolve/main/data/"
 PARTS = {"train": 8, "validation": 2, "test": 2}
 DATA = "/v/vn103"
+# Món hiếm gặp trong bữa ăn thường ngày: không nhận nữa, dùng làm ví dụ "không biết"
+RARE = """baba-nau-chuoi-dau nam-pia khau-nhuc tiet-canh thit-trau-gac-bep goi-ca-chich com-lam cha-com kho-quet luon-om-chuoi-dau luon-xao-xa-ot mam-chung mam-tep-chung-thit
+oc-buou-hap oc-huong-xao oc-len-xao-dua cua-hap-bia muc-nhoi-thit kho-muc-nuong cut-lon-xao-me ga-hap-la-chanh banh-cong banh-la banh-tai-heo banh-tom-ho-tay banh-gai banh-giay banh-u banh-can banh-da-lon""".split()
+UNSEEN = ["tiet-canh", "com-lam", "banh-u", "oc-huong-xao", "kho-muc-nuong"]  # món hiếm không cho học, chỉ để chấm
+UNK, K_UNK = "khong_biet", 24
+
+
+def load():
+    """Ghép VN103 (bỏ món hiếm) với ảnh tự gom. Trả {phần: (x, y)} và tên; 'không biết' luôn đứng cuối."""
+    import numpy as np
+    old = {s: np.load(f"{DATA}/{s}.npz") for s in PARTS}; new = {s: np.load(f"/v/new/new-{s}.npz") for s in PARTS}
+    on = [str(n) for n in old["train"]["names"]]; assert not set(RARE + UNSEEN) - set(on)
+    names = [n for n in on if n not in RARE] + sorted(set(new["train"]["y"].tolist()) - {UNK}) + [UNK]; at = {n: i for i, n in enumerate(names)}; D = {}; rng = np.random.default_rng(0)
+    for s in PARTS:
+        y = old[s]["y"]; keep = []
+        for k, n in enumerate(on):
+            j = np.flatnonzero(y == k)
+            if n in RARE:
+                if (n in UNSEEN) != (s == "test"): continue
+                j = rng.permutation(j)[:40 if s == "train" else 15]
+            keep.append(j)
+        keep = np.concatenate(keep); D[s] = (np.concatenate([old[s]["x"][keep], new[s]["x"]]), np.array([at.get(on[k], at[UNK]) for k in y[keep]] + [at[str(n)] for n in new[s]["y"]]), len(keep))
+    return D, names
+
+
 SAME = {"bo-nuong-la-lot": "bo-la-lot"}  # hai thư mục cùng một món
 
 
@@ -61,14 +86,16 @@ def train(tag: str = "full", held: bool = False, t_epochs: int = 6, s_epochs: in
     import numpy as np, timm, torch, torch.nn as nn, torch.nn.functional as F
     torch.manual_seed(0); np.random.seed(0); torch.backends.cudnn.benchmark = True
     dev, t0 = "cuda", time.time()
-    D = {s: np.load(f"{DATA}/{s}.npz") for s in ("train", "validation", "test")}
-    names = [str(n) for n in D["train"]["names"]]
-    X = {s: torch.from_numpy(d["x"]).permute(0, 3, 1, 2).contiguous().to(dev) for s, d in D.items()}
-    Y = {s: torch.from_numpy(d["y"]).to(dev) for s, d in D.items()}
+    D, names = load()
+    X = {s: torch.from_numpy(d[0]).permute(0, 3, 1, 2).contiguous().to(dev) for s, d in D.items()}
+    Y = {s: torch.from_numpy(d[1]).to(dev) for s, d in D.items()}
     out = [names.index(n) for n in HELD] if held else []
     seen = [k for k in range(len(names)) if k not in out]
     remap = torch.full((len(names),), -1, device=dev); remap[seen] = torch.arange(len(seen), device=dev)
     idx = (remap[Y["train"]] >= 0).nonzero()[:, 0]
+    # Món ít ảnh được xem lặp lại (tối đa 3 lần mỗi vòng, mỗi lần cắt và đổi sáng khác nhau)
+    cnt = torch.bincount(remap[Y["train"][idx]], minlength=len(seen)).float(); rep = (150 / cnt).clamp(1, 3).round().long(); idx = idx.repeat_interleave(rep[remap[Y["train"][idx]]])
+    print(f"[{tag}] {len(names)} nhãn, ảnh dạy {len(Y['train'])}, sau khi lặp {len(idx)}, ít nhất {int(cnt.min())} ảnh", flush=True)
     freq = torch.bincount(remap[Y["train"][idx]], minlength=len(seen)).float()
 
     def flat(x): return F.interpolate(x.float() / 255, (224, 224), mode="bilinear", antialias=True, align_corners=False)
@@ -144,7 +171,7 @@ def train(tag: str = "full", held: bool = False, t_epochs: int = 6, s_epochs: in
     R["teacher"] = topk(T.head(tt[m]), remap[te[m]]); R["student_head"] = topk((et @ F.normalize(W, dim=1).detach().T)[m], remap[te[m]])
     small = lambda x: torch.cat([F.normalize(F.interpolate(b.float(), (16, 16), mode="area").flatten(1) - 128, dim=1) for b in x.split(512)])
     near = (small(X["test"]) @ small(X["train"]).T).max(1).values > .985; R["test_near_duplicates"] = int(near.sum()); R["student_head_no_dup"] = topk((et @ F.normalize(W, dim=1).detach().T)[m & ~near], remap[te[m & ~near]])
-    C = cents(er, Y["train"], len(names)); R["student_vectors"] = topk((et @ C.T)[m], te[m])
+    C = cents(er, Y["train"], len(names)); U = kmeans(er[Y["train"] == names.index(UNK)], K_UNK); R["student_vectors"] = topk((et @ C.T)[m], te[m])
     if held:
         for shots in (3, 8, 20):
             acc = []
@@ -155,12 +182,20 @@ def train(tag: str = "full", held: bool = False, t_epochs: int = 6, s_epochs: in
             R[f"new_dish_{shots}_photos"] = {"món mới": np.mean(acc, 0)[:3].round(1).tolist(), "món cũ": np.mean(acc, 0)[3:].round(1).tolist()}
     else:
         pr = (et @ C.T).argmax(1); R["per_dish"] = {n: round(100 * (pr[te == k] == k).float().mean().item()) for k, n in enumerate(names)}
-        R.update(export(ema, X, Y, C, names, flat, topk, tag))
+        R.update(export(ema, X, Y, C, U, names, flat, topk, tag))
     R["seconds"] = round(time.time() - t0); json.dump(R, open(f"/v/{tag}/report.json", "w"), ensure_ascii=False, indent=1); vol.commit()
     return R
 
 
-def export(net, X, Y, C, names, flat, topk, tag):
+def kmeans(e, k):
+    """Ảnh lạ rất khác nhau nên cần nhiều vector mẫu thay vì một"""
+    import torch, torch.nn.functional as F
+    g = torch.Generator(device=e.device).manual_seed(0); c = e[torch.randperm(len(e), generator=g, device=e.device)[:k]]
+    for _ in range(40): a = (e @ c.T).argmax(1); c = torch.stack([F.normalize(e[a == i].mean(0), dim=0) if (a == i).any() else c[i] for i in range(k)])
+    return c
+
+
+def export(net, X, Y, C, U, names, flat, topk, tag):
     """Xuất ONNX thường và bản nén int8, rồi đo lại chính file sẽ đưa vào trình duyệt"""
     import json, os
     import numpy as np, onnxruntime as ort, torch
@@ -177,7 +212,7 @@ def export(net, X, Y, C, names, flat, topk, tag):
     for f in ("food.onnx", "food.int8.onnx"):
         s = ort.InferenceSession(f"{d}/{f}", providers=["CPUExecutionProvider"]); run = lambda x: torch.from_numpy(np.concatenate([s.run(None, {"image": flat(b).cpu().numpy()})[0] for b in x.split(64)]))
         e = run(X["test"]); e = e / e.norm(dim=1, keepdim=True); r[f] = {"MB": round(os.path.getsize(f"{d}/{f}") / 1e6, 2), "top1/3/5": topk(e @ C.cpu().T, Y["test"].cpu())}
-    json.dump({"names": names, "vec": C.cpu().numpy().round(4).tolist()}, open(f"{d}/vectors.json", "w"), ensure_ascii=False)
+    json.dump({"names": names[:-1] + [UNK] * len(U), "vec": torch.cat([C[:-1], U]).cpu().numpy().round(4).tolist()}, open(f"{d}/vectors.json", "w"), ensure_ascii=False)
     return {"files": r}
 
 
@@ -186,7 +221,7 @@ def main(quick: bool = False):
     import json
     print("ảnh:", prepare.remote())
     if quick:
-        print(json.dumps(train.remote("quick", False, 1, 1), ensure_ascii=False)); return
-    jobs = [("vn103", False), ("vn103m", False, 6, 40, "mobilenetv4_conv_medium.e500_r224_in1k")]
+        print(json.dumps(train.remote("quick2", False, 1, 1), ensure_ascii=False)); return
+    jobs = [("v2s", False), ("v2m", False, 6, 40, "mobilenetv4_conv_medium.e500_r224_in1k")]
     for r in train.starmap(jobs):
         print(json.dumps(r, ensure_ascii=False, indent=1), flush=True)
