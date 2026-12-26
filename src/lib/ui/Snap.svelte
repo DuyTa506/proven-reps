@@ -17,17 +17,22 @@
 	let result = $state.raw<Guess>({ kind: 'none' });
 	let fixed = $state.raw<Dish | null>(null);
 	let size = $state(1);
+	/** Ăn mấy phần cỡ đó: nửa tô, hai cái… */
+	let many = $state(1);
+	const MAX = 10;
+	const amount = $derived(size * many);
+	const n1 = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 1 });
 	let turn = 0;
 
 	const hits = $derived(result.kind === 'none' ? [] : result.hits);
 	const dish = $derived(fixed ?? hits[0]?.dish);
 	const sure = $derived(!!fixed || result.kind === 'sure');
 	const base: Macro = $derived(fixed ? fixed.n : result.kind === 'none' ? ZERO : result.n);
-	const now: Macro = $derived(plus(ZERO, base, size));
+	const now: Macro = $derived(plus(ZERO, base, amount));
 	const others = $derived(hits.map((h) => h.dish).filter((d) => d !== dish).slice(0, 4));
 	const clash = $derived(dish && !okFor(dish, prefs) ? dish.allergens.filter((a) => prefs.avoid.includes(a)).map((a) => ALLERGENS[a].toLowerCase()) : []);
 
-	const clear = () => { turn++; if (url) URL.revokeObjectURL(url); url = ''; step = 'idle'; fixed = null; size = 1; };
+	const clear = () => { turn++; if (url) URL.revokeObjectURL(url); url = ''; step = 'idle'; fixed = null; size = many = 1; };
 	$effect(() => () => { if (url) URL.revokeObjectURL(url); });
 	async function take(f: Blob | undefined) {
 		if (!f) return;
@@ -57,7 +62,7 @@
 	$effect(() => () => { gone = true; untrack(stop); });
 	$effect(() => { const { file, live: on } = shot; untrack(() => { if (file) { shot.file = null; void take(file); } else if (on) { shot.live = false; void live(); } }); });
 	const pick = (e: Event & { currentTarget: HTMLInputElement }) => { const f = e.currentTarget.files?.[0]; take(f); e.currentTarget.value = ''; };
-	const save = () => { if (dish) { onsave(fromPhoto(dish, base, meal, size)); clear(); } };
+	const save = () => { if (dish) { onsave(fromPhoto(dish, base, meal, amount)); clear(); } };
 </script>
 
 <div class="snap">
@@ -88,7 +93,9 @@
 					{#if clash.length}<p class="warn">Món này thường có {clash.join(', ')}, thứ bạn không ăn được.</p>{/if}
 				</div>
 				<div class="wide">
-					<div class="picks" role="group" aria-label="Cỡ phần">{#each SIZES as s (s.k)}<button aria-pressed={size === s.k} onclick={() => (size = s.k)}>{s.vi}</button>{/each}</div>
+					<div class="picks sizes" role="group" aria-label="Cỡ phần">{#each SIZES as s (s.k)}<button aria-pressed={size === s.k} onclick={() => (size = s.k)}>{s.vi}<small>{prefs.hideKcal ? `khoảng ${near(dish.g * s.k)} g` : `${near(base[0] * s.k)} kcal`}</small></button>{/each}</div>
+					<div class="many" role="group" aria-label="Số phần đã ăn"><span>Ăn mấy phần?</span><button aria-label="Bớt nửa phần" disabled={many <= 0.5} onclick={() => (many -= 0.5)}>−</button><output aria-live="polite">{n1(many)}</output><button aria-label="Thêm nửa phần" disabled={many >= MAX} onclick={() => (many += 0.5)}>+</button></div>
+					<p class="note">Một phần cỡ vừa là {dish.serving}, khoảng {near(dish.g)} g.{#if amount !== 1}{' '}Bạn đã ăn khoảng {near(dish.g * amount)} g.{/if}</p>
 					<div class="picks"><button class="solid" onclick={save}>Lưu vào {mealName(meal)}</button><button onclick={clear}>Bỏ</button></div>
 					{#if others.length}<details><summary>Không phải món này?</summary><div class="picks">{#each others as d (d.id)}<button onclick={() => (fixed = d)}>{d.vi}</button>{/each}</div></details>{/if}
 				</div>
@@ -122,5 +129,12 @@
 	.wide { grid-column: 1 / -1; display: grid; gap: .6rem; }
 	.picks { display: flex; flex-wrap: wrap; gap: .4rem; }
 	button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+	.sizes { display: grid; grid-template-columns: repeat(3, 1fr); }
+	.sizes button { display: grid; justify-items: center; padding-block: .45rem; }
+	small { font-size: .92rem; font-weight: 400; }
+	.many { display: flex; align-items: center; gap: .5rem; font-weight: 600; }
+	.many span { margin-right: auto; }
+	.many button { width: 2.75rem; padding: 0; font-size: 1.3rem; justify-content: center; }
+	.many output { min-width: 2.2rem; text-align: center; font: 400 1.35rem/1 var(--slab); }
 	summary { cursor: pointer; padding: .6rem 0; font-weight: 600; }
 </style>

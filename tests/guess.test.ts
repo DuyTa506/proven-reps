@@ -12,5 +12,5 @@ describe('nhận món từ ảnh', () => {
 		const b = guess(unit([1.6, 0.8, 0]), toy); expect(b.kind).toBe('maybe'); if (b.kind !== 'none') { const k = [DISH.get('pho_bo_tai')!.n[0], DISH.get('banh_xeo')!.n[0]]; expect(b.n[0]).toBeCloseTo((k[0] + k[1]) / 2, 0); }
 		expect(guess([0.1, 0.1, 0.1], toy).kind).toBe('none'); expect(guess([NaN, 0, 0], toy).kind).toBe('none');
 	});
-	it('cỡ phần nhân đúng', () => { const d = DISH.get('pho_bo_tai')!; expect(fromPhoto(d, d.n, 'trua', 1.3).n[0]).toBeCloseTo(d.n[0] * 1.3, 0); });
+	it('cỡ phần nhân đúng', () => { const d = DISH.get('pho_bo_tai')!; expect(fromPhoto(d, d.n, 'trua', 1.3).n[0]).toBeCloseTo(d.n[0] * 1.3, 0); const two = fromPhoto(d, d.n, 'trua', 0.75 * 2); expect(two.qty).toBe(1.5); expect(two.n[1]).toBeCloseTo(d.n[1] * 1.5, 0); });
 });
