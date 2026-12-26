@@ -10,9 +10,11 @@ type State = 'idle' | 'busy' | 'ok' | 'offline' | 'ask' | 'error';
 
 /** Tài khoản tuỳ chọn: sao lưu cả app lên một dòng dữ liệu riêng của người dùng. Không đăng nhập thì không có gì rời máy. */
 class Account {
-	readonly on = !!URL_ && !!KEY;
 	/** Nút Google, Apple chỉ hiện khi đã cấu hình bên Supabase. Bản máy tính chưa có đường quay về từ Google. */
 	readonly social = import.meta.env.VITE_SUPABASE_GOOGLE === '1' && !isDesktop();
+	/** Mã qua email cần dịch vụ gửi thư riêng: thư có sẵn của Supabase chỉ tới được thành viên dự án */
+	readonly byMail = import.meta.env.VITE_SUPABASE_EMAIL === '1';
+	readonly on = !!URL_ && !!KEY && (this.social || this.byMail);
 	/** Lý do chưa đăng nhập được bằng email */
 	why = $state('');
 	email = $state('');

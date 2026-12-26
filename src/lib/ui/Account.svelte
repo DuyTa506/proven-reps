@@ -35,8 +35,8 @@
 			<p>Không cần tài khoản vẫn dùng được hết. Đăng nhập để giữ dữ liệu khi mất máy và dùng chung nhiều máy.</p>
 			<label class="agree"><input type="checkbox" bind:checked={agreed} />Tôi đồng ý lưu hồ sơ, sức khoẻ, bữa ăn và nhật ký tập vào tài khoản của tôi.</label>
 			<p><a href={resolve('/rieng-tu')}>Dữ liệu nào được lưu và cách xoá</a></p>
-			{#if account.social}<div class="row"><button class="solid" disabled={!agreed || account.state === 'busy'} onclick={() => account.signIn()}>Đăng nhập bằng Gmail</button>{#if apple}<button class="solid" disabled={!agreed || account.state === 'busy'} onclick={() => account.signIn('apple')}>Đăng nhập bằng Apple</button>{/if}</div><p>Hoặc nhận mã qua email:</p>{/if}
-			{#if sent}
+			{#if account.social}<div class="row"><button class="solid" disabled={!agreed || account.state === 'busy'} onclick={() => account.signIn()}>Đăng nhập bằng Gmail</button>{#if apple}<button class="solid" disabled={!agreed || account.state === 'busy'} onclick={() => account.signIn('apple')}>Đăng nhập bằng Apple</button>{/if}</div>{#if account.byMail}<p>Hoặc nhận mã qua email:</p>{/if}{/if}
+			{#if !account.byMail}<!-- chưa nối dịch vụ gửi thư -->{:else if sent}
 				<form onsubmit={(e) => { e.preventDefault(); void enter(); }}>
 					<p>Đã gửi mã tới <b>{sent}</b>. Không thấy thì xem mục Thư rác.</p>
 					<label>Mã trong email<input class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required bind:value={code} /></label>

@@ -24,7 +24,7 @@ Bỏ qua phần này thì mục Tài khoản tự ẩn, app vẫn đủ chức n
 3. Authentication, Email Templates: sửa **cả hai** mẫu "Magic link or OTP" và "Confirm sign up", thay nội dung bằng `<p>Mã đăng nhập Proven Reps: <b>{{ .Token }}</b></p>`. Bỏ đường link đi, chỉ để mã.
 4. Authentication, SMTP: nối một dịch vụ gửi email (Resend, Brevo...). Email có sẵn của Supabase chỉ để thử, giới hạn rất thấp.
 5. Authentication, URL Configuration: Site URL là địa chỉ app.
-6. Đặt hai biến lúc build (ở Cloudflare là Build variables, ở máy bạn là file `.env`) `VITE_SUPABASE_URL` và `VITE_SUPABASE_KEY` (khoá publishable), rồi build lại. Tuyệt đối không dùng khoá secret hay service_role: mọi biến `VITE_` đều nằm công khai trong web.
+6. Đặt hai biến lúc build (ở Cloudflare là Build variables, ở máy bạn là file `.env`) `VITE_SUPABASE_URL` và `VITE_SUPABASE_KEY` (khoá publishable), thêm `VITE_SUPABASE_EMAIL=1`, rồi build lại. Tuyệt đối không dùng khoá secret hay service_role: mọi biến `VITE_` đều nằm công khai trong web.
 
 Muốn thêm nút Google:
 1. Ở Google Cloud Console tạo OAuth Client loại "Web application". Mục Authorized redirect URI điền địa chỉ callback mà Supabase hiện trong Authentication, Providers, Google.
