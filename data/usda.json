@@ -1,767 +1,839 @@
 {
-	"168878": {
-		"en": "Rice, white, long-grain, regular, enriched, cooked",
-		"n": [
-			130.0,
-			2.69,
-			28.17,
-			0.28
-		]
-	},
-	"168914": {
-		"en": "Rice noodles, cooked",
-		"n": [
-			108.0,
-			1.79,
-			24.01,
-			0.2
-		]
-	},
-	"169732": {
-		"en": "Noodles, egg, enriched, cooked",
-		"n": [
-			138.0,
-			4.54,
-			25.16,
-			2.07
-		]
-	},
-	"174258": {
-		"en": "Noodles, chinese, cellophane or long rice (mung beans), dehydrated",
-		"n": [
-			351.0,
-			0.16,
-			86.09,
-			0.06
-		]
-	},
-	"169714": {
-		"en": "Rice flour, white, unenriched",
-		"n": [
-			366.0,
-			5.95,
-			80.13,
-			1.42
-		]
-	},
-	"169717": {
-		"en": "Tapioca, pearl, dry",
-		"n": [
-			358.0,
-			0.19,
-			88.69,
-			0.02
-		]
-	},
-	"172675": {
-		"en": "Bread, french or vienna (includes sourdough)",
-		"n": [
-			272.0,
-			10.75,
-			51.88,
-			2.42
-		]
-	},
-	"169655": {
-		"en": "Sugars, granulated",
-		"n": [
-			387.0,
-			0.0,
-			99.98,
-			0.0
-		]
-	},
-	"171411": {
-		"en": "Oil, soybean, salad or cooking",
-		"n": [
-			884.0,
-			0.0,
-			0.0,
-			100.0
-		]
-	},
-	"174257": {
-		"en": "Mung beans, mature seeds, cooked, boiled, without salt",
-		"n": [
-			105.0,
-			7.02,
-			19.15,
-			0.38
-		]
-	},
-	"169698": {
-		"en": "Cornstarch",
-		"n": [
-			381.0,
-			0.26,
-			91.27,
-			0.05
-		]
-	},
-	"170173": {
-		"en": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
-		"n": [
-			197.0,
-			2.02,
-			2.81,
-			21.33
-		]
-	},
-	"169773": {
-		"en": "Potsticker or wonton, pork and vegetable, frozen, unprepared",
-		"n": [
-			136.0,
-			8.28,
-			13.28,
-			5.52
-		]
-	},
-	"168484": {
-		"en": "Sweet potato, cooked, boiled, without skin",
-		"n": [
-			76.0,
-			1.37,
-			17.72,
-			0.14
-		]
-	},
-	"169999": {
-		"en": "Corn, sweet, yellow, cooked, boiled, drained, without salt",
-		"n": [
-			96.0,
-			3.41,
-			20.98,
-			1.5
-		]
-	},
-	"173728": {
-		"en": "Beans, adzuki, mature seeds, cooked, boiled, without salt",
-		"n": [
-			128.0,
-			7.52,
-			24.77,
-			0.1
-		]
-	},
-	"173806": {
-		"en": "Peanuts, all types, dry-roasted, without salt",
-		"n": [
-			587.0,
-			24.35,
-			21.26,
-			49.66
-		]
-	},
-	"172475": {
-		"en": "Tofu, raw, firm, prepared with calcium sulfate",
-		"n": [
-			144.0,
-			17.27,
-			2.78,
-			8.72
-		]
-	},
-	"175215": {
-		"en": "Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D",
-		"n": [
-			33.0,
-			2.86,
-			1.74,
-			1.61
-		]
-	},
-	"174277": {
-		"en": "Soy sauce made from soy and wheat (shoyu)",
-		"n": [
-			53.0,
-			8.14,
-			4.93,
-			0.57
-		]
-	},
-	"168616": {
-		"en": "Beef, round, full cut, separable lean only, trimmed to 1/4\" fat, choice, cooked, broiled",
-		"n": [
-			191.0,
-			29.21,
-			0.0,
-			7.31
-		]
-	},
-	"171400": {
-		"en": "Fat, beef tallow",
-		"n": [
-			902.0,
-			0.0,
-			0.0,
-			100.0
-		]
-	},
-	"171401": {
-		"en": "Lard",
-		"n": [
-			902.0,
-			0.0,
-			0.0,
-			100.0
-		]
-	},
-	"173564": {
-		"en": "Fat, chicken",
-		"n": [
-			900.0,
-			0.0,
-			0.0,
-			99.8
-		]
-	},
-	"168233": {
-		"en": "Pork, fresh, loin, whole, separable lean only, cooked, roasted",
-		"n": [
-			209.0,
-			28.62,
-			0.0,
-			9.63
-		]
-	},
-	"167812": {
-		"en": "Pork, fresh, belly, raw",
-		"n": [
-			518.0,
-			9.34,
-			0.0,
-			53.01
-		]
-	},
-	"168300": {
-		"en": "Pork, fresh, backribs, separable lean and fat, cooked, roasted",
-		"n": [
-			292.0,
-			23.01,
-			0.0,
-			21.51
-		]
-	},
-	"168227": {
-		"en": "Pork, fresh, leg (ham), shank half, separable lean and fat, cooked, roasted",
-		"n": [
-			232.0,
-			25.96,
-			0.0,
-			13.42
-		]
-	},
-	"167903": {
-		"en": "Pork, fresh, ground, cooked",
-		"n": [
-			297.0,
-			25.69,
-			0.0,
-			20.77
-		]
-	},
-	"172395": {
-		"en": "Chicken, roasting, meat only, cooked, roasted",
-		"n": [
-			167.0,
-			25.01,
-			0.0,
-			6.63
-		]
-	},
-	"171477": {
-		"en": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
-		"n": [
-			165.0,
-			31.02,
-			0.0,
-			3.57
-		]
-	},
-	"174587": {
-		"en": "Luncheon sausage, pork and beef",
-		"n": [
-			260.0,
-			15.38,
-			1.58,
-			20.9
-		]
-	},
-	"173702": {
-		"en": "Fish, surimi",
-		"n": [
-			99.0,
-			15.18,
-			6.85,
-			0.9
-		]
-	},
-	"173424": {
-		"en": "Egg, whole, cooked, hard-boiled",
-		"n": [
-			155.0,
-			12.58,
-			1.12,
-			10.61
-		]
-	},
-	"172191": {
-		"en": "Egg, quail, whole, fresh, raw",
-		"n": [
-			158.0,
-			13.05,
-			0.41,
-			11.09
-		]
-	},
-	"173699": {
-		"en": "Fish, snapper, mixed species, cooked, dry heat",
-		"n": [
-			128.0,
-			26.3,
-			0.0,
-			1.72
-		]
-	},
-	"173674": {
-		"en": "Fish, mackerel, spanish, cooked, dry heat",
-		"n": [
-			158.0,
-			23.59,
-			0.0,
-			6.32
-		]
-	},
-	"175180": {
-		"en": "Crustaceans, shrimp, cooked",
-		"n": [
-			99.0,
-			23.98,
-			0.2,
-			0.28
-		]
-	},
-	"174205": {
-		"en": "Crustaceans, crab, blue, cooked, moist heat",
-		"n": [
-			83.0,
-			17.88,
-			0.0,
-			0.74
-		]
-	},
-	"167744": {
-		"en": "Mollusks, snail, raw",
-		"n": [
-			90.0,
-			16.1,
-			2.0,
-			1.4
-		]
-	},
-	"174531": {
-		"en": "Sauce, fish, ready-to-serve",
-		"n": [
-			35.0,
-			5.06,
-			3.64,
-			0.01
-		]
-	},
-	"172237": {
-		"en": "Vinegar, distilled",
-		"n": [
-			18.0,
-			0.0,
-			0.04,
-			0.0
-		]
-	},
-	"170151": {
-		"en": "Seeds, sesame seeds, whole, roasted and toasted",
-		"n": [
-			565.0,
-			16.96,
-			25.74,
-			48.0
-		]
-	},
-	"167763": {
-		"en": "Tamarinds, raw",
-		"n": [
-			239.0,
-			2.8,
-			62.5,
-			0.6
-		]
-	},
-	"170931": {
-		"en": "Spices, pepper, black",
-		"n": [
-			251.0,
-			10.39,
-			63.95,
-			3.26
-		]
-	},
-	"169230": {
-		"en": "Garlic, raw",
-		"n": [
-			149.0,
-			6.36,
-			33.06,
-			0.5
-		]
-	},
-	"169231": {
-		"en": "Ginger root, raw",
-		"n": [
-			80.0,
-			1.82,
-			17.77,
-			0.75
-		]
-	},
-	"168573": {
-		"en": "Lemon grass (citronella), raw",
-		"n": [
-			99.0,
-			1.82,
-			25.31,
-			0.49
-		]
-	},
-	"170106": {
-		"en": "Peppers, hot chili, red, raw",
-		"n": [
-			40.0,
-			1.87,
-			8.81,
-			0.44
-		]
-	},
-	"170000": {
-		"en": "Onions, raw",
-		"n": [
-			40.0,
-			1.1,
-			9.34,
-			0.1
-		]
-	},
-	"170005": {
-		"en": "Onions, spring or scallions (includes tops and bulb), raw",
-		"n": [
-			32.0,
-			1.83,
-			7.34,
-			0.19
-		]
-	},
-	"169997": {
-		"en": "Coriander (cilantro) leaves, raw",
-		"n": [
-			23.0,
-			2.13,
-			3.67,
-			0.52
-		]
-	},
-	"169249": {
-		"en": "Lettuce, green leaf, raw",
-		"n": [
-			15.0,
-			1.36,
-			2.87,
-			0.15
-		]
-	},
-	"169957": {
-		"en": "Mung beans, mature seeds, sprouted, raw",
-		"n": [
-			30.0,
-			3.04,
-			5.94,
-			0.18
-		]
-	},
-	"168409": {
-		"en": "Cucumber, with peel, raw",
-		"n": [
-			15.0,
-			0.65,
-			3.63,
-			0.11
-		]
-	},
-	"170457": {
-		"en": "Tomatoes, red, ripe, raw, year round average",
-		"n": [
-			18.0,
-			0.88,
-			3.89,
-			0.2
-		]
-	},
-	"170390": {
-		"en": "Cabbage, chinese (pak-choi), raw",
-		"n": [
-			13.0,
-			1.5,
-			2.18,
-			0.2
-		]
-	},
-	"169975": {
-		"en": "Cabbage, raw",
-		"n": [
-			25.0,
-			1.28,
-			5.8,
-			0.1
-		]
-	},
-	"170393": {
-		"en": "Carrots, raw",
-		"n": [
-			41.0,
-			0.93,
-			9.58,
-			0.24
-		]
-	},
-	"169961": {
-		"en": "Beans, snap, green, raw",
-		"n": [
-			31.0,
-			1.83,
-			6.97,
-			0.22
-		]
-	},
-	"169228": {
-		"en": "Eggplant, raw",
-		"n": [
-			25.0,
-			0.98,
-			5.88,
-			0.18
-		]
-	},
-	"168448": {
-		"en": "Pumpkin, raw",
-		"n": [
-			26.0,
-			1.0,
-			6.5,
-			0.1
-		]
-	},
-	"168393": {
-		"en": "Balsam-pear (bitter gourd), pods, raw",
-		"n": [
-			17.0,
-			1.0,
-			3.7,
-			0.17
-		]
-	},
-	"169242": {
-		"en": "Mushrooms, shiitake, raw",
-		"n": [
-			34.0,
-			2.24,
-			6.79,
-			0.49
-		]
-	},
-	"168581": {
-		"en": "Fungi, Cloud ears, dried",
-		"n": [
-			284.0,
-			9.25,
-			73.01,
-			0.73
-		]
-	},
-	"173944": {
-		"en": "Bananas, raw",
-		"n": [
-			89.0,
-			1.09,
-			22.84,
-			0.33
-		]
-	},
-	"171705": {
-		"en": "Avocados, raw, all commercial varieties",
-		"n": [
-			160.0,
-			2.0,
-			8.53,
-			14.66
-		]
-	},
-	"171890": {
-		"en": "Beverages, coffee, brewed, prepared with tap water",
-		"n": [
-			1.0,
-			0.12,
-			0.0,
-			0.02
-		]
-	},
-	"171275": {
-		"en": "Milk, canned, condensed, sweetened",
-		"n": [
-			321.0,
-			7.91,
-			54.4,
-			8.7
-		]
-	},
-	"171265": {
-		"en": "Milk, whole, 3.25% milkfat, with added vitamin D",
-		"n": [
-			61.0,
-			3.15,
-			4.8,
-			3.25
-		]
-	},
-	"171284": {
-		"en": "Yogurt, plain, whole milk",
-		"n": [
-			61.0,
-			3.47,
-			4.66,
-			3.25
-		]
-	},
-	"173227": {
-		"en": "Beverages, tea, black, brewed, prepared with tap water",
-		"n": [
-			1.0,
-			0.0,
-			0.3,
-			0.0
-		]
-	},
-	"171917": {
-		"en": "Beverages, tea, green, brewed, regular",
-		"n": [
-			1.0,
-			0.22,
-			0.0,
-			0.0
-		]
-	},
-	"168155": {
-		"en": "Limes, raw",
-		"n": [
-			30.0,
-			0.7,
-			10.54,
-			0.2
-		]
-	},
-	"170090": {
-		"en": "Seaweed, agar, dried",
-		"n": [
-			306.0,
-			6.21,
-			80.88,
-			0.3
-		]
-	},
-	"171009": {
-		"en": "Salad dressing, mayonnaise, regular",
-		"n": [
-			680.0,
-			0.96,
-			0.57,
-			74.85
-		]
-	},
-	"171538": {
-		"en": "Soup, beef broth or bouillon canned, ready-to-serve",
-		"n": [
-			7.0,
-			1.14,
-			0.04,
-			0.22
-		]
-	},
-	"174536": {
-		"en": "Soup, chicken broth, ready-to-serve",
-		"n": [
-			6.0,
-			0.64,
-			0.44,
-			0.21
-		]
-	},
-	"171606": {
-		"en": "Fish broth",
-		"n": [
-			16.0,
-			2.0,
-			0.4,
-			0.6
-		]
-	},
-	"171180": {
-		"en": "Soup, SWANSON, vegetable broth",
-		"n": [
-			6.0,
-			0.23,
-			1.02,
-			0.07
-		]
-	},
-	"168883": {
-		"en": "Rice, white, glutinous, unenriched, uncooked",
-		"n": [
-			370.0,
-			6.81,
-			81.68,
-			0.55
-		]
-	},
-	"167863": {
-		"en": "Pork, fresh, variety meats and by-products, liver, cooked, braised",
-		"n": [
-			165.0,
-			26.02,
-			3.76,
-			4.4
-		]
-	},
-	"167856": {
-		"en": "Pork, fresh, variety meats and by-products, chitterlings, cooked, simmered",
-		"n": [
-			233.0,
-			12.49,
-			0.0,
-			20.32
-		]
-	},
-	"170499": {
-		"en": "Shallots, raw",
-		"n": [
-			72.0,
-			2.5,
-			16.8,
-			0.1
-		]
-	},
-	"173436": {
-		"en": "Egg, yolk, raw, frozen, salted, pasteurized",
-		"n": [
-			275.0,
-			14.07,
-			1.77,
-			22.93
-		]
-	}
+  "168878": {
+    "en": "Rice, white, long-grain, regular, enriched, cooked",
+    "n": [
+      130.0,
+      2.69,
+      28.17,
+      0.28
+    ]
+  },
+  "168914": {
+    "en": "Rice noodles, cooked",
+    "n": [
+      108.0,
+      1.79,
+      24.01,
+      0.2
+    ]
+  },
+  "169732": {
+    "en": "Noodles, egg, enriched, cooked",
+    "n": [
+      138.0,
+      4.54,
+      25.16,
+      2.07
+    ]
+  },
+  "174258": {
+    "en": "Noodles, chinese, cellophane or long rice (mung beans), dehydrated",
+    "n": [
+      351.0,
+      0.16,
+      86.09,
+      0.06
+    ]
+  },
+  "169714": {
+    "en": "Rice flour, white, unenriched",
+    "n": [
+      366.0,
+      5.95,
+      80.13,
+      1.42
+    ]
+  },
+  "169717": {
+    "en": "Tapioca, pearl, dry",
+    "n": [
+      358.0,
+      0.19,
+      88.69,
+      0.02
+    ]
+  },
+  "172675": {
+    "en": "Bread, french or vienna (includes sourdough)",
+    "n": [
+      272.0,
+      10.75,
+      51.88,
+      2.42
+    ]
+  },
+  "169655": {
+    "en": "Sugars, granulated",
+    "n": [
+      387.0,
+      0.0,
+      99.98,
+      0.0
+    ]
+  },
+  "171411": {
+    "en": "Oil, soybean, salad or cooking",
+    "n": [
+      884.0,
+      0.0,
+      0.0,
+      100.0
+    ]
+  },
+  "174257": {
+    "en": "Mung beans, mature seeds, cooked, boiled, without salt",
+    "n": [
+      105.0,
+      7.02,
+      19.15,
+      0.38
+    ]
+  },
+  "169698": {
+    "en": "Cornstarch",
+    "n": [
+      381.0,
+      0.26,
+      91.27,
+      0.05
+    ]
+  },
+  "170173": {
+    "en": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
+    "n": [
+      197.0,
+      2.02,
+      2.81,
+      21.33
+    ]
+  },
+  "169773": {
+    "en": "Potsticker or wonton, pork and vegetable, frozen, unprepared",
+    "n": [
+      136.0,
+      8.28,
+      13.28,
+      5.52
+    ]
+  },
+  "168484": {
+    "en": "Sweet potato, cooked, boiled, without skin",
+    "n": [
+      76.0,
+      1.37,
+      17.72,
+      0.14
+    ]
+  },
+  "169999": {
+    "en": "Corn, sweet, yellow, cooked, boiled, drained, without salt",
+    "n": [
+      96.0,
+      3.41,
+      20.98,
+      1.5
+    ]
+  },
+  "173728": {
+    "en": "Beans, adzuki, mature seeds, cooked, boiled, without salt",
+    "n": [
+      128.0,
+      7.52,
+      24.77,
+      0.1
+    ]
+  },
+  "173806": {
+    "en": "Peanuts, all types, dry-roasted, without salt",
+    "n": [
+      587.0,
+      24.35,
+      21.26,
+      49.66
+    ]
+  },
+  "172475": {
+    "en": "Tofu, raw, firm, prepared with calcium sulfate",
+    "n": [
+      144.0,
+      17.27,
+      2.78,
+      8.72
+    ]
+  },
+  "175215": {
+    "en": "Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D",
+    "n": [
+      33.0,
+      2.86,
+      1.74,
+      1.61
+    ]
+  },
+  "174277": {
+    "en": "Soy sauce made from soy and wheat (shoyu)",
+    "n": [
+      53.0,
+      8.14,
+      4.93,
+      0.57
+    ]
+  },
+  "168616": {
+    "en": "Beef, round, full cut, separable lean only, trimmed to 1/4\" fat, choice, cooked, broiled",
+    "n": [
+      191.0,
+      29.21,
+      0.0,
+      7.31
+    ]
+  },
+  "171400": {
+    "en": "Fat, beef tallow",
+    "n": [
+      902.0,
+      0.0,
+      0.0,
+      100.0
+    ]
+  },
+  "171401": {
+    "en": "Lard",
+    "n": [
+      902.0,
+      0.0,
+      0.0,
+      100.0
+    ]
+  },
+  "173564": {
+    "en": "Fat, chicken",
+    "n": [
+      900.0,
+      0.0,
+      0.0,
+      99.8
+    ]
+  },
+  "168233": {
+    "en": "Pork, fresh, loin, whole, separable lean only, cooked, roasted",
+    "n": [
+      209.0,
+      28.62,
+      0.0,
+      9.63
+    ]
+  },
+  "167812": {
+    "en": "Pork, fresh, belly, raw",
+    "n": [
+      518.0,
+      9.34,
+      0.0,
+      53.01
+    ]
+  },
+  "168300": {
+    "en": "Pork, fresh, backribs, separable lean and fat, cooked, roasted",
+    "n": [
+      292.0,
+      23.01,
+      0.0,
+      21.51
+    ]
+  },
+  "168227": {
+    "en": "Pork, fresh, leg (ham), shank half, separable lean and fat, cooked, roasted",
+    "n": [
+      232.0,
+      25.96,
+      0.0,
+      13.42
+    ]
+  },
+  "167903": {
+    "en": "Pork, fresh, ground, cooked",
+    "n": [
+      297.0,
+      25.69,
+      0.0,
+      20.77
+    ]
+  },
+  "172395": {
+    "en": "Chicken, roasting, meat only, cooked, roasted",
+    "n": [
+      167.0,
+      25.01,
+      0.0,
+      6.63
+    ]
+  },
+  "171477": {
+    "en": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+    "n": [
+      165.0,
+      31.02,
+      0.0,
+      3.57
+    ]
+  },
+  "174587": {
+    "en": "Luncheon sausage, pork and beef",
+    "n": [
+      260.0,
+      15.38,
+      1.58,
+      20.9
+    ]
+  },
+  "173702": {
+    "en": "Fish, surimi",
+    "n": [
+      99.0,
+      15.18,
+      6.85,
+      0.9
+    ]
+  },
+  "173424": {
+    "en": "Egg, whole, cooked, hard-boiled",
+    "n": [
+      155.0,
+      12.58,
+      1.12,
+      10.61
+    ]
+  },
+  "172191": {
+    "en": "Egg, quail, whole, fresh, raw",
+    "n": [
+      158.0,
+      13.05,
+      0.41,
+      11.09
+    ]
+  },
+  "173699": {
+    "en": "Fish, snapper, mixed species, cooked, dry heat",
+    "n": [
+      128.0,
+      26.3,
+      0.0,
+      1.72
+    ]
+  },
+  "173674": {
+    "en": "Fish, mackerel, spanish, cooked, dry heat",
+    "n": [
+      158.0,
+      23.59,
+      0.0,
+      6.32
+    ]
+  },
+  "175180": {
+    "en": "Crustaceans, shrimp, cooked",
+    "n": [
+      99.0,
+      23.98,
+      0.2,
+      0.28
+    ]
+  },
+  "174205": {
+    "en": "Crustaceans, crab, blue, cooked, moist heat",
+    "n": [
+      83.0,
+      17.88,
+      0.0,
+      0.74
+    ]
+  },
+  "167744": {
+    "en": "Mollusks, snail, raw",
+    "n": [
+      90.0,
+      16.1,
+      2.0,
+      1.4
+    ]
+  },
+  "174531": {
+    "en": "Sauce, fish, ready-to-serve",
+    "n": [
+      35.0,
+      5.06,
+      3.64,
+      0.01
+    ]
+  },
+  "172237": {
+    "en": "Vinegar, distilled",
+    "n": [
+      18.0,
+      0.0,
+      0.04,
+      0.0
+    ]
+  },
+  "170151": {
+    "en": "Seeds, sesame seeds, whole, roasted and toasted",
+    "n": [
+      565.0,
+      16.96,
+      25.74,
+      48.0
+    ]
+  },
+  "167763": {
+    "en": "Tamarinds, raw",
+    "n": [
+      239.0,
+      2.8,
+      62.5,
+      0.6
+    ]
+  },
+  "170931": {
+    "en": "Spices, pepper, black",
+    "n": [
+      251.0,
+      10.39,
+      63.95,
+      3.26
+    ]
+  },
+  "169230": {
+    "en": "Garlic, raw",
+    "n": [
+      149.0,
+      6.36,
+      33.06,
+      0.5
+    ]
+  },
+  "169231": {
+    "en": "Ginger root, raw",
+    "n": [
+      80.0,
+      1.82,
+      17.77,
+      0.75
+    ]
+  },
+  "168573": {
+    "en": "Lemon grass (citronella), raw",
+    "n": [
+      99.0,
+      1.82,
+      25.31,
+      0.49
+    ]
+  },
+  "170106": {
+    "en": "Peppers, hot chili, red, raw",
+    "n": [
+      40.0,
+      1.87,
+      8.81,
+      0.44
+    ]
+  },
+  "170000": {
+    "en": "Onions, raw",
+    "n": [
+      40.0,
+      1.1,
+      9.34,
+      0.1
+    ]
+  },
+  "170005": {
+    "en": "Onions, spring or scallions (includes tops and bulb), raw",
+    "n": [
+      32.0,
+      1.83,
+      7.34,
+      0.19
+    ]
+  },
+  "169997": {
+    "en": "Coriander (cilantro) leaves, raw",
+    "n": [
+      23.0,
+      2.13,
+      3.67,
+      0.52
+    ]
+  },
+  "169249": {
+    "en": "Lettuce, green leaf, raw",
+    "n": [
+      15.0,
+      1.36,
+      2.87,
+      0.15
+    ]
+  },
+  "169957": {
+    "en": "Mung beans, mature seeds, sprouted, raw",
+    "n": [
+      30.0,
+      3.04,
+      5.94,
+      0.18
+    ]
+  },
+  "168409": {
+    "en": "Cucumber, with peel, raw",
+    "n": [
+      15.0,
+      0.65,
+      3.63,
+      0.11
+    ]
+  },
+  "170457": {
+    "en": "Tomatoes, red, ripe, raw, year round average",
+    "n": [
+      18.0,
+      0.88,
+      3.89,
+      0.2
+    ]
+  },
+  "170390": {
+    "en": "Cabbage, chinese (pak-choi), raw",
+    "n": [
+      13.0,
+      1.5,
+      2.18,
+      0.2
+    ]
+  },
+  "169975": {
+    "en": "Cabbage, raw",
+    "n": [
+      25.0,
+      1.28,
+      5.8,
+      0.1
+    ]
+  },
+  "170393": {
+    "en": "Carrots, raw",
+    "n": [
+      41.0,
+      0.93,
+      9.58,
+      0.24
+    ]
+  },
+  "169961": {
+    "en": "Beans, snap, green, raw",
+    "n": [
+      31.0,
+      1.83,
+      6.97,
+      0.22
+    ]
+  },
+  "169228": {
+    "en": "Eggplant, raw",
+    "n": [
+      25.0,
+      0.98,
+      5.88,
+      0.18
+    ]
+  },
+  "168448": {
+    "en": "Pumpkin, raw",
+    "n": [
+      26.0,
+      1.0,
+      6.5,
+      0.1
+    ]
+  },
+  "168393": {
+    "en": "Balsam-pear (bitter gourd), pods, raw",
+    "n": [
+      17.0,
+      1.0,
+      3.7,
+      0.17
+    ]
+  },
+  "169242": {
+    "en": "Mushrooms, shiitake, raw",
+    "n": [
+      34.0,
+      2.24,
+      6.79,
+      0.49
+    ]
+  },
+  "168581": {
+    "en": "Fungi, Cloud ears, dried",
+    "n": [
+      284.0,
+      9.25,
+      73.01,
+      0.73
+    ]
+  },
+  "173944": {
+    "en": "Bananas, raw",
+    "n": [
+      89.0,
+      1.09,
+      22.84,
+      0.33
+    ]
+  },
+  "171705": {
+    "en": "Avocados, raw, all commercial varieties",
+    "n": [
+      160.0,
+      2.0,
+      8.53,
+      14.66
+    ]
+  },
+  "171890": {
+    "en": "Beverages, coffee, brewed, prepared with tap water",
+    "n": [
+      1.0,
+      0.12,
+      0.0,
+      0.02
+    ]
+  },
+  "171275": {
+    "en": "Milk, canned, condensed, sweetened",
+    "n": [
+      321.0,
+      7.91,
+      54.4,
+      8.7
+    ]
+  },
+  "171265": {
+    "en": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "n": [
+      61.0,
+      3.15,
+      4.8,
+      3.25
+    ]
+  },
+  "171284": {
+    "en": "Yogurt, plain, whole milk",
+    "n": [
+      61.0,
+      3.47,
+      4.66,
+      3.25
+    ]
+  },
+  "173227": {
+    "en": "Beverages, tea, black, brewed, prepared with tap water",
+    "n": [
+      1.0,
+      0.0,
+      0.3,
+      0.0
+    ]
+  },
+  "171917": {
+    "en": "Beverages, tea, green, brewed, regular",
+    "n": [
+      1.0,
+      0.22,
+      0.0,
+      0.0
+    ]
+  },
+  "168155": {
+    "en": "Limes, raw",
+    "n": [
+      30.0,
+      0.7,
+      10.54,
+      0.2
+    ]
+  },
+  "170090": {
+    "en": "Seaweed, agar, dried",
+    "n": [
+      306.0,
+      6.21,
+      80.88,
+      0.3
+    ]
+  },
+  "171009": {
+    "en": "Salad dressing, mayonnaise, regular",
+    "n": [
+      680.0,
+      0.96,
+      0.57,
+      74.85
+    ]
+  },
+  "171538": {
+    "en": "Soup, beef broth or bouillon canned, ready-to-serve",
+    "n": [
+      7.0,
+      1.14,
+      0.04,
+      0.22
+    ]
+  },
+  "174536": {
+    "en": "Soup, chicken broth, ready-to-serve",
+    "n": [
+      6.0,
+      0.64,
+      0.44,
+      0.21
+    ]
+  },
+  "171606": {
+    "en": "Fish broth",
+    "n": [
+      16.0,
+      2.0,
+      0.4,
+      0.6
+    ]
+  },
+  "171180": {
+    "en": "Soup, SWANSON, vegetable broth",
+    "n": [
+      6.0,
+      0.23,
+      1.02,
+      0.07
+    ]
+  },
+  "168883": {
+    "en": "Rice, white, glutinous, unenriched, uncooked",
+    "n": [
+      370.0,
+      6.81,
+      81.68,
+      0.55
+    ]
+  },
+  "167863": {
+    "en": "Pork, fresh, variety meats and by-products, liver, cooked, braised",
+    "n": [
+      165.0,
+      26.02,
+      3.76,
+      4.4
+    ]
+  },
+  "167856": {
+    "en": "Pork, fresh, variety meats and by-products, chitterlings, cooked, simmered",
+    "n": [
+      233.0,
+      12.49,
+      0.0,
+      20.32
+    ]
+  },
+  "170499": {
+    "en": "Shallots, raw",
+    "n": [
+      72.0,
+      2.5,
+      16.8,
+      0.1
+    ]
+  },
+  "173436": {
+    "en": "Egg, yolk, raw, frozen, salted, pasteurized",
+    "n": [
+      275.0,
+      14.07,
+      1.77,
+      22.93
+    ]
+  },
+  "174223": {
+    "en": "Mollusks, squid, mixed species, raw",
+    "n": [
+      92,
+      15.6,
+      3.08,
+      1.38
+    ]
+  },
+  "174194": {
+    "en": "Fish, eel, mixed species, cooked, dry heat",
+    "n": [
+      236,
+      23.6,
+      0,
+      15
+    ]
+  },
+  "172411": {
+    "en": "Duck, domesticated, meat only, cooked, roasted",
+    "n": [
+      201,
+      23.5,
+      0,
+      11.2
+    ]
+  },
+  "172409": {
+    "en": "Duck, domesticated, meat and skin, cooked, roasted",
+    "n": [
+      337,
+      19,
+      0,
+      28.4
+    ]
+  },
+  "168894": {
+    "en": "Wheat flour, white, all-purpose, enriched, bleached",
+    "n": [
+      364,
+      10.3,
+      76.3,
+      0.98
+    ]
+  },
+  "170072": {
+    "en": "Yam, cooked, boiled, drained, or baked, without salt",
+    "n": [
+      116,
+      1.49,
+      27.5,
+      0.14
+    ]
+  },
+  "172189": {
+    "en": "Egg, duck, whole, fresh, raw",
+    "n": [
+      185,
+      12.8,
+      1.45,
+      13.8
+    ]
+  },
+  "170440": {
+    "en": "Potatoes, boiled, cooked without skin, flesh, without salt",
+    "n": [
+      86,
+      1.71,
+      20,
+      0.1
+    ]
+  }
 }

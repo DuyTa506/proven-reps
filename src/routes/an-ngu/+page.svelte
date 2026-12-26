@@ -6,6 +6,7 @@
 	import { recovery } from '#lib/data/progress.ts';
 	import { looksLikeMeal, parseMeal } from '#lib/data/quickadd.ts';
 	import { bedtime, ENERGY, readiness, SLEEP_REF, sleepGoal, sleepWeek, SORE } from '#lib/data/recovery.ts';
+	import { shot } from '#lib/shot.svelte.ts';
 	import { show } from '#lib/stage.svelte.ts';
 	import Snap from '#lib/ui/Snap.svelte';
 	import { draft } from '#lib/workout.svelte.ts';
@@ -68,6 +69,7 @@
 	const week = $derived(sleepWeek(draft.days, now));
 	const dayName = $derived(back === 0 ? 'Hôm nay' : back === 1 ? 'Hôm qua' : new Date(now - back * 864e5).toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' }));
 
+	$effect(() => { if (shot.file || shot.live) { view = 'eat'; back = 0; } });
 	const brief = (n: Macro) => (prefs.hideKcal ? `${n0(n[1])} g đạm` : `${n0(n[0])} kcal, ${n0(n[1])} g đạm`);
 	const choose = (d: Dish) => { open = open === d.id ? '' : d.id; qty = 1; opts = []; };
 	const add = (d: Dish, k = 1, o: number[] = []) => { draft.addFood(key, eat(d, meal, k, o)); said = `Đã thêm ${d.vi} vào ${mealName(meal)}.`; open = ''; q = ''; };
@@ -83,7 +85,7 @@
 	const apply = () => { if (!tip) return; prefs.adjust = Math.max(-400, Math.min(500, prefs.adjust + tip.change)); prefs.adjustedAt = now; draft.save(); };
 </script>
 
-<svelte:head><title>Ăn ngủ | Proven Reps</title><meta name="description" content="Ghi bữa ăn Việt, giấc ngủ và độ mỏi, biết còn thiếu bao nhiêu đạm và hôm nay nên tập nặng hay nhẹ." /></svelte:head>
+<svelte:head><title>Dinh dưỡng | Proven Reps</title><meta name="description" content="Ghi bữa ăn Việt, giấc ngủ và độ mỏi, biết còn thiếu bao nhiêu đạm và hôm nay nên tập nặng hay nhẹ." /></svelte:head>
 
 {#snippet bar(name: string, have: number, want: number, unit: string)}
 	<div class="bar">
@@ -109,6 +111,14 @@
 		</div>
 
 		{#if view === 'eat'}
+		<section class="photo">
+			<h2>Chụp món, ra calo</h2>
+			<p>Chụp đĩa đồ ăn, app đoán món và ước lượng kcal, đạm. Ảnh không rời khỏi máy bạn.</p>
+			<Snap {meal} {prefs} onsave={(e) => { draft.addFood(key, e); said = `Đã thêm ${e.vi} vào ${mealName(meal)}.`; }} />
+			<div class="picks" role="group" aria-label="Bữa">
+				{#each MEAL_KEYS as m (m)}<button aria-pressed={meal === m} onclick={() => (meal = m)}>{MEALS[m]}</button>{/each}
+			</div>
+		</section>
 		<section class="card">
 			{#if !profile}
 				<p>Trả lời 10 câu để app tính lượng đạm và calo cho bạn. Chưa có hồ sơ vẫn ghi bữa ăn được.</p>
@@ -142,11 +152,7 @@
 		</section>
 
 		<section>
-			<h2>Ghi món</h2>
-			<div class="picks" role="group" aria-label="Bữa">
-				{#each MEAL_KEYS as m (m)}<button aria-pressed={meal === m} onclick={() => (meal = m)}>{MEALS[m]}</button>{/each}
-			</div>
-			<Snap {meal} {prefs} onsave={(e) => { draft.addFood(key, e); said = `Đã thêm ${e.vi} vào ${mealName(meal)}.`; }} />
+			<h2>Hoặc gõ tên món</h2>
 			<div class="find">
 				<input type="search" bind:value={q} placeholder="pho bo, hoặc: 2 bát cơm, 1 trứng luộc" aria-label="Tìm món hoặc gõ cả bữa" />
 				{#if !lines.length}<select bind:value={kind} aria-label="Loại món"><option value="">Mọi loại</option>{#each Object.entries(KINDS) as [k, v] (k)}<option value={k}>{v}</option>{/each}</select>{/if}

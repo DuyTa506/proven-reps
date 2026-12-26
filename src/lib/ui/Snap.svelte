@@ -2,6 +2,8 @@
 	import { ALLERGENS, okFor, type Dish } from '#lib/data/foods.ts';
 	import { fromPhoto, guess, KNOWN, type Guess } from '#lib/data/guess.ts';
 	import { mealName, plus, ZERO, type Eaten, type Macro, type MealId, type Prefs } from '#lib/data/nutrition.ts';
+	import { shot } from '#lib/shot.svelte.ts';
+	import { untrack } from 'svelte';
 	import { look } from '#lib/vision.ts';
 
 	let { meal, prefs, onsave }: { meal: MealId; prefs: Prefs; onsave: (e: Eaten) => void } = $props();
@@ -27,14 +29,33 @@
 
 	const clear = () => { turn++; if (url) URL.revokeObjectURL(url); url = ''; step = 'idle'; fixed = null; size = 1; };
 	$effect(() => () => { if (url) URL.revokeObjectURL(url); });
-	async function take(f: File | undefined) {
+	async function take(f: Blob | undefined) {
 		if (!f) return;
+		untrack(stop); denied = false;
 		clear();
 		const mine = turn;
 		url = URL.createObjectURL(f); step = 'busy';
 		try { const r = await look(f); if (mine === turn) { result = guess(r.vec, r.bank); step = 'done'; } }
 		catch { if (mine === turn) step = 'error'; }
 	}
+	// Webcam cho máy tính. Điện thoại dùng luôn app camera của máy.
+	let video = $state<HTMLVideoElement>(), stream = $state.raw<MediaStream | null>(null), denied = $state(false), gone = false;
+	const stop = () => { stream?.getTracks().forEach((t) => t.stop()); stream = null; };
+	async function live() {
+		clear(); denied = false;
+		try {
+			const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } });
+			if (gone) s.getTracks().forEach((t) => t.stop()); else { stop(); stream = s; }
+		} catch { denied = true; }
+	}
+	function shoot() {
+		if (!video?.videoWidth) return;
+		const c = document.createElement('canvas'); c.width = video.videoWidth; c.height = video.videoHeight; c.getContext('2d')!.drawImage(video, 0, 0);
+		stop(); c.toBlob((b) => { if (b) void take(b); }, 'image/jpeg', 0.9);
+	}
+	$effect(() => { if (video && stream) video.srcObject = stream; });
+	$effect(() => () => { gone = true; untrack(stop); });
+	$effect(() => { const { file, live: on } = shot; untrack(() => { if (file) { shot.file = null; void take(file); } else if (on) { shot.live = false; void live(); } }); });
 	const pick = (e: Event & { currentTarget: HTMLInputElement }) => { const f = e.currentTarget.files?.[0]; take(f); e.currentTarget.value = ''; };
 	const save = () => { if (dish) { onsave(fromPhoto(dish, base, meal, size)); clear(); } };
 </script>
@@ -42,8 +63,12 @@
 <div class="snap">
 	<div class="from">
 		<label class="button solid cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 4h8v3h6v13H2V7h6zM12 9a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM12 11.3a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4z" /></svg>Chụp món ăn<input type="file" accept="image/*" capture="environment" onchange={pick} /></label>
+		<button class="solid web" onclick={live}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 4h8v3h6v13H2V7h6zM12 9a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM12 11.3a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4z" /></svg>Mở camera</button>
 		<label class="button pic">Chọn ảnh có sẵn<input type="file" accept="image/*" onchange={pick} /></label>
 	</div>
+	{#if stream}
+		<div class="live"><!-- svelte-ignore a11y_media_has_caption --><video bind:this={video} autoplay playsinline muted></video><div class="picks"><button class="solid" onclick={shoot}>Chụp</button><button onclick={stop}>Tắt camera</button></div></div>
+	{:else if denied}<p class="warn" role="alert">Không mở được camera. Cho phép app dùng camera, hoặc chọn ảnh có sẵn.</p>{/if}
 	<details class="known"><summary>App nhận được {KNOWN.length} món</summary><p>{KNOWN.join(', ')}.</p><p>Món khác sẽ bị nhận nhầm thành món giống nhất. Hãy tìm theo tên ở dưới.</p></details>
 	{#if step !== 'idle'}
 		<div class="out" aria-live="polite">
@@ -79,8 +104,12 @@
 	.button { position: relative; gap: .5rem; overflow: hidden; }
 	.from .button { min-height: 3.25rem; }
 	.button svg { width: 1.5rem; height: 1.5rem; fill: currentColor; flex: none; }
-	/* Máy tính không có camera sau: chỉ cần nút chọn ảnh */
-	@media not (pointer: coarse) { .cam { display: none; } .from { justify-content: start; grid-template-columns: max-content; } }
+	/* Máy tính mở webcam ngay trong trang */
+	.web { display: none; }
+	@media not (pointer: coarse) { .cam { display: none; } .web { display: inline-flex; align-items: center; justify-content: center; } }
+	.web { gap: .5rem; } .web svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+	.live { margin-top: .7rem; display: grid; gap: .5rem; }
+	video { display: block; width: 100%; max-height: 24rem; object-fit: cover; background: var(--ink); }
 	.button:focus-within { outline: 3px solid var(--red); outline-offset: 2px; }
 	input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 0; }
 	.out { background: var(--stock); padding: .9rem; margin-top: .7rem; display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .8rem; align-items: start; }

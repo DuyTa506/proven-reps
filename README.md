@@ -10,7 +10,7 @@ App tập luyện, ăn uống và ngủ nghỉ miễn phí cho người Việt. 
 - **944 bài tập**, lịch tuần lập từ 10 câu hỏi, gợi ý mức tạ buổi sau.
 - **Buổi tập từng hiệp**: ghi kg và số lần, đếm giờ nghỉ, tự sang bài tiếp, tổng kết.
 - **Tiến bộ**: cơ đang hồi phục, kỷ lục, mức tạ tối đa ước tính, so tuần.
-- **Ăn ngủ**: 110 món Việt, ghi cả bữa bằng một câu, chụp ảnh ước lượng kcal và đạm ngay trên máy (30 món).
+- **Dinh dưỡng**: 173 món Việt, ghi cả bữa bằng một câu, chụp ảnh ước lượng kcal và đạm ngay trên máy (30 món).
 
 ![Màn hình điện thoại](docs/img/dien-thoai.png)
 

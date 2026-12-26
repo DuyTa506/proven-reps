@@ -4,10 +4,11 @@
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { page } from '$app/state';
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { watchAccount } from '#lib/account.svelte.ts';
 	import { install, watchInstall } from '#lib/install.svelte.ts';
+	import { shot } from '#lib/shot.svelte.ts';
 	import { stage } from '#lib/stage.svelte.ts';
 	import Stage from '#lib/ui/Stage.svelte';
 	import { draft } from '#lib/workout.svelte.ts';
@@ -32,10 +33,13 @@
 	const nav = [
 		{ href: resolve('/tuan'), label: 'Tuần này', icon: ICON.week, on: (r: string) => r.startsWith('/tuan') || r.startsWith('/tien-bo') || r.startsWith('/bat-dau') },
 		{ href: resolve('/buoi-tap'), label: 'Buổi tập', icon: ICON.lift, on: (r: string) => r.startsWith('/buoi-tap') },
-		{ href: resolve('/an-ngu'), label: 'Ăn ngủ', icon: ICON.meal, on: (r: string) => r.startsWith('/an-ngu') },
+		{ href: resolve('/an-ngu'), label: 'Dinh dưỡng', icon: ICON.meal, on: (r: string) => r.startsWith('/an-ngu') },
 		{ href: resolve('/bai-tap'), label: 'Bài tập', icon: ICON.list, on: (r: string) => r.startsWith('/bai-tap') },
 		{ href: resolve('/'), label: 'Cơ thể', icon: ICON.body, on: (r: string) => r === '/' || r.startsWith('/co/') || r.startsWith('/khop') }
 	];
+	/** Điện thoại: mở thẳng camera của máy, chụp xong mới sang trang Dinh dưỡng. Máy tính: sang trang rồi bật webcam. */
+	const snapped = (e: Event & { currentTarget: HTMLInputElement }) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (f) { shot.file = f; void goto(resolve('/an-ngu')); } };
+	const live = () => { shot.live = true; void goto(resolve('/an-ngu')); };
 	afterNavigate(({ type, from, to }) => { if (type !== 'popstate' && from?.route.id !== null && from?.url.pathname !== to?.url.pathname) pane.scrollTop = 0; });
 </script>
 
@@ -43,9 +47,12 @@
 
 <header>
 	<a class="brand" href={resolve('/')}>Proven Reps</a>
+	<a class="me list" href={resolve('/bai-tap')} aria-current={page.route.id?.startsWith('/bai-tap') ? 'page' : undefined}>Bài tập</a>
 	<a class="me" href={resolve('/ho-so')} aria-current={page.route.id === '/ho-so' ? 'page' : undefined}>Hồ sơ</a>
 	<nav aria-label="Trang chính">
-		{#each nav as n (n.href)}<a href={n.href} aria-current={n.on(page.route.id ?? '') ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={n.icon} fill-rule="evenodd" /></svg>{n.label}</a>{/each}
+		{#each nav as n (n.href)}<a href={n.href} class={{ wide: n.icon === ICON.list }} aria-current={n.on(page.route.id ?? '') ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={n.icon} fill-rule="evenodd" /></svg>{n.label}</a>{/each}
+		<label class="cam touch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 4h8v3h6v13H2V7h6zM12 9a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM12 11.3a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4z" /></svg>Chụp món<input type="file" accept="image/*" capture="environment" onchange={snapped} /></label>
+		<button class="cam mouse" onclick={live}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 4h8v3h6v13H2V7h6zM12 9a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM12 11.3a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4z" /></svg>Chụp món</button>
 	</nav>
 </header>
 <div class="frame">
@@ -61,8 +68,14 @@
 	.brand { font: 400 1.45rem/1 var(--slab); text-decoration: none; align-self: center; white-space: nowrap; }
 	nav { display: flex; align-items: flex-end; gap: .25rem; margin-left: auto; }
 	nav a { padding: .55rem 1.1rem .6rem; text-decoration: none; font-weight: 600; white-space: nowrap; clip-path: polygon(.55rem 0, calc(100% - .55rem) 0, 100% 100%, 0 100%); }
-	nav svg { display: none; }
-	.me { order: 2; align-self: center; font-weight: 600; text-decoration: none; padding: .5rem 0; }
+	nav a svg { display: none; }
+	.cam { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; align-self: center; min-height: 2.4rem; margin-left: .6rem; padding: 0 .9rem; border: 0; background: var(--red-ink); color: #fff; font-weight: 700; font-size: 1rem; white-space: nowrap; cursor: pointer; overflow: hidden; }
+	.cam svg { width: 1.35rem; height: 1.35rem; fill: currentColor; flex: none; }
+	.cam input { position: absolute; inset: 0; opacity: 0; font-size: 0; cursor: pointer; }
+	.cam:focus-within, .cam:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+	.touch, .list { display: none; }
+	@media (pointer: coarse) { .touch { display: inline-flex; } .mouse { display: none; } }
+	.me { order: 2; align-self: center; white-space: nowrap; font-weight: 600; text-decoration: none; padding: .5rem 0; }
 	.me[aria-current] { text-decoration: underline; }
 	nav a:hover { background: #34485c; }
 	nav a[aria-current] { background: var(--paper); color: var(--ink); }
@@ -70,12 +83,17 @@
 	main { overflow-y: auto; padding: 1.9rem 2rem 1.5rem; display: flex; flex-direction: column; gap: 2.5rem; scrollbar-gutter: stable; }
 	footer { margin-top: auto; font-size: .95rem; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
 	@media (max-width: 860px) {
-		header { padding: env(safe-area-inset-top) 1rem 0; height: calc(3rem + env(safe-area-inset-top)); justify-content: space-between; }
+		header { gap: .5rem; padding: env(safe-area-inset-top) 1rem 0; height: calc(3rem + env(safe-area-inset-top)); justify-content: space-between; }
 		.brand { font-size: 1.15rem; }
 		.me { padding: .6rem 0 .6rem 1rem; }
 		nav { position: fixed; inset: auto 0 0; z-index: 5; margin: 0; gap: 0; align-items: stretch; background: var(--ink); padding-bottom: env(safe-area-inset-bottom); }
 		nav a { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; align-content: center; gap: .2rem; min-height: 3.6rem; padding: .3rem 0; font-size: .82rem; line-height: 1.1; clip-path: none; }
-		nav svg { display: block; width: 1.5rem; height: 1.5rem; fill: currentColor; }
+		.list { display: block; margin-left: auto; }
+		nav a.wide { display: none; }
+		nav a:nth-of-type(n + 3) { order: 2; }
+		.cam { order: 1; flex: 1.15 1 0; min-width: 0; margin: 0; padding: .3rem 0; align-self: stretch; flex-direction: column; gap: .2rem; font-size: .82rem; line-height: 1.1; }
+		.cam svg { width: 1.75rem; height: 1.75rem; }
+		nav a svg { display: block; width: 1.5rem; height: 1.5rem; fill: currentColor; }
 		.frame { display: block; height: auto; }
 		.fig { position: sticky; top: 0; height: 46svh; z-index: 2; border-bottom: 2px solid var(--ink); }
 		.fig.quiet { position: absolute; width: 100%; visibility: hidden; pointer-events: none; }

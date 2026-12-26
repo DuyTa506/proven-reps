@@ -40,7 +40,7 @@ else {
 	app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 	app.whenReady().then(() => {
 		protocol.handle('app', serve);
-		session.defaultSession.setPermissionRequestHandler((_, __, answer) => answer(false));
+		session.defaultSession.setPermissionRequestHandler((_, what, answer, d) => answer(what === 'media' && !!d.mediaTypes?.length && d.mediaTypes.every((t) => t === 'video'))); // chỉ camera, để chụp món
 		open();
 		app.on('activate', () => { if (!win) open(); });
 	});

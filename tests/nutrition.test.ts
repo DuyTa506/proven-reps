@@ -33,7 +33,7 @@ describe('mục tiêu ăn', () => {
 });
 describe('món ăn', () => {
 	it('số liệu khớp với đạm, bột, béo và nằm trong khoảng hợp lý', () => {
-		expect(DISHES.length).toBe(110);
+		expect(DISHES.length).toBe(173);
 		for (const d of DISHES) {
 			const [k, p, c, f] = d.n, calc = p * 4 + c * 4 + f * 9;
 			expect(Math.abs(k - calc), d.id).toBeLessThan(Math.max(25, k * 0.12)); expect(k, d.id).toBeGreaterThan(20); expect(k, d.id).toBeLessThan(1000);
