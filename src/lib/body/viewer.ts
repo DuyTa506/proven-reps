@@ -4,6 +4,8 @@ import { applyPose, buildBones, fullPose, JOINTS, palm, solePoints, worldPoint, 
 import { duration, sample, type Anchor, type Motion } from './motions.ts';
 import { ALONG, Fibres } from './own/fibres.ts';
 import { BONES } from './own/skeleton.ts';
+import { buildKit } from './machines.ts';
+import type { Kit } from './kit.ts';
 import { boneSid, STRUCTURES } from './structures.ts';
 
 export type Layers = { outer: boolean; deep: boolean; bone: boolean };
@@ -220,13 +222,14 @@ export class Viewer {
 	}
 
 	// ── Chuyển động ──
-	setMotion(m: Motion | null, gear: Gear = null, refit = true) {
+	setMotion(m: Motion | null, gear: Gear = null, refit = true, kit: Kit | null = null) {
+		if (kit?.bar) gear = 'barbell';
 		this.motion = m;
 		this.gear = gear;
 		this.time = 0;
 		this.effort = m ? 0 : 1;
 		if (!m) this.pose = fullPose();
-		this.buildProps(m, gear);
+		this.buildProps(m, gear, kit);
 		if (refit) this.fit(m ? m.cam : 18);
 		this.tick(0);
 	}
@@ -287,6 +290,12 @@ export class Viewer {
 		};
 		if (m) { const T = duration(m); for (let i = 0; i < 10; i++) { this.place(sample(m, (i / 10) * T).pose, m.anchor, m.y); eat(); } }
 		else { this.place(this.pose, 'ground', 0); eat(); }
+		if (m && this.props.children.length) {
+			// Máy móc cũng phải lọt khung, nhưng không để máy to làm người bé lại quá
+			this.place(m.frames[0].p, m.anchor, m.y); this.updateProps(); this.props.updateMatrixWorld(true);
+			const near = box.clone().expandByScalar(0.38), all = new THREE.Box3().setFromObject(this.props).intersect(near);
+			if (!all.isEmpty()) box.union(all);
+		}
 		const size = box.getSize(v.clone());
 		const a = THREE.MathUtils.degToRad(yaw);
 		box.getCenter(this.view.center);
@@ -353,7 +362,7 @@ export class Viewer {
 		g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), new THREE.LineBasicMaterial({ color: new THREE.Color().setStyle(INK, THREE.LinearSRGBColorSpace) })));
 		return g;
 	}
-	private buildProps(m: Motion | null, gear: Gear) {
+	private buildProps(m: Motion | null, gear: Gear, kit: Kit | null) {
 		this.props.traverse((o) => { const x = o as THREE.Mesh; x.geometry?.dispose(); (x.material as THREE.Material | undefined)?.dispose(); });
 		this.props.clear();
 		this.updateProps = () => {};
@@ -371,9 +380,8 @@ export class Viewer {
 		if (m.support === 'box') box(0.52, m.y, 0.4, 0.05, m.y / 2, 0.06, 0, stock);
 		if (m.support === 'roller') { const r = cyl(0.09, 0.6, stock); r.position.set(0, 0.09, pel.z - 0.02); P.add(r); }
 		if (m.support === 'bar') { const b = cyl(0.016, 1.5); b.position.set(0, m.y, 0); P.add(b); for (const x of [-0.75, 0.75]) box(0.05, m.y + 0.05, 0.05, x, (m.y + 0.05) / 2, 0); }
-		if (m.support === 'dipbars') for (const x of [-1, 1]) { const px = palm(s, x > 0 ? 'L' : 'R').x; box(0.035, 0.035, 0.7, px, m.y, 0, 0, INK); box(0.04, m.y, 0.04, px, m.y / 2, -0.32); box(0.04, m.y, 0.04, px, m.y / 2, 0.32); }
+		if (m.support === 'dipbars' && !kit?.straps) for (const x of [-1, 1]) { const px = palm(s, x > 0 ? 'L' : 'R').x; box(0.035, 0.035, 0.7, px, m.y, 0, 0, INK); box(0.04, m.y, 0.04, px, m.y / 2, -0.32); box(0.04, m.y, 0.04, px, m.y / 2, 0.32); }
 
-		const L = new THREE.Vector3(), R = new THREE.Vector3();
 		if (gear === 'barbell' && !['bar', 'dipbars'].includes(m.support)) {
 			const bar = new THREE.Group(); const rod = cyl(0.013, 1.7); bar.add(rod);
 			for (const x of [-1, 1]) { const a = cyl(0.2, 0.045, '#c9d0bd'), b = cyl(0.045, 0.05); a.position.x = x * 0.7; b.position.x = x * 0.75; bar.add(a, b); }
@@ -383,19 +391,14 @@ export class Viewer {
 			const mk = () => { const g = new THREE.Group(); if (gear === 'dumbbell') { const r = cyl(0.014, 0.2); g.add(r); for (const x of [-1, 1]) { const a = cyl(0.055, 0.07, '#c9d0bd'); a.position.x = x * 0.1; g.add(a); } } else { const b = this.piece(new THREE.SphereGeometry(0.095, 20, 14), '#c9d0bd'); b.position.y = -0.14; g.add(b); const h = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.012, 8, 20), this.flat(INK)); h.position.y = -0.035; g.add(h); } P.add(g); return g; };
 			const one = m.id === 'kb_swing', a = mk(), b = one ? null : mk();
 			this.updateProps = () => { for (const [g, sd] of [[a, 'L'], [b, 'R']] as const) { if (!g) continue; const h = s.get(`hand.${sd}`); h.getWorldQuaternion(g.quaternion); if (one) g.position.copy(palm(s, 'L')).add(palm(s, 'R')).multiplyScalar(0.5); else g.position.copy(palm(s, sd)); } };
-		} else if ((gear === 'cable' || gear === 'band') && m.cable) {
-			const anchor = palm(s, 'L').add(palm(s, 'R')).multiplyScalar(0.5);
-			const dir = new THREE.Vector3(...m.cable).normalize();
-			const both = Math.abs(m.cable[0]) > 0.5 && m.cable[0] > 0;
-			const pts = [0, 1].map((i) => anchor.clone().add(new THREE.Vector3((i ? -1 : 1) * dir.x, dir.y, dir.z).multiplyScalar(both ? 1.25 : 0.95)).setY(Math.max(0.03, anchor.y + dir.y * 0.95)));
-			const geo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
-			P.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: new THREE.Color().setStyle(INK, THREE.LinearSRGBColorSpace) })));
-			for (const p of both ? pts : [pts[0]]) box(0.09, 0.09, 0.09, p.x, p.y, p.z);
-			this.updateProps = () => { L.copy(palm(s, 'L')); R.copy(palm(s, 'R')); const a = geo.getAttribute('position') as THREE.BufferAttribute; pts[0].toArray(a.array, 0); L.toArray(a.array, 3); pts[both ? 1 : 0].toArray(a.array, 6); R.toArray(a.array, 9); a.needsUpdate = true; geo.computeBoundingSphere(); };
 		} else if (gear === 'ball') {
 			const b = this.piece(new THREE.SphereGeometry(0.13, 24, 16), stock); P.add(b);
 			this.updateProps = () => { b.position.copy(palm(s, 'L')).add(palm(s, 'R')).multiplyScalar(0.5); };
+		}		if (kit) {
+			const own = this.updateProps, more = buildKit({ s, P, m, piece: (g, f) => this.piece(g, f), at: (i) => this.place(m.frames[i].p, m.anchor, m.y) }, kit);
+			this.updateProps = () => { own(); more(); };
 		}
+
 	}
 
 	private floor() {
@@ -457,7 +460,7 @@ export class Viewer {
 		cancelAnimationFrame(this.raf);
 		this.ro.disconnect();
 		this.controls.dispose();
-		this.buildProps(null, null);
+		this.buildProps(null, null, null);
 		this.fibres?.dispose();
 		for (const o of this.body.children) (o as THREE.Mesh).geometry.dispose();
 		for (const m of this.mats) m.dispose();
