@@ -1,0 +1,3290 @@
+{
+ "Barbell_Rear_Delt_Row": {
+  "zero": 1,
+  "vi": "Cúi người kéo tạ đòn vai sau",
+  "cam": 60,
+  "all": {
+   "pitch": 70,
+   "hip": 88,
+   "knee": 28,
+   "flat": 1,
+   "nflex": -10,
+   "pron": 150,
+   "grip": 0.9
+  },
+  "a": {
+   "elev": 72,
+   "plane": 14,
+   "elbow": 6,
+   "reach": {
+    "handL": [
+     "shoulderL",
+     0.14,
+     -0.56,
+     0.0
+    ],
+    "handR": [
+     "shoulderR",
+     -0.14,
+     -0.56,
+     0.0
+    ]
+   }
+  },
+  "b": {
+   "elev": 90,
+   "plane": 88,
+   "elbow": 130,
+   "reach": {
+    "handL": [
+     "shoulderL",
+     0.05,
+     -0.18,
+     -0.1
+    ],
+    "handR": [
+     "shoulderR",
+     -0.05,
+     -0.18,
+     -0.1
+    ]
+   }
+  }
+ },
+ "Sled_Overhead_Backward_Walk": {
+  "zero": 1,
+  "vi": "Đi lùi kéo sled tay giơ trên đầu",
+  "cam": 75,
+  "all": {
+   "pitch": -16,
+   "elev": 160,
+   "plane": 0,
+   "elbow": 5,
+   "pron": 90,
+   "grip": 0.9,
+   "prot": 4,
+   "nflex": -4
+  },
+  "frames": [
+   [
+    {
+     "r": {
+      "hip": -30,
+      "knee": 0,
+      "flat": 1
+     },
+     "l": {
+      "hip": 6,
+      "knee": 36,
+      "flat": 1
+     }
+    },
+    0.5,
+    0.5
+   ],
+   [
+    {
+     "r": {
+      "hip": 10,
+      "knee": 60,
+      "ankle": -10,
+      "flat": 0.3
+     },
+     "l": {
+      "hip": -12,
+      "knee": 8,
+      "flat": 1
+     }
+    },
+    0.5,
+    0.5
+   ],
+   [
+    {
+     "l": {
+      "hip": -30,
+      "knee": 0,
+      "flat": 1
+     },
+     "r": {
+      "hip": 6,
+      "knee": 36,
+      "flat": 1
+     }
+    },
+    0.5,
+    0.5
+   ],
+   [
+    {
+     "l": {
+      "hip": 10,
+      "knee": 60,
+      "ankle": -10,
+      "flat": 0.3
+     },
+     "r": {
+      "hip": -12,
+      "knee": 8,
+      "flat": 1
+     }
+    },
+    0.5,
+    0.5
+   ]
+  ],
+  "props": [
+   {
+    "t": "line",
+    "from": "handL",
+    "to": [
+     0.07,
+     0.22,
+     1.03
+    ],
+    "w": 0.014
+   },
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     -0.07,
+     0.22,
+     1.03
+    ],
+    "w": 0.014
+   },
+   {
+    "t": "cyl",
+    "r": 0.04,
+    "len": 0.75,
+    "axis": "z",
+    "at": [
+     0.24,
+     0.04,
+     1.35
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "cyl",
+    "r": 0.04,
+    "len": 0.75,
+    "axis": "z",
+    "at": [
+     -0.24,
+     0.04,
+     1.35
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.56,
+     0.07,
+     0.62
+    ],
+    "at": [
+     0,
+     0.115,
+     1.35
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.5,
+     0.06
+    ],
+    "at": [
+     0,
+     0.4,
+     1.06
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "cyl",
+    "r": 0.2,
+    "len": 0.05,
+    "axis": "y",
+    "at": [
+     0,
+     0.25,
+     1.42
+    ],
+    "fill": "ink"
+   }
+  ]
+ },
+ "Iron_Cross": {
+  "zero": 1,
+  "vi": "Ngồi xổm dang tay chữ thập",
+  "cam": 40,
+  "all": {
+   "pitch": 30,
+   "hip": 115,
+   "knee": 128,
+   "habd": 14,
+   "flat": 1,
+   "nflex": -8,
+   "pron": 90,
+   "grip": 0.9
+  },
+  "a": {
+   "elev": 114,
+   "plane": 0,
+   "elbow": 6
+  },
+  "b": {
+   "elev": 98,
+   "plane": 88,
+   "elbow": 4
+  }
+ },
+ "Clean_and_Jerk": {
+  "zero": 1,
+  "vi": "Clean và jerk",
+  "cam": 30,
+  "all": {
+   "pron": 90,
+   "grip": 0.9
+  },
+  "frames": [
+   [
+    {
+     "pitch": 46,
+     "hip": 112,
+     "knee": 118,
+     "habd": 14,
+     "flat": 1,
+     "nflex": -12,
+     "elev": 70,
+     "plane": 12,
+     "elbow": 8,
+     "reach": {
+      "handL": [
+       0.32,
+       0.225,
+       0.35
+      ],
+      "handR": [
+       -0.32,
+       0.225,
+       0.35
+      ]
+     }
+    },
+    0.5,
+    0.1
+   ],
+   [
+    {
+     "pitch": -8,
+     "hip": -8,
+     "knee": 0,
+     "flat": 1,
+     "nflex": -4,
+     "shrug": 1,
+     "elev": 5,
+     "plane": 5,
+     "elbow": 6,
+     "reach": {
+      "handL": [
+       "shoulderL",
+       0.06,
+       -0.56,
+       0.16
+      ],
+      "handR": [
+       "shoulderR",
+       -0.06,
+       -0.56,
+       0.16
+      ]
+     }
+    },
+    0.5,
+    1
+   ],
+   [
+    {
+     "pitch": 16,
+     "hip": 108,
+     "knee": 124,
+     "habd": 14,
+     "flat": 1,
+     "nflex": -8,
+     "elev": 88,
+     "plane": 78,
+     "elbow": 160,
+     "arot": 90
+    },
+    0.5,
+    1
+   ],
+   [
+    {
+     "pitch": 0,
+     "shrug": 0.5,
+     "elev": 178,
+     "plane": 0,
+     "elbow": 3,
+     "habd": 6,
+     "l": {
+      "hip": 35,
+      "knee": 50,
+      "flat": 1
+     },
+     "r": {
+      "hip": -20,
+      "knee": 13,
+      "flat": 1
+     }
+    },
+    0.5,
+    1
+   ]
+  ]
+ },
+ "Clean_and_Press": {
+  "zero": 1,
+  "vi": "Clean và press",
+  "cam": 30,
+  "all": {
+   "pron": 90,
+   "grip": 0.9
+  },
+  "frames": [
+   [
+    {
+     "pitch": 46,
+     "hip": 112,
+     "knee": 118,
+     "habd": 14,
+     "flat": 1,
+     "nflex": -12,
+     "elev": 70,
+     "plane": 12,
+     "elbow": 8,
+     "reach": {
+      "handL": [
+       0.32,
+       0.225,
+       0.35
+      ],
+      "handR": [
+       -0.32,
+       0.225,
+       0.35
+      ]
+     }
+    },
+    0.5,
+    0.1
+   ],
+   [
+    {
+     "pitch": -8,
+     "hip": -8,
+     "knee": 0,
+     "flat": 1,
+     "nflex": -4,
+     "shrug": 1,
+     "elev": 5,
+     "plane": 5,
+     "elbow": 6,
+     "reach": {
+      "handL": [
+       "shoulderL",
+       0.06,
+       -0.56,
+       0.16
+      ],
+      "handR": [
+       "shoulderR",
+       -0.06,
+       -0.56,
+       0.16
+      ]
+     }
+    },
+    0.5,
+    1
+   ],
+   [
+    {
+     "pitch": 16,
+     "hip": 108,
+     "knee": 124,
+     "habd": 14,
+     "flat": 1,
+     "nflex": -8,
+     "elev": 88,
+     "plane": 78,
+     "elbow": 160,
+     "arot": 90
+    },
+    0.5,
+    1
+   ],
+   [
+    {
+     "pitch": 0,
+     "elev": 178,
+     "plane": 0,
+     "elbow": 3,
+     "habd": 5,
+     "shrug": 0.3
+    },
+    0.5,
+    1
+   ]
+  ]
+ },
+ "Jerk_Balance": {
+  "zero": 1,
+  "vi": "Thăng bằng Jerk",
+  "cam": 62,
+  "a": {
+   "pitch": 0,
+   "nflex": 0,
+   "prot": 12,
+   "shrug": 5,
+   "elev": 50,
+   "plane": 15,
+   "elbow": 140,
+   "pron": 135,
+   "wrist": -10,
+   "grip": 0.9,
+   "reach": {
+    "handL": [
+     "shoulderL",
+     0.0,
+     0.02,
+     0.13
+    ],
+    "handR": [
+     "shoulderR",
+     0.0,
+     0.02,
+     0.13
+    ]
+   },
+   "l": {
+    "hip": 8,
+    "knee": 6,
+    "flat": 1
+   },
+   "r": {
+    "hip": -6,
+    "knee": 4,
+    "flat": 1
+   }
+  },
+  "b": {
+   "pitch": 0,
+   "nflex": -3,
+   "prot": 5,
+   "shrug": 18,
+   "elev": 176,
+   "plane": 6,
+   "elbow": 3,
+   "pron": 115,
+   "wrist": 0,
+   "grip": 1,
+   "l": {
+    "hip": 50,
+    "knee": 76,
+    "flat": 1
+   },
+   "r": {
+    "hip": -28,
+    "knee": 20,
+    "flat": 1
+   }
+  }
+ },
+ "Rack_Delivery": {
+  "zero": 1,
+  "vi": "Rack đòn lên vai",
+  "cam": 65,
+  "a": {
+   "pitch": 0,
+   "nflex": 0,
+   "prot": 0,
+   "shrug": 0,
+   "elev": 90,
+   "plane": 8,
+   "elbow": 92,
+   "arot": 178,
+   "pron": 100,
+   "wrist": 0,
+   "grip": 1,
+   "hip": 0,
+   "knee": 0,
+   "flat": 1
+  },
+  "b": {
+   "pitch": 0,
+   "nflex": 0,
+   "prot": 15,
+   "shrug": 8,
+   "elev": 50,
+   "plane": 15,
+   "elbow": 140,
+   "pron": 135,
+   "wrist": -12,
+   "grip": 0.7,
+   "reach": {
+    "handL": [
+     "shoulderL",
+     0.0,
+     0.02,
+     0.13
+    ],
+    "handR": [
+     "shoulderR",
+     0.0,
+     0.02,
+     0.13
+    ]
+   },
+   "hip": 0,
+   "knee": 0,
+   "flat": 1
+  }
+ },
+ "Double_Kettlebell_Jerk": {
+  "zero": 1,
+  "vi": "Jerk tạ ấm đôi",
+  "cam": 60,
+  "a": {
+   "pitch": 0,
+   "nflex": 0,
+   "prot": 12,
+   "shrug": 8,
+   "elev": 38,
+   "plane": 12,
+   "elbow": 130,
+   "pron": 85,
+   "wrist": 0,
+   "grip": 1,
+   "reach": {
+    "handL": [
+     "shoulderL",
+     -0.04,
+     0.0,
+     0.14
+    ],
+    "handR": [
+     "shoulderR",
+     0.04,
+     0.0,
+     0.14
+    ]
+   },
+   "hip": 4,
+   "knee": 6,
+   "flat": 1
+  },
+  "b": {
+   "pitch": 0,
+   "nflex": -3,
+   "prot": 5,
+   "shrug": 20,
+   "elev": 177,
+   "plane": 8,
+   "elbow": 4,
+   "pron": 90,
+   "wrist": 0,
+   "grip": 1,
+   "l": {
+    "hip": 45,
+    "knee": 68,
+    "flat": 1
+   },
+   "r": {
+    "hip": -26,
+    "knee": 18,
+    "flat": 1
+   }
+  }
+ },
+ "One-Arm_Kettlebell_Clean_and_Jerk": {
+  "zero": 1,
+  "vi": "Clean và Jerk tạ ấm một tay",
+  "cam": 335,
+  "hold1": "R",
+  "a": {
+   "pitch": 4,
+   "nflex": 0,
+   "prot": 0,
+   "shrug": 0,
+   "hip": 10,
+   "knee": 14,
+   "flat": 1,
+   "l": {
+    "elev": 0,
+    "plane": 5,
+    "elbow": 12,
+    "pron": 90,
+    "grip": 0.4
+   },
+   "r": {
+    "elev": 2,
+    "plane": 0,
+    "elbow": 5,
+    "pron": 90,
+    "wrist": 0,
+    "grip": 1
+   }
+  },
+  "b": {
+   "pitch": 0,
+   "nflex": -3,
+   "prot": 5,
+   "shrug": 10,
+   "hip": 54,
+   "knee": 86,
+   "flat": 1,
+   "r": {
+    "elev": 178,
+    "plane": 8,
+    "elbow": 4,
+    "pron": 90,
+    "wrist": 0,
+    "grip": 1,
+    "shrug": 22
+   },
+   "l": {
+    "elev": 8,
+    "plane": 12,
+    "elbow": 15,
+    "pron": 90,
+    "grip": 0.4
+   }
+  }
+ },
+ "Two-Arm_Kettlebell_Clean": {
+  "zero": 1,
+  "vi": "Clean tạ ấm hai tay",
+  "cam": 65,
+  "a": {
+   "pitch": 64,
+   "nflex": -25,
+   "prot": 0,
+   "shrug": 0,
+   "hip": 142,
+   "knee": 86,
+   "habd": 16,
+   "flat": 1,
+   "elev": 58,
+   "plane": 0,
+   "elbow": 6,
+   "pron": 90,
+   "wrist": 0,
+   "grip": 1,
+   "reach": {
+    "handL": [
+     "feet",
+     0.15,
+     0.32,
+     0.03
+    ],
+    "handR": [
+     "feet",
+     -0.15,
+     0.32,
+     0.03
+    ]
+   }
+  },
+  "b": {
+   "pitch": 0,
+   "nflex": 0,
+   "prot": 12,
+   "shrug": 6,
+   "hip": 4,
+   "knee": 6,
+   "flat": 1,
+   "elev": 38,
+   "plane": 12,
+   "elbow": 130,
+   "pron": 85,
+   "wrist": 0,
+   "grip": 1,
+   "reach": {
+    "handL": [
+     "shoulderL",
+     -0.04,
+     0.0,
+     0.14
+    ],
+    "handR": [
+     "shoulderR",
+     0.04,
+     0.0,
+     0.14
+    ]
+   }
+  }
+ },
+ "Circus_Bell": {
+  "zero": 1,
+  "vi": "Nhấc tạ circus bell",
+  "cam": 20,
+  "gear": null,
+  "kit": null,
+  "all": {
+   "habd": 20,
+   "hrot": 12,
+   "flat": 1,
+   "pron": 90,
+   "grip": 0.95
+  },
+  "a": {
+   "pitch": 82,
+   "flex": 20,
+   "nflex": 8,
+   "hip": 142,
+   "knee": 90,
+   "ankle": 25,
+   "elev": 60,
+   "plane": 10,
+   "elbow": 8,
+   "reach": {
+    "handL": [
+     0.07,
+     0.16,
+     0.26
+    ],
+    "handR": [
+     -0.05,
+     0.16,
+     0.26
+    ]
+   }
+  },
+  "b": {
+   "pitch": 2,
+   "flex": 2,
+   "hip": 0,
+   "knee": 3,
+   "ankle": 0,
+   "side": 2,
+   "elev": 40,
+   "plane": 15,
+   "elbow": 125,
+   "l": {
+    "elev": 72,
+    "plane": 88,
+    "elbow": 10,
+    "grip": 0.2
+   },
+   "reach": {
+    "handR": [
+     "shoulderR",
+     -0.03,
+     0.01,
+     0.15
+    ]
+   }
+  },
+  "props": [
+   {
+    "t": "cyl",
+    "r": 0.032,
+    "len": 0.36,
+    "axis": "x",
+    "at": [
+     "handR",
+     0,
+     0,
+     0
+    ],
+    "fill": "ink"
+   },
+   {
+    "t": "ball",
+    "r": 0.15,
+    "at": [
+     "handR",
+     0.18,
+     0,
+     0
+    ],
+    "fill": "ink"
+   },
+   {
+    "t": "ball",
+    "r": 0.15,
+    "at": [
+     "handR",
+     -0.18,
+     0,
+     0
+    ],
+    "fill": "ink"
+   }
+  ]
+ },
+ "Log_Lift": {
+  "zero": 1,
+  "vi": "Nâng tạ log",
+  "cam": 25,
+  "gear": null,
+  "kit": null,
+  "all": {
+   "habd": 10,
+   "hrot": 5,
+   "flat": 1,
+   "pron": 90,
+   "grip": 0.9
+  },
+  "a": {
+   "pitch": 72,
+   "flex": 16,
+   "nflex": 6,
+   "hip": 128,
+   "knee": 86,
+   "ankle": 25,
+   "elev": 55,
+   "plane": 12,
+   "elbow": 8,
+   "reach": {
+    "handL": [
+     0.23,
+     0.26,
+     0.36
+    ],
+    "handR": [
+     -0.23,
+     0.26,
+     0.36
+    ]
+   }
+  },
+  "b": {
+   "pitch": 16,
+   "flex": 4,
+   "nflex": -2,
+   "hip": 24,
+   "knee": 18,
+   "ankle": 10,
+   "elev": 40,
+   "plane": 15,
+   "elbow": 110,
+   "reach": {
+    "handL": [
+     0.23,
+     1.4,
+     0.34
+    ],
+    "handR": [
+     -0.23,
+     1.4,
+     0.34
+    ]
+   }
+  },
+  "props": [
+   {
+    "t": "cyl",
+    "r": 0.16,
+    "len": 1.35,
+    "axis": "x",
+    "at": [
+     "hands",
+     0,
+     -0.1,
+     0
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "cyl",
+    "r": 0.17,
+    "len": 0.06,
+    "axis": "x",
+    "at": [
+     "hands",
+     0.69,
+     -0.1,
+     0
+    ],
+    "fill": "ink"
+   },
+   {
+    "t": "cyl",
+    "r": 0.17,
+    "len": 0.06,
+    "axis": "x",
+    "at": [
+     "hands",
+     -0.69,
+     -0.1,
+     0
+    ],
+    "fill": "ink"
+   }
+  ]
+ },
+ "External_Rotation_with_Band": {
+  "zero": 1,
+  "vi": "Xoay ngoài vai với dây kháng lực",
+  "cam": 0,
+  "gear": null,
+  "kit": null,
+  "all": {
+   "pitch": 0,
+   "l": {
+    "elev": 3,
+    "plane": -4,
+    "elbow": 12,
+    "arot": 0,
+    "pron": 60,
+    "grip": 0.2
+   }
+  },
+  "a": {
+   "r": {
+    "elev": 6,
+    "plane": 0,
+    "elbow": 95,
+    "arot": 70,
+    "pron": 90,
+    "grip": 0.9
+   }
+  },
+  "b": {
+   "r": {
+    "elev": 6,
+    "plane": 0,
+    "elbow": 95,
+    "arot": -70,
+    "pron": 90,
+    "grip": 0.9
+   }
+  },
+  "props": [
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     0.95,
+     1.12,
+     0.22
+    ],
+    "w": 0.015
+   },
+   {
+    "t": "box",
+    "size": [
+     0.08,
+     1.2,
+     0.08
+    ],
+    "at": [
+     0.95,
+     0.6,
+     0.22
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "stack",
+    "at": [
+     0.99,
+     0.22
+    ]
+   }
+  ]
+ },
+ "Internal_Rotation_with_Band": {
+  "zero": 1,
+  "vi": "Xoay trong vai với dây kháng lực",
+  "cam": 0,
+  "gear": null,
+  "kit": null,
+  "all": {
+   "pitch": 0,
+   "l": {
+    "elev": 3,
+    "plane": -4,
+    "elbow": 12,
+    "arot": 0,
+    "pron": 60,
+    "grip": 0.2
+   }
+  },
+  "a": {
+   "r": {
+    "elev": 6,
+    "plane": 0,
+    "elbow": 95,
+    "arot": -55,
+    "pron": 90,
+    "grip": 0.9
+   }
+  },
+  "b": {
+   "r": {
+    "elev": 6,
+    "plane": 0,
+    "elbow": 95,
+    "arot": 70,
+    "pron": 90,
+    "grip": 0.9
+   }
+  },
+  "props": [
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     -0.95,
+     1.12,
+     0.22
+    ],
+    "w": 0.015
+   },
+   {
+    "t": "box",
+    "size": [
+     0.08,
+     1.2,
+     0.08
+    ],
+    "at": [
+     -0.95,
+     0.6,
+     0.22
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "stack",
+    "at": [
+     -0.99,
+     0.22
+    ]
+   }
+  ]
+ },
+ "Car_Drivers": {
+  "zero": 1,
+  "vi": "Xoay vô lăng",
+  "cam": 0,
+  "gear": null,
+  "kit": null,
+  "all": {
+   "pitch": 3,
+   "flex": 3,
+   "hip": 5,
+   "knee": 8,
+   "habd": 7,
+   "flat": 1,
+   "elev": 86,
+   "plane": 4,
+   "elbow": 10,
+   "pron": 90,
+   "grip": 0.9
+  },
+  "a": {
+   "reach": {
+    "handL": [
+     0.21,
+     1.36,
+     0.63
+    ],
+    "handR": [
+     -0.21,
+     1.36,
+     0.63
+    ]
+   }
+  },
+  "b": {
+   "reach": {
+    "handL": [
+     0.1485,
+     1.5085,
+     0.63
+    ],
+    "handR": [
+     -0.1485,
+     1.2115,
+     0.63
+    ]
+   }
+  },
+  "props": [
+   {
+    "t": "cyl",
+    "r": 0.2,
+    "len": 0.035,
+    "axis": "z",
+    "at": [
+     0,
+     1.36,
+     0.605
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Cable_Internal_Rotation": {
+  "zero": 1,
+  "vi": "Ngồi xoay trong vai với cáp",
+  "cam": 10,
+  "anchor": "pelvis",
+  "y": 0.13,
+  "all": {
+   "pitch": -4,
+   "hip": 86,
+   "knee": 14,
+   "habd": 8,
+   "flat": 0,
+   "ankle": 0,
+   "elev": 6,
+   "plane": 0,
+   "elbow": 90,
+   "grip": 0.8,
+   "pron": 90,
+   "l": {
+    "elev": 6,
+    "plane": 0,
+    "elbow": 90
+   },
+   "r": {
+    "elev": 40,
+    "plane": 0,
+    "elbow": 40,
+    "reach": {
+     "handR": [
+      "kneeR",
+      0,
+      0.06,
+      0
+     ]
+    }
+   }
+  },
+  "a": {
+   "l": {
+    "elev": 6,
+    "plane": 0,
+    "elbow": 90,
+    "arot": -85
+   }
+  },
+  "b": {
+   "l": {
+    "elev": 6,
+    "plane": 0,
+    "elbow": 90,
+    "arot": 62
+   }
+  },
+  "gear": "cable",
+  "kit": null,
+  "hold1": "L",
+  "props": [
+   {
+    "t": "line",
+    "from": "handL",
+    "to": [
+     0.95,
+     0.25,
+     0.2
+    ],
+    "w": 0.015
+   },
+   {
+    "t": "stack",
+    "at": [
+     1.02,
+     0.2
+    ]
+   }
+  ]
+ },
+ "External_Rotation_with_Cable": {
+  "zero": 1,
+  "vi": "Xoay ngoài vai với cáp",
+  "cam": 0,
+  "all": {
+   "pitch": -2,
+   "habd": 6,
+   "knee": 4,
+   "elev": 4,
+   "plane": 0,
+   "elbow": 90,
+   "grip": 0.8,
+   "pron": 90,
+   "l": {
+    "elev": 2,
+    "plane": 0,
+    "elbow": 8,
+    "grip": 0.2
+   },
+   "r": {
+    "elev": 4,
+    "plane": 0,
+    "elbow": 90
+   }
+  },
+  "a": {
+   "r": {
+    "elev": 4,
+    "plane": 0,
+    "elbow": 90,
+    "arot": 55
+   }
+  },
+  "b": {
+   "r": {
+    "elev": 4,
+    "plane": 0,
+    "elbow": 90,
+    "arot": -78
+   }
+  },
+  "gear": "cable",
+  "kit": null,
+  "hold1": "R",
+  "props": [
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     1.05,
+     1.02,
+     0.22
+    ],
+    "w": 0.015
+   },
+   {
+    "t": "stack",
+    "at": [
+     1.1,
+     0.18
+    ]
+   }
+  ]
+ },
+ "External_Rotation": {
+  "zero": 1,
+  "vi": "Nằm nghiêng xoay ngoài vai với tạ đơn",
+  "cam": 0,
+  "anchor": "pelvis",
+  "y": 0.6,
+  "all": {
+   "roll": 90,
+   "pitch": 0,
+   "hip": 6,
+   "knee": 12,
+   "flat": 0
+  },
+  "a": {
+   "l": {
+    "elev": 75,
+    "plane": 10,
+    "elbow": 115,
+    "grip": 0.2,
+    "reach": {
+     "handL": [
+      "head",
+      0.02,
+      -0.09,
+      0.06
+     ]
+    }
+   },
+   "r": {
+    "elev": 0,
+    "plane": 0,
+    "elbow": 90,
+    "arot": 0,
+    "pron": 90,
+    "grip": 0.9
+   }
+  },
+  "b": {
+   "l": {
+    "elev": 75,
+    "plane": 10,
+    "elbow": 115,
+    "grip": 0.2,
+    "reach": {
+     "handL": [
+      "head",
+      0.02,
+      -0.09,
+      0.06
+     ]
+    }
+   },
+   "r": {
+    "elev": 0,
+    "plane": 0,
+    "elbow": 90,
+    "arot": -90,
+    "pron": 90,
+    "grip": 0.9
+   }
+  },
+  "gear": "dumbbell",
+  "hold1": "R",
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     1.8,
+     0.07,
+     0.36
+    ],
+    "at": [
+     -0.08,
+     0.4,
+     0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     0.37,
+     0.12
+    ],
+    "at": [
+     -0.65,
+     0.185,
+     0
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     0.37,
+     0.12
+    ],
+    "at": [
+     0.45,
+     0.185,
+     0
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Kettlebell_Halo": {
+  "zero": 1,
+  "vi": "Xoay vòng đầu với kettlebell",
+  "cam": 20,
+  "all": {
+   "habd": 8,
+   "knee": 4,
+   "elev": 110,
+   "plane": 35,
+   "elbow": 100,
+   "grip": 0.8,
+   "pron": 90
+  },
+  "frames": [
+   [
+    {
+     "reach": {
+      "handL": [
+       "head",
+       0.07,
+       -0.12,
+       0.22
+      ],
+      "handR": [
+       "head",
+       -0.07,
+       -0.12,
+       0.22
+      ]
+     }
+    },
+    0.6,
+    0.0
+   ],
+   [
+    {
+     "reach": {
+      "handL": [
+       "head",
+       0.24,
+       0.02,
+       0.02
+      ],
+      "handR": [
+       "head",
+       0.12,
+       0.02,
+       0.06
+      ]
+     }
+    },
+    0.5,
+    0.4
+   ],
+   [
+    {
+     "reach": {
+      "handL": [
+       "head",
+       0.07,
+       0.0,
+       -0.2
+      ],
+      "handR": [
+       "head",
+       -0.07,
+       0.0,
+       -0.2
+      ]
+     }
+    },
+    0.6,
+    0.8
+   ],
+   [
+    {
+     "reach": {
+      "handL": [
+       "head",
+       -0.12,
+       0.02,
+       0.06
+      ],
+      "handR": [
+       "head",
+       -0.24,
+       0.02,
+       0.02
+      ]
+     }
+    },
+    0.5,
+    0.4
+   ]
+  ],
+  "gear": "kettlebell",
+  "hold1": "both"
+ },
+ "Barbell_Incline_Shoulder_Raise": {
+  "zero": 1,
+  "vi": "Nằm dốc nâng vai với tạ đòn",
+  "cam": 65,
+  "anchor": "pelvis",
+  "y": 0.53,
+  "support": "incline",
+  "all": {
+   "pitch": -48,
+   "hip": 36,
+   "knee": 94,
+   "habd": 12,
+   "flat": 1,
+   "elev": 132,
+   "plane": 14,
+   "elbow": 4,
+   "pron": 150,
+   "grip": 0.9,
+   "nflex": -8
+  },
+  "a": {
+   "prot": -10,
+   "shrug": 0,
+   "elev": 129
+  },
+  "b": {
+   "prot": 22,
+   "shrug": 6,
+   "elev": 133
+  },
+  "gear": "barbell"
+ },
+ "Smith_Incline_Shoulder_Raise": {
+  "zero": 1,
+  "vi": "Nâng vai trên ghế dốc máy Smith",
+  "cam": 80,
+  "anchor": "pelvis",
+  "y": 0.55,
+  "support": "seat",
+  "all": {
+   "pitch": -40,
+   "hip": 50,
+   "knee": 92,
+   "flat": 1,
+   "habd": 10,
+   "elev": 72,
+   "plane": 50,
+   "elbow": 108,
+   "pron": 160,
+   "grip": 0.9,
+   "l": {
+    "elev": 72,
+    "plane": 50,
+    "elbow": 108
+   },
+   "r": {
+    "elev": 72,
+    "plane": 50,
+    "elbow": 108
+   }
+  },
+  "a": {},
+  "b": {
+   "elev": 145,
+   "plane": 12,
+   "elbow": 8,
+   "l": {
+    "elev": 145,
+    "plane": 12,
+    "elbow": 8
+   },
+   "r": {
+    "elev": 145,
+    "plane": 12,
+    "elbow": 8
+   }
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.36,
+     0.8,
+     0.07
+    ],
+    "at": [
+     "back",
+     0,
+     -0.1,
+     -0.05
+    ],
+    "rot": [
+     -40,
+     0,
+     0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "line",
+    "from": [
+     -0.72,
+     0,
+     0.25
+    ],
+    "to": [
+     -0.72,
+     2.2,
+     0.25
+    ],
+    "w": 0.03,
+    "fill": "steel"
+   },
+   {
+    "t": "line",
+    "from": [
+     0.72,
+     0,
+     0.25
+    ],
+    "to": [
+     0.72,
+     2.2,
+     0.25
+    ],
+    "w": 0.03,
+    "fill": "steel"
+   }
+  ]
+ },
+ "Standing_Front_Barbell_Raise_Over_Head": {
+  "zero": 1,
+  "vi": "Nâng tạ đòn trước mặt qua đầu",
+  "cam": 65,
+  "all": {
+   "pitch": 0,
+   "habd": 6,
+   "elev": 10,
+   "plane": 5,
+   "elbow": 10,
+   "pron": 160,
+   "grip": 0.9
+  },
+  "a": {},
+  "b": {
+   "elev": 170,
+   "plane": 4,
+   "elbow": 8
+  }
+ },
+ "Straight_Raises_on_Incline_Bench": {
+  "zero": 1,
+  "vi": "Nâng tạ thẳng tay nằm úp ghế dốc",
+  "cam": 85,
+  "anchor": "pelvis",
+  "y": 0.75,
+  "all": {
+   "pitch": 75,
+   "habd": 8,
+   "hip": 62,
+   "knee": 38,
+   "ankle": -25,
+   "flat": 0,
+   "elev": 76,
+   "plane": 4,
+   "elbow": 4,
+   "pron": 160,
+   "grip": 0.9
+  },
+  "a": {},
+  "b": {
+   "elev": 186,
+   "plane": 5,
+   "elbow": 4
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.34,
+     0.07,
+     1.15
+    ],
+    "at": [
+     "chest",
+     0,
+     -0.14,
+     0.04
+    ],
+    "rot": [
+     -15,
+     0,
+     0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.5,
+     0.06
+    ],
+    "at": [
+     0,
+     0.25,
+     -0.05
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.62,
+     0.06
+    ],
+    "at": [
+     0,
+     0.31,
+     0.45
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Front_Cable_Raise": {
+  "zero": 1,
+  "vi": "Nâng cable một tay ra trước",
+  "cam": 40,
+  "all": {
+   "pitch": 0,
+   "habd": 6,
+   "l": {
+    "elev": 8,
+    "plane": 6,
+    "elbow": 10,
+    "pron": 150,
+    "grip": 0.9
+   },
+   "r": {
+    "elev": 30,
+    "plane": 45,
+    "elbow": 90,
+    "pron": 150
+   },
+   "reach": {
+    "handR": [
+     "hipR",
+     -0.04,
+     0.03,
+     0.02
+    ]
+   }
+  },
+  "a": {},
+  "b": {
+   "l": {
+    "elev": 96,
+    "plane": 6,
+    "elbow": 10,
+    "pron": 165,
+    "grip": 0.9
+   }
+  },
+  "kit": null,
+  "gear": "cable",
+  "props": [
+   {
+    "t": "line",
+    "from": "handL",
+    "to": [
+     0.12,
+     0.11,
+     -1.25
+    ],
+    "w": 0.014,
+    "fill": "pad"
+   },
+   {
+    "t": "cyl",
+    "r": 0.08,
+    "len": 0.06,
+    "axis": "x",
+    "at": [
+     0.12,
+     0.11,
+     -1.25
+    ]
+   },
+   {
+    "t": "stack",
+    "at": [
+     0.12,
+     -1.38
+    ]
+   }
+  ]
+ },
+ "Front_Dumbbell_Raise": {
+  "zero": 1,
+  "vi": "Nâng tạ đơn ra trước luân phiên",
+  "cam": 55,
+  "all": {
+   "pitch": 0,
+   "habd": 6,
+   "elbow": 8,
+   "pron": 150,
+   "grip": 0.9,
+   "l": {
+    "elev": 8,
+    "plane": 5,
+    "elbow": 10,
+    "pron": 90
+   },
+   "r": {
+    "elev": 8,
+    "plane": 5,
+    "elbow": 10,
+    "pron": 90
+   }
+  },
+  "frames": [
+   [
+    {
+     "l": {
+      "elev": 8,
+      "plane": 5,
+      "elbow": 10,
+      "pron": 90
+     },
+     "r": {
+      "elev": 8,
+      "plane": 5,
+      "elbow": 10,
+      "pron": 90
+     }
+    },
+    1.0,
+    0
+   ],
+   [
+    {
+     "l": {
+      "elev": 92,
+      "plane": 5,
+      "elbow": 12,
+      "pron": 165
+     },
+     "r": {
+      "elev": 8,
+      "plane": 5,
+      "elbow": 10,
+      "pron": 90
+     }
+    },
+    1.2,
+    1
+   ],
+   [
+    {
+     "l": {
+      "elev": 8,
+      "plane": 5,
+      "elbow": 10,
+      "pron": 90
+     },
+     "r": {
+      "elev": 92,
+      "plane": 5,
+      "elbow": 12,
+      "pron": 165
+     }
+    },
+    1.0,
+    1
+   ]
+  ]
+ },
+ "Front_Incline_Dumbbell_Raise": {
+  "zero": 1,
+  "vi": "Nâng tạ đơn ghế dốc ra trước",
+  "cam": -65,
+  "anchor": "pelvis",
+  "y": 0.55,
+  "all": {
+   "pitch": -42,
+   "hip": 48,
+   "knee": 90,
+   "habd": 14,
+   "flat": 1,
+   "nflex": -8,
+   "elev": 16,
+   "plane": 0,
+   "elbow": 5,
+   "pron": 155,
+   "grip": 0.9
+  },
+  "a": {},
+  "b": {
+   "elev": 122,
+   "shrug": 8
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.34,
+     0.07,
+     0.44
+    ],
+    "at": [
+     0,
+     0.405,
+     0.05
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.34,
+     0.9,
+     0.08
+    ],
+    "at": [
+     0,
+     0.7,
+     -0.345
+    ],
+    "rot": [
+     -42,
+     0,
+     0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.5,
+     0.08,
+     0.9
+    ],
+    "at": [
+     0,
+     0.04,
+     -0.35
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.08,
+     0.35,
+     0.08
+    ],
+    "at": [
+     0,
+     0.22,
+     0.05
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.08,
+     0.55,
+     0.08
+    ],
+    "at": [
+     0,
+     0.38,
+     -0.42
+    ],
+    "rot": [
+     -42,
+     0,
+     0
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Front_Two-Dumbbell_Raise": {
+  "zero": 1,
+  "vi": "Nâng tạ đơn phía trước",
+  "cam": 45,
+  "all": {
+   "habd": 6,
+   "knee": 4,
+   "elev": 10,
+   "plane": 0,
+   "elbow": 5,
+   "pron": 155,
+   "grip": 0.9
+  },
+  "a": {},
+  "b": {
+   "elev": 98,
+   "elbow": 10,
+   "shrug": 8
+  }
+ },
+ "Single_Dumbbell_Raise": {
+  "zero": 1,
+  "vi": "Nâng tạ đơn bằng hai tay",
+  "cam": 45,
+  "hold1": "both",
+  "all": {
+   "habd": 22,
+   "knee": 8,
+   "pitch": 8,
+   "elev": 8,
+   "plane": -14,
+   "elbow": 5,
+   "pron": 100,
+   "grip": 0.8
+  },
+  "a": {},
+  "b": {
+   "elev": 100,
+   "shrug": 8
+  }
+ },
+ "Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head": {
+  "zero": 1,
+  "vi": "Nâng tạ đơn thẳng tay lên trên đầu",
+  "cam": 45,
+  "all": {
+   "habd": 6,
+   "knee": 4,
+   "elev": 8,
+   "plane": 0,
+   "elbow": 5,
+   "pron": 155,
+   "grip": 0.9
+  },
+  "a": {},
+  "b": {
+   "elev": 176,
+   "shrug": 12,
+   "pron": 120
+  }
+ },
+ "Front_Plate_Raise": {
+  "vi": "Nâng đĩa tạ ra trước",
+  "cam": 45,
+  "a": {
+   "elev": 12,
+   "plane": 0,
+   "elbow": 4
+  },
+  "b": {
+   "elev": 104,
+   "plane": 0,
+   "elbow": 4,
+   "shrug": 6
+  }
+ },
+ "Lateral_Raise_-_With_Bands": {
+  "zero": 1,
+  "vi": "Nâng tay ngang với dây kháng lực",
+  "cam": 0,
+  "gear": "band",
+  "kit": null,
+  "all": {
+   "elev": 0,
+   "plane": 6,
+   "elbow": 12,
+   "pron": 90,
+   "grip": 0.9,
+   "habd": 6
+  },
+  "a": {
+   "elev": 0,
+   "plane": 6,
+   "elbow": 12,
+   "pron": 90
+  },
+  "b": {
+   "elev": 100,
+   "plane": 82,
+   "elbow": 12,
+   "pron": 150
+  },
+  "props": [
+   {
+    "t": "line",
+    "from": "handL",
+    "to": [
+     0.16,
+     0.04,
+     0.0
+    ],
+    "w": 0.018,
+    "fill": "red"
+   },
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     -0.16,
+     0.04,
+     0.0
+    ],
+    "w": 0.018,
+    "fill": "red"
+   },
+   {
+    "t": "line",
+    "from": [
+     0.16,
+     0.04,
+     0.0
+    ],
+    "to": [
+     -0.16,
+     0.04,
+     0.0
+    ],
+    "w": 0.018,
+    "fill": "red"
+   }
+  ]
+ },
+ "Cable_Lateral_Raise_Behind_Back": {
+  "zero": 1,
+  "vi": "Dâng vai ngang cáp sau lưng",
+  "cam": 20,
+  "gear": "cable",
+  "kit": null,
+  "all": {
+   "pitch": 2,
+   "habd": 10,
+   "elbow": 14,
+   "grip": 0.9
+  },
+  "a": {
+   "l": {
+    "elev": 10,
+    "plane": 160,
+    "elbow": 25,
+    "pron": 90
+   },
+   "r": {
+    "elev": 2,
+    "plane": 5,
+    "elbow": 10,
+    "pron": 90
+   },
+   "reach": {
+    "handL": [
+     -0.1,
+     0.96,
+     -0.12
+    ]
+   }
+  },
+  "b": {
+   "l": {
+    "elev": 93,
+    "plane": 88,
+    "elbow": 12,
+    "pron": 110
+   },
+   "r": {
+    "elev": 2,
+    "plane": 5,
+    "elbow": 10,
+    "pron": 90
+   }
+  },
+  "props": [
+   {
+    "t": "line",
+    "from": "handL",
+    "to": [
+     -0.72,
+     0.86,
+     -0.42
+    ],
+    "w": 0.014,
+    "fill": "ink"
+   },
+   {
+    "t": "stack",
+    "at": [
+     -0.86,
+     -0.42
+    ]
+   },
+   {
+    "t": "cyl",
+    "r": 0.05,
+    "len": 0.08,
+    "axis": "y",
+    "at": [
+     -0.72,
+     0.86,
+     -0.42
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Cable_Seated_Lateral_Raise": {
+  "zero": 1,
+  "vi": "Dang vai ngồi bằng cáp",
+  "cam": 0,
+  "anchor": "pelvis",
+  "y": 0.52,
+  "gear": "cable",
+  "kit": null,
+  "all": {
+   "pitch": 55,
+   "hip": 142,
+   "knee": 90,
+   "habd": 30,
+   "hrot": 18,
+   "flat": 1,
+   "elev": 55,
+   "plane": 10,
+   "elbow": 20,
+   "pron": 90,
+   "grip": 0.85
+  },
+  "a": {
+   "elev": 55,
+   "plane": 8,
+   "elbow": 20
+  },
+  "b": {
+   "elev": 92,
+   "plane": 86,
+   "elbow": 18
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.34,
+     0.07,
+     1.15
+    ],
+    "at": [
+     "pelvis",
+     0,
+     -0.15,
+     -0.55
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     0.34,
+     0.08
+    ],
+    "at": [
+     0,
+     0.17,
+     -0.25
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     0.34,
+     0.08
+    ],
+    "at": [
+     0,
+     0.17,
+     -0.85
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "line",
+    "from": "handL",
+    "to": [
+     0.78,
+     0.12,
+     0.42
+    ],
+    "w": 0.012,
+    "fill": "ink"
+   },
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     -0.78,
+     0.12,
+     0.42
+    ],
+    "w": 0.012,
+    "fill": "ink"
+   },
+   {
+    "t": "stack",
+    "at": [
+     0.84,
+     0.45
+    ]
+   },
+   {
+    "t": "stack",
+    "at": [
+     -0.84,
+     0.45
+    ]
+   }
+  ]
+ },
+ "Cable_Y_Raise": {
+  "zero": 1,
+  "vi": "Nâng tay chữ Y với cáp",
+  "cam": 55,
+  "gear": "cable",
+  "kit": null,
+  "all": {
+   "habd": 8,
+   "grip": 0.9
+  },
+  "a": {
+   "r": {
+    "elev": 30,
+    "plane": -50,
+    "elbow": 18,
+    "pron": 20
+   },
+   "l": {
+    "elev": 2,
+    "plane": 5,
+    "elbow": 10,
+    "pron": 90
+   }
+  },
+  "b": {
+   "r": {
+    "elev": 138,
+    "plane": 45,
+    "elbow": 6,
+    "pron": 90
+   },
+   "l": {
+    "elev": 2,
+    "plane": 5,
+    "elbow": 10,
+    "pron": 90
+   }
+  },
+  "props": [
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     0.0,
+     0.14,
+     0.82
+    ],
+    "w": 0.014,
+    "fill": "ink"
+   },
+   {
+    "t": "stack",
+    "at": [
+     0.0,
+     0.92
+    ]
+   },
+   {
+    "t": "cyl",
+    "r": 0.05,
+    "len": 0.08,
+    "axis": "x",
+    "at": [
+     0.0,
+     0.14,
+     0.82
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Alternating_Deltoid_Raise": {
+  "zero": 1,
+  "vi": "Nâng vai luân phiên trước và ngang",
+  "cam": 25,
+  "all": {
+   "habd": 6,
+   "elbow": 10,
+   "pron": 90,
+   "grip": 0.95
+  },
+  "frames": [
+   [
+    {},
+    0.5,
+    0
+   ],
+   [
+    {
+     "elev": 82,
+     "plane": 6,
+     "elbow": 12
+    },
+    0.9,
+    1
+   ],
+   [
+    {},
+    0.5,
+    0
+   ],
+   [
+    {
+     "elev": 94,
+     "plane": 88,
+     "elbow": 12,
+     "pron": 120
+    },
+    0.9,
+    1
+   ]
+  ]
+ },
+ "Crucifix": {
+  "zero": 1,
+  "vi": "Giữ tạ dang tay kiểu Crucifix",
+  "cam": 15,
+  "all": {
+   "pitch": 0,
+   "habd": 4,
+   "elev": 90,
+   "plane": 90,
+   "pron": 90,
+   "grip": 0.9
+  },
+  "a": {
+   "elev": 80,
+   "plane": 88,
+   "elbow": 100,
+   "arot": -85
+  },
+  "b": {
+   "elev": 90,
+   "plane": 90,
+   "elbow": 4,
+   "arot": 0
+  },
+  "props": [
+   {
+    "t": "line",
+    "from": "handL",
+    "to": [
+     "handL",
+     0,
+     0.52,
+     0
+    ],
+    "w": 0.04,
+    "fill": "ink"
+   },
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     "handR",
+     0,
+     0.52,
+     0
+    ],
+    "w": 0.04,
+    "fill": "ink"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.12,
+     0.14,
+     0.07
+    ],
+    "at": [
+     "handL",
+     0,
+     0.55,
+     0
+    ],
+    "fill": "ink"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.12,
+     0.14,
+     0.07
+    ],
+    "at": [
+     "handR",
+     0,
+     0.55,
+     0
+    ],
+    "fill": "ink"
+   }
+  ]
+ },
+ "Dumbbell_Raise": {
+  "zero": 1,
+  "vi": "Nâng tạ đơn lên ngang vai",
+  "cam": 25,
+  "all": {
+   "elev": 4,
+   "plane": 10,
+   "elbow": 10,
+   "pron": 155,
+   "grip": 0.9
+  },
+  "a": {},
+  "b": {
+   "elev": 112,
+   "plane": 82,
+   "elbow": 135,
+   "arot": 12,
+   "pron": 155,
+   "grip": 0.9,
+   "shrug": 8
+  }
+ },
+ "Dumbbell_Scaption": {
+  "zero": 1,
+  "vi": "Nâng tạ đơn trong mặt phẳng bả vai",
+  "cam": 10,
+  "all": {
+   "pron": 90,
+   "grip": 0.9
+  },
+  "a": {
+   "elev": 4,
+   "plane": 5,
+   "elbow": 6
+  },
+  "b": {
+   "elev": 91,
+   "plane": 32,
+   "elbow": 2
+  }
+ },
+ "Lean-Away_Dumbbell_Lateral_Raise": {
+  "zero": 1,
+  "vi": "Dâng vai ngang nghiêng người với tạ đơn",
+  "cam": 15,
+  "hold1": "R",
+  "all": {
+   "roll": -18,
+   "pitch": 3,
+   "flat": 1,
+   "l": {
+    "elev": 70,
+    "plane": 85,
+    "elbow": 25,
+    "pron": 90,
+    "grip": 0.8
+   },
+   "r": {
+    "plane": 90,
+    "elbow": 8,
+    "pron": 90,
+    "grip": 0.9
+   },
+   "reach": {
+    "handL": [
+     0.33,
+     1.23,
+     0.05
+    ]
+   }
+  },
+  "a": {
+   "r": {
+    "elev": 18
+   }
+  },
+  "b": {
+   "r": {
+    "elev": 108
+   }
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     1.7,
+     0.1
+    ],
+    "at": [
+     0.38,
+     0.85,
+     0.05
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.55,
+     0.05,
+     0.45
+    ],
+    "at": [
+     0.38,
+     0.025,
+     0.05
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Lying_One-Arm_Lateral_Raise": {
+  "zero": 1,
+  "vi": "Nằm sấp dang tạ đơn một tay",
+  "cam": 240,
+  "anchor": "pelvis",
+  "y": 0.64,
+  "hold1": "R",
+  "all": {
+   "pitch": 90,
+   "hip": 45,
+   "knee": 10,
+   "flat": 0,
+   "ankle": -20,
+   "pron": 90,
+   "grip": 0.9,
+   "l": {
+    "elev": 80,
+    "plane": 10,
+    "elbow": 90,
+    "grip": 0.7
+   },
+   "reach": {
+    "handL": [
+     0.16,
+     0.3,
+     0.58
+    ]
+   }
+  },
+  "a": {
+   "r": {
+    "elev": 90,
+    "plane": 0,
+    "elbow": 42
+   }
+  },
+  "b": {
+   "r": {
+    "elev": 94,
+    "plane": 90,
+    "elbow": 4
+   }
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.3,
+     0.07,
+     1.15
+    ],
+    "at": [
+     0,
+     0.495,
+     0.2
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.46,
+     0.06
+    ],
+    "at": [
+     0.12,
+     0.23,
+     -0.3
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.46,
+     0.06
+    ],
+    "at": [
+     -0.12,
+     0.23,
+     -0.3
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.46,
+     0.06
+    ],
+    "at": [
+     0.12,
+     0.23,
+     0.58
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.46,
+     0.06
+    ],
+    "at": [
+     -0.12,
+     0.23,
+     0.58
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "One-Arm_Incline_Lateral_Raise": {
+  "zero": 1,
+  "vi": "Nâng tạ ngang một tay trên ghế dốc",
+  "cam": 90,
+  "anchor": "pelvis",
+  "y": 0.62,
+  "hold1": "R",
+  "all": {
+   "yaw": 90,
+   "roll": 45,
+   "hip": 2,
+   "knee": 5,
+   "ankle": -15,
+   "flat": 0,
+   "pron": 90,
+   "grip": 0.9,
+   "l": {
+    "hip": 48,
+    "knee": 58,
+    "elev": 16,
+    "plane": 0,
+    "elbow": 35,
+    "grip": 0.5
+   }
+  },
+  "a": {
+   "r": {
+    "elev": 25,
+    "plane": 10,
+    "elbow": 70
+   },
+   "reach": {
+    "handL": [
+     0.17,
+     0.5,
+     -0.15
+    ],
+    "handR": [
+     0.16,
+     0.73,
+     -0.1
+    ]
+   }
+  },
+  "b": {
+   "r": {
+    "elev": 135,
+    "plane": 90,
+    "elbow": 4
+   },
+   "reach": {
+    "handL": [
+     0.17,
+     0.5,
+     -0.15
+    ]
+   }
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.3,
+     0.07,
+     1.15
+    ],
+    "at": [
+     0,
+     0.814,
+     -0.584
+    ],
+    "rot": [
+     45,
+     0,
+     0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.34,
+     0.07,
+     0.32
+    ],
+    "at": [
+     0,
+     0.445,
+     -0.08
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.05,
+     0.42,
+     0.05
+    ],
+    "at": [
+     0.13,
+     0.21,
+     -0.08
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.05,
+     0.42,
+     0.05
+    ],
+    "at": [
+     -0.13,
+     0.21,
+     -0.08
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.08,
+     0.06,
+     1.0
+    ],
+    "at": [
+     0,
+     0.768,
+     -0.63
+    ],
+    "rot": [
+     45,
+     0,
+     0
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.6,
+     0.06
+    ],
+    "at": [
+     0,
+     0.3,
+     -0.2
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "One-Arm_Side_Laterals": {
+  "zero": 1,
+  "vi": "Nâng tạ ngang một tay",
+  "cam": 0,
+  "gear": "dumbbell",
+  "hold1": "L",
+  "all": {
+   "pitch": 3,
+   "side": 6,
+   "habd": 6,
+   "hip": 0,
+   "knee": 3,
+   "flat": 1,
+   "elev": 32,
+   "plane": 88,
+   "elbow": 30,
+   "pron": 90,
+   "grip": 0.55,
+   "l": {
+    "elev": 3,
+    "plane": 88,
+    "elbow": 4,
+    "pron": 90,
+    "grip": 0.85
+   },
+   "reach": {
+    "handR": [
+     -0.47,
+     1.06,
+     0.03
+    ]
+   }
+  },
+  "b": {
+   "l": {
+    "elev": 96,
+    "plane": 90,
+    "elbow": 14,
+    "pron": 150,
+    "grip": 0.85,
+    "wrist": -6
+   }
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.3,
+     0.07,
+     1.15
+    ],
+    "at": [
+     -0.62,
+     0.62,
+     -0.18
+    ],
+    "rot": [
+     -65,
+     0,
+     0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.36,
+     0.08,
+     0.45
+    ],
+    "at": [
+     -0.62,
+     0.04,
+     -0.35
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     0.26,
+     0.1
+    ],
+    "at": [
+     -0.62,
+     0.2,
+     -0.4
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Power_Partials": {
+  "zero": 1,
+  "vi": "Nâng tạ đơn sang ngang tầm vai",
+  "cam": 0,
+  "all": {
+   "pitch": 0,
+   "habd": 6,
+   "hip": 0,
+   "knee": 3,
+   "flat": 1,
+   "elev": 2,
+   "plane": 86,
+   "elbow": 3,
+   "pron": 90,
+   "grip": 0.9
+  },
+  "b": {
+   "elev": 88,
+   "plane": 90,
+   "elbow": 4,
+   "pron": 150,
+   "wrist": -4
+  }
+ },
+ "Prone_Dumbbell_Y_Raise": {
+  "zero": 1,
+  "vi": "Nằm sấp nâng tạ chữ Y",
+  "cam": 58,
+  "anchor": "body",
+  "y": 0,
+  "all": {
+   "pitch": 90,
+   "nflex": -8,
+   "hip": 0,
+   "knee": 0,
+   "habd": 4,
+   "ankle": -25,
+   "flat": 0,
+   "elev": 138,
+   "plane": 98,
+   "elbow": 4,
+   "pron": 25,
+   "grip": 0.8,
+   "prot": 10
+  },
+  "b": {
+   "elev": 132,
+   "plane": 138,
+   "elbow": 4,
+   "pron": 25,
+   "grip": 0.8,
+   "prot": 18
+  }
+ },
+ "Seated_Side_Lateral_Raise": {
+  "zero": 1,
+  "vi": "Nâng tạ sang bên khi ngồi",
+  "cam": 0,
+  "anchor": "pelvis",
+  "y": 0.52,
+  "all": {
+   "pitch": 0,
+   "hip": 90,
+   "knee": 92,
+   "habd": 14,
+   "flat": 1,
+   "ankle": 0,
+   "elev": 6,
+   "plane": 90,
+   "elbow": 4,
+   "pron": 90,
+   "grip": 0.9
+  },
+  "b": {
+   "elev": 92,
+   "plane": 90,
+   "elbow": 14,
+   "pron": 150,
+   "wrist": -6
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.3,
+     0.07,
+     1.1
+    ],
+    "at": [
+     0,
+     0.37,
+     -0.4
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.24,
+     0.33,
+     0.06
+    ],
+    "at": [
+     0,
+     0.17,
+     -0.75
+    ]
+   },
+   {
+    "t": "box",
+    "size": [
+     0.24,
+     0.33,
+     0.06
+    ],
+    "at": [
+     0,
+     0.17,
+     -0.05
+    ]
+   }
+  ]
+ },
+ "Machine_Lateral_Raise": {
+  "zero": 1,
+  "vi": "Dâng vai ngang bằng máy",
+  "cam": 20,
+  "anchor": "pelvis",
+  "y": 0.52,
+  "kit": null,
+  "gear": null,
+  "all": {
+   "pitch": 0,
+   "hip": 90,
+   "knee": 92,
+   "habd": 12,
+   "flat": 1,
+   "ankle": 0,
+   "elev": 8,
+   "plane": 82,
+   "elbow": 16,
+   "pron": 90,
+   "grip": 0.55
+  },
+  "b": {
+   "elev": 94,
+   "plane": 90,
+   "elbow": 14,
+   "pron": 90,
+   "grip": 0.55
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.42,
+     0.07,
+     0.42
+    ],
+    "at": [
+     0,
+     0.375,
+     -0.1
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.34,
+     0.52,
+     0.07
+    ],
+    "at": [
+     0,
+     0.78,
+     -0.21
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     0.36,
+     0.1
+    ],
+    "at": [
+     0,
+     0.18,
+     -0.14
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     1.05,
+     0.08
+    ],
+    "at": [
+     0,
+     0.525,
+     -0.3
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     1.1,
+     0.07,
+     0.07
+    ],
+    "at": [
+     0,
+     1.12,
+     -0.16
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.07,
+     1.1,
+     0.07
+    ],
+    "at": [
+     0.52,
+     0.55,
+     -0.16
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.07,
+     1.1,
+     0.07
+    ],
+    "at": [
+     -0.52,
+     0.55,
+     -0.16
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "line",
+    "from": [
+     0.2,
+     1.12,
+     -0.16
+    ],
+    "to": "elbowL",
+    "w": 0.022,
+    "fill": "steel"
+   },
+   {
+    "t": "line",
+    "from": [
+     -0.2,
+     1.12,
+     -0.16
+    ],
+    "to": "elbowR",
+    "w": 0.022,
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.2,
+     0.12
+    ],
+    "at": [
+     "elbowL",
+     0.05,
+     0.12,
+     0
+    ],
+    "fill": "pad",
+    "turn": true
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.2,
+     0.12
+    ],
+    "at": [
+     "elbowR",
+     -0.05,
+     0.12,
+     0
+    ],
+    "fill": "pad",
+    "turn": true
+   },
+   {
+    "t": "stack",
+    "at": [
+     0,
+     -0.6
+    ]
+   }
+  ]
+ }
+}

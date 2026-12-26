@@ -1,0 +1,2283 @@
+{
+ "Lying_Dumbbell_Tricep_Extension": {
+  "zero": 1,
+  "vi": "Nằm duỗi tay sau với tạ đơn",
+  "cam": 70,
+  "anchor": "pelvis",
+  "y": 0.52,
+  "support": "bench",
+  "all": {
+   "pitch": -90,
+   "hip": 6,
+   "knee": 92,
+   "habd": 12,
+   "elev": 90,
+   "plane": 2,
+   "pron": 90,
+   "grip": 0.9
+  },
+  "a": {
+   "elbow": 115
+  },
+  "b": {
+   "elbow": 5
+  }
+ },
+ "One_Arm_Pronated_Dumbbell_Triceps_Extension": {
+  "zero": 1,
+  "vi": "Nằm duỗi tay sau một tay cầm sấp",
+  "cam": 70,
+  "anchor": "pelvis",
+  "y": 0.52,
+  "support": "bench",
+  "hold1": "L",
+  "all": {
+   "pitch": -90,
+   "hip": 6,
+   "knee": 92,
+   "habd": 12,
+   "l": {
+    "elev": 90,
+    "plane": 2,
+    "pron": 165,
+    "grip": 0.9
+   },
+   "r": {
+    "elev": 45,
+    "plane": 20,
+    "elbow": 100,
+    "pron": 90,
+    "grip": 0.3
+   },
+   "reach": {
+    "handR": [
+     "shoulderL",
+     -0.04,
+     0.14,
+     0.0
+    ]
+   }
+  },
+  "a": {
+   "l": {
+    "elbow": 110
+   }
+  },
+  "b": {
+   "l": {
+    "elbow": 5
+   }
+  }
+ },
+ "One_Arm_Supinated_Dumbbell_Triceps_Extension": {
+  "zero": 1,
+  "vi": "Nằm duỗi tay sau một tay cầm ngửa",
+  "cam": 70,
+  "anchor": "pelvis",
+  "y": 0.52,
+  "support": "bench",
+  "hold1": "L",
+  "all": {
+   "pitch": -90,
+   "hip": 6,
+   "knee": 92,
+   "habd": 12,
+   "l": {
+    "elev": 90,
+    "plane": 2,
+    "pron": 0,
+    "grip": 0.9
+   },
+   "r": {
+    "elev": 45,
+    "plane": 20,
+    "elbow": 100,
+    "pron": 90,
+    "grip": 0.3
+   },
+   "reach": {
+    "handR": [
+     "shoulderL",
+     -0.04,
+     0.14,
+     0.0
+    ]
+   }
+  },
+  "a": {
+   "l": {
+    "elbow": 105
+   }
+  },
+  "b": {
+   "l": {
+    "elbow": 5
+   }
+  }
+ },
+ "Tate_Press": {
+  "zero": 1,
+  "vi": "Tate press tạ đơn",
+  "cam": 60,
+  "anchor": "pelvis",
+  "y": 0.52,
+  "support": "bench",
+  "all": {
+   "pitch": -90,
+   "hip": 6,
+   "knee": 92,
+   "habd": 12,
+   "pron": 160,
+   "grip": 0.9
+  },
+  "a": {
+   "elev": 60,
+   "plane": 60,
+   "elbow": 120,
+   "arot": 45,
+   "reach": {
+    "handL": [
+     0.14,
+     0.72,
+     -0.36
+    ],
+    "handR": [
+     -0.14,
+     0.72,
+     -0.36
+    ]
+   }
+  },
+  "b": {
+   "elev": 90,
+   "plane": 0,
+   "elbow": 5,
+   "arot": 0
+  }
+ },
+ "Lying_Triceps_Press": {
+  "zero": 1,
+  "vi": "Nằm duỗi tay sau với thanh tạ",
+  "cam": 70,
+  "anchor": "pelvis",
+  "y": 0.52,
+  "support": "bench",
+  "all": {
+   "pitch": -90,
+   "hip": 6,
+   "knee": 92,
+   "habd": 12,
+   "elev": 90,
+   "plane": 2,
+   "pron": 165,
+   "grip": 0.95
+  },
+  "a": {
+   "elbow": 128
+  },
+  "b": {
+   "elbow": 5
+  }
+ },
+ "Overhead_Triceps": {
+  "zero": 1,
+  "vi": "Ngồi bắt chéo chân giãn tay sau qua đầu",
+  "cam": 50,
+  "anchor": "pelvis",
+  "y": 0.13,
+  "all": {
+   "pitch": 2,
+   "hip": 86,
+   "habd": 45,
+   "hrot": 86,
+   "knee": 125,
+   "flat": 0,
+   "grip": 0.3,
+   "pron": 90,
+   "l": {
+    "elev": 28,
+    "plane": 28,
+    "elbow": 50
+   },
+   "r": {
+    "elev": 170,
+    "plane": 15,
+    "elbow": 120,
+    "pron": 90
+   }
+  },
+  "a": {
+   "reach": {
+    "handL": [
+     "kneeL",
+     0.0,
+     0.05,
+     0.0
+    ],
+    "handR": [
+     "head",
+     -0.03,
+     -0.09,
+     -0.14
+    ]
+   }
+  },
+  "b": {
+   "reach": {
+    "handL": [
+     "kneeL",
+     0.0,
+     0.05,
+     0.0
+    ],
+    "handR": [
+     "head",
+     -0.06,
+     -0.08,
+     -0.22
+    ]
+   }
+  }
+ },
+ "Tricep_Side_Stretch": {
+  "zero": 1,
+  "vi": "Giãn tay sau ngang ngực",
+  "cam": 15,
+  "all": {
+   "pitch": 0,
+   "elev": 0,
+   "plane": 0,
+   "elbow": 8,
+   "pron": 90,
+   "grip": 0.2
+  },
+  "a": {},
+  "b": {
+   "r": {
+    "elev": 86,
+    "plane": -65,
+    "elbow": 100,
+    "pron": 90
+   },
+   "l": {
+    "elev": 50,
+    "plane": -55,
+    "elbow": 85
+   },
+   "reach": {
+    "handR": [
+     "shoulderL",
+     0.02,
+     0.02,
+     0.02
+    ],
+    "handL": [
+     "elbowR",
+     0.02,
+     0.05,
+     0.02
+    ]
+   }
+  }
+ },
+ "Triceps_Stretch": {
+  "zero": 1,
+  "vi": "Giãn tay sau qua đầu",
+  "cam": 20,
+  "all": {
+   "pitch": 0,
+   "elev": 0,
+   "plane": 0,
+   "elbow": 6,
+   "pron": 90,
+   "grip": 0.2
+  },
+  "a": {},
+  "b": {
+   "r": {
+    "elev": 170,
+    "plane": 12,
+    "elbow": 130,
+    "pron": 90
+   },
+   "l": {
+    "elev": 150,
+    "plane": -35,
+    "elbow": 50
+   },
+   "reach": {
+    "handR": [
+     "head",
+     -0.02,
+     -0.1,
+     -0.14
+    ],
+    "handL": [
+     "elbowR",
+     0.03,
+     0.05,
+     0.0
+    ]
+   }
+  }
+ },
+ "Supine_Chest_Throw": {
+  "zero": 1,
+  "vi": "Nằm ngửa ném bóng ngực",
+  "cam": 65,
+  "anchor": "body",
+  "gear": "ball",
+  "all": {
+   "pitch": -90,
+   "hip": 46,
+   "knee": 102,
+   "habd": 12,
+   "flat": 1,
+   "grip": 0.8,
+   "pron": 90,
+   "elev": 40,
+   "plane": 15,
+   "elbow": 100
+  },
+  "a": {
+   "elev": 35,
+   "plane": 15,
+   "elbow": 105,
+   "reach": {
+    "handL": [
+     "chest",
+     0.11,
+     0.07,
+     0.09
+    ],
+    "handR": [
+     "chest",
+     -0.11,
+     0.07,
+     0.09
+    ]
+   }
+  },
+  "b": {
+   "elev": 92,
+   "plane": 5,
+   "elbow": 4,
+   "pron": 90
+  }
+ },
+ "Speed_Band_Overhead_Triceps": {
+  "zero": 1,
+  "vi": "Ngồi ghế dốc duỗi tay sau với dây band",
+  "cam": 100,
+  "anchor": "pelvis",
+  "y": 0.53,
+  "gear": "band",
+  "kit": null,
+  "all": {
+   "pitch": -20,
+   "hip": 70,
+   "knee": 92,
+   "habd": 10,
+   "flat": 1,
+   "grip": 0.9,
+   "pron": 165,
+   "elev": 155,
+   "plane": 15,
+   "elbow": 115,
+   "nflex": -4
+  },
+  "a": {
+   "reach": {
+    "handL": [
+     "head",
+     0.11,
+     0.04,
+     -0.15
+    ],
+    "handR": [
+     "head",
+     -0.11,
+     0.04,
+     -0.15
+    ]
+   }
+  },
+  "b": {
+   "elev": 166,
+   "plane": 2,
+   "elbow": 5
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.32,
+     0.07,
+     0.45
+    ],
+    "at": [
+     0,
+     0.415,
+     0.06
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.32,
+     0.78,
+     0.07
+    ],
+    "at": [
+     0,
+     0.84,
+     -0.24
+    ],
+    "rot": [
+     -20,
+     0,
+     0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.48,
+     0.06,
+     0.72
+    ],
+    "at": [
+     0,
+     0.03,
+     -0.15
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.08,
+     0.4,
+     0.08
+    ],
+    "at": [
+     0,
+     0.22,
+     0.05
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.08,
+     0.72,
+     0.08
+    ],
+    "at": [
+     0,
+     0.4,
+     -0.3
+    ],
+    "rot": [
+     -20,
+     0,
+     0
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "line",
+    "from": "handL",
+    "to": [
+     0.0,
+     0.08,
+     -0.56
+    ],
+    "w": 0.03,
+    "fill": "red"
+   },
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     0.0,
+     0.08,
+     -0.56
+    ],
+    "w": 0.03,
+    "fill": "red"
+   }
+  ]
+ },
+ "Incline_Barbell_Triceps_Extension": {
+  "vi": "Duỗi tay sau với tạ đòn trên ghế dốc",
+  "cam": 90,
+  "anchor": "pelvis",
+  "y": 0.57,
+  "support": "none",
+  "all": {
+   "pitch": -35,
+   "hip": 42,
+   "knee": 95,
+   "habd": 12,
+   "flat": 1,
+   "pron": 165,
+   "grip": 0.9
+  },
+  "a": {
+   "elev": 170,
+   "plane": 0,
+   "elbow": 110,
+   "reach": {
+    "handL": [
+     "head",
+     0.12,
+     -0.08,
+     -0.16
+    ],
+    "handR": [
+     "head",
+     -0.12,
+     -0.08,
+     -0.16
+    ]
+   }
+  },
+  "b": {
+   "elev": 170,
+   "plane": 0,
+   "elbow": 5,
+   "reach": {
+    "handL": [
+     "head",
+     0.12,
+     0.46,
+     -0.15
+    ],
+    "handR": [
+     "head",
+     -0.12,
+     0.46,
+     -0.15
+    ]
+   }
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.34,
+     0.9,
+     0.08
+    ],
+    "at": [
+     "pelvis",
+     0,
+     0.17,
+     -0.23
+    ],
+    "rot": [
+     -35,
+     0,
+     0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.36,
+     0.08,
+     0.42
+    ],
+    "at": [
+     "pelvis",
+     0,
+     -0.145,
+     0.06
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.3,
+     0.4,
+     0.55
+    ],
+    "at": [
+     0,
+     0.2,
+     -0.05
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     0.22,
+     0.1
+    ],
+    "at": [
+     0,
+     0.5,
+     -0.2
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Standing_Overhead_Barbell_Triceps_Extension": {
+  "vi": "Duỗi tay sau đầu với tạ đòn khi đứng",
+  "cam": 90,
+  "all": {
+   "pron": 165,
+   "grip": 0.9
+  },
+  "a": {
+   "elev": 175,
+   "plane": 0,
+   "elbow": 110,
+   "reach": {
+    "handL": [
+     "head",
+     0.12,
+     -0.03,
+     -0.17
+    ],
+    "handR": [
+     "head",
+     -0.12,
+     -0.03,
+     -0.17
+    ]
+   }
+  },
+  "b": {
+   "elev": 178,
+   "plane": 0,
+   "elbow": 5,
+   "reach": {
+    "handL": [
+     "head",
+     0.12,
+     0.46,
+     0.04
+    ],
+    "handR": [
+     "head",
+     -0.12,
+     0.46,
+     0.04
+    ]
+   }
+  }
+ },
+ "Standing_Towel_Triceps_Extension": {
+  "vi": "Duỗi tay sau với khăn khi đứng",
+  "cam": 90,
+  "all": {
+   "pron": 90,
+   "grip": 1
+  },
+  "a": {
+   "elev": 175,
+   "plane": 0,
+   "elbow": 110,
+   "reach": {
+    "handL": [
+     "head",
+     0.055,
+     -0.03,
+     -0.17
+    ],
+    "handR": [
+     "head",
+     -0.055,
+     -0.03,
+     -0.17
+    ]
+   }
+  },
+  "b": {
+   "elev": 178,
+   "plane": 0,
+   "elbow": 5,
+   "reach": {
+    "handL": [
+     "head",
+     0.07,
+     0.46,
+     0.03
+    ],
+    "handR": [
+     "head",
+     -0.07,
+     0.46,
+     0.03
+    ]
+   }
+  },
+  "props": [
+   {
+    "t": "line",
+    "from": "hands",
+    "to": [
+     0,
+     1.33,
+     -0.56
+    ],
+    "w": 0.03,
+    "fill": "pad"
+   },
+   {
+    "t": "cyl",
+    "r": 0.055,
+    "len": 0.86,
+    "axis": "y",
+    "at": [
+     0.11,
+     0.43,
+     -0.72
+    ],
+    "fill": "ink"
+   },
+   {
+    "t": "cyl",
+    "r": 0.055,
+    "len": 0.86,
+    "axis": "y",
+    "at": [
+     -0.11,
+     0.43,
+     -0.72
+    ],
+    "fill": "ink"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.32,
+     0.55,
+     0.18
+    ],
+    "at": [
+     0,
+     1.1,
+     -0.72
+    ],
+    "fill": "ink"
+   },
+   {
+    "t": "ball",
+    "r": 0.105,
+    "at": [
+     0,
+     1.49,
+     -0.72
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "line",
+    "from": [
+     0.17,
+     1.32,
+     -0.68
+    ],
+    "to": [
+     0.03,
+     1.33,
+     -0.56
+    ],
+    "w": 0.055,
+    "fill": "ink"
+   },
+   {
+    "t": "line",
+    "from": [
+     -0.17,
+     1.32,
+     -0.68
+    ],
+    "to": [
+     -0.03,
+     1.33,
+     -0.56
+    ],
+    "w": 0.055,
+    "fill": "ink"
+   }
+  ]
+ },
+ "Cable_Incline_Triceps_Extension": {
+  "vi": "Duỗi tay sau trên ghế dốc cáp",
+  "cam": 90,
+  "anchor": "pelvis",
+  "y": 0.58,
+  "support": "none",
+  "cable": [
+   0,
+   0.8,
+   -1.0
+  ],
+  "kit": {
+   "rope": null
+  },
+  "all": {
+   "pitch": -30,
+   "hip": 45,
+   "knee": 95,
+   "habd": 12,
+   "flat": 1,
+   "elev": 90,
+   "plane": 0,
+   "pron": 165,
+   "grip": 0.9
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.34,
+     0.9,
+     0.08
+    ],
+    "at": [
+     "pelvis",
+     0,
+     0.19,
+     -0.21
+    ],
+    "rot": [
+     -30,
+     0,
+     0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.36,
+     0.08,
+     0.42
+    ],
+    "at": [
+     "pelvis",
+     0,
+     -0.145,
+     0.06
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.3,
+     0.42,
+     0.55
+    ],
+    "at": [
+     0,
+     0.21,
+     -0.05
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     0.22,
+     0.1
+    ],
+    "at": [
+     0,
+     0.51,
+     -0.2
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "cyl",
+    "r": 0.016,
+    "len": 0.5,
+    "axis": "x",
+    "at": "hands",
+    "fill": "steel"
+   }
+  ]
+ },
+ "Cable_Rope_Overhead_Triceps_Extension": {
+  "vi": "Duỗi tay sau qua đầu bằng dây cáp",
+  "cam": 90,
+  "kit": {
+   "rope": true
+  },
+  "all": {
+   "pron": 90,
+   "grip": 1
+  },
+  "a": {
+   "elev": 175,
+   "plane": 0,
+   "elbow": 110,
+   "reach": {
+    "handL": [
+     "head",
+     0.045,
+     -0.03,
+     -0.17
+    ],
+    "handR": [
+     "head",
+     -0.045,
+     -0.03,
+     -0.17
+    ]
+   }
+  },
+  "b": {
+   "elev": 178,
+   "plane": 0,
+   "elbow": 5,
+   "reach": {
+    "handL": [
+     "head",
+     0.08,
+     0.46,
+     0.03
+    ],
+    "handR": [
+     "head",
+     -0.08,
+     0.46,
+     0.03
+    ]
+   }
+  }
+ },
+ "Kneeling_Cable_Triceps_Extension": {
+  "zero": 1,
+  "vi": "Quỳ duỗi tay sau cable qua đầu",
+  "cam": 90,
+  "anchor": "body",
+  "y": 0,
+  "all": {
+   "pitch": 80,
+   "hip": 80,
+   "knee": 90,
+   "flat": 0,
+   "ankle": -60,
+   "habd": 8,
+   "elev": 162,
+   "plane": 6,
+   "pron": 150,
+   "grip": 0.9,
+   "nflex": -10
+  },
+  "a": {
+   "elbow": 168
+  },
+  "b": {
+   "elbow": 6
+  },
+  "gear": "cable",
+  "cable": [
+   0,
+   1.2,
+   -1.6
+  ],
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     1.15,
+     0.07,
+     0.34
+    ],
+    "at": [
+     0,
+     0.455,
+     0.62
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.12,
+     0.42,
+     0.28
+    ],
+    "at": [
+     -0.45,
+     0.21,
+     0.62
+    ]
+   },
+   {
+    "t": "box",
+    "size": [
+     0.12,
+     0.42,
+     0.28
+    ],
+    "at": [
+     0.45,
+     0.21,
+     0.62
+    ]
+   },
+   {
+    "t": "cyl",
+    "r": 0.015,
+    "len": 0.5,
+    "axis": "x",
+    "at": [
+     "hands",
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "Standing_Low-Pulley_One-Arm_Triceps_Extension": {
+  "zero": 1,
+  "vi": "Đứng duỗi tay sau một tay với cáp thấp",
+  "cam": 25,
+  "all": {
+   "pitch": 0,
+   "habd": 8,
+   "l": {
+    "elev": 178,
+    "plane": 5,
+    "arot": -90,
+    "pron": 50,
+    "grip": 0.85
+   },
+   "r": {
+    "elev": 140,
+    "plane": -25,
+    "elbow": 75,
+    "pron": 90,
+    "grip": 0.5
+   },
+   "reach": {
+    "handR": [
+     "elbowL",
+     0,
+     0,
+     0.02
+    ]
+   }
+  },
+  "a": {
+   "l": {
+    "elbow": 130
+   }
+  },
+  "b": {
+   "l": {
+    "elbow": 5,
+    "arot": 0
+   }
+  },
+  "gear": "cable",
+  "cable": [
+   0.15,
+   -1.5,
+   -1.3
+  ]
+ },
+ "Triceps_Overhead_Extension_with_Rope": {
+  "zero": 1,
+  "vi": "Đứng duỗi tay sau qua đầu với dây thừng",
+  "cam": 90,
+  "all": {
+   "pitch": 8,
+   "l": {
+    "hip": 6,
+    "knee": 8,
+    "flat": 1
+   },
+   "r": {
+    "hip": -3,
+    "knee": 3,
+    "flat": 1
+   },
+   "elev": 176,
+   "plane": 5,
+   "arot": -90,
+   "pron": 90,
+   "grip": 0.9,
+   "shrug": 4
+  },
+  "a": {
+   "elbow": 125
+  },
+  "b": {
+   "elbow": 6,
+   "arot": 0
+  },
+  "gear": "cable",
+  "kit": {
+   "rope": true
+  },
+  "cable": [
+   0,
+   -1.5,
+   -1.4
+  ]
+ },
+ "Dumbbell_One-Arm_Triceps_Extension": {
+  "zero": 1,
+  "vi": "Đứng duỗi tay sau một tay với tạ đơn",
+  "cam": 30,
+  "all": {
+   "pitch": 2,
+   "habd": 8,
+   "l": {
+    "elev": 176,
+    "plane": 8,
+    "arot": -90,
+    "pron": 60,
+    "grip": 0.85
+   },
+   "r": {
+    "elev": 22,
+    "plane": 42,
+    "elbow": 105,
+    "pron": 90,
+    "grip": 0.5
+   },
+   "reach": {
+    "handR": [
+     "hipR",
+     -0.07,
+     -0.02,
+     0.03
+    ]
+   }
+  },
+  "a": {
+   "l": {
+    "elbow": 128
+   }
+  },
+  "b": {
+   "l": {
+    "elbow": 5,
+    "arot": 0
+   }
+  },
+  "gear": "dumbbell",
+  "hold1": "L"
+ },
+ "Seated_Triceps_Press": {
+  "zero": 1,
+  "vi": "Ngồi duỗi tay sau đầu với tạ đơn",
+  "cam": 35,
+  "anchor": "pelvis",
+  "y": 0.55,
+  "support": "seat",
+  "all": {
+   "pitch": -5,
+   "hip": 85,
+   "knee": 92,
+   "habd": 12,
+   "flat": 1,
+   "elev": 176,
+   "plane": 5,
+   "arot": -90,
+   "pron": 70,
+   "grip": 0.85,
+   "shrug": 2
+  },
+  "a": {
+   "elbow": 130
+  },
+  "b": {
+   "elbow": 0,
+   "arot": 0
+  },
+  "gear": "dumbbell",
+  "hold1": "both",
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.34,
+     0.6,
+     0.07
+    ],
+    "at": [
+     "back",
+     0,
+     -0.15,
+     -0.12
+    ],
+    "rot": [
+     -5,
+     0,
+     0
+    ],
+    "fill": "pad"
+   }
+  ]
+ },
+ "Standing_Dumbbell_Triceps_Extension": {
+  "vi": "Duỗi cơ tay sau bằng tạ đơn khi đứng",
+  "hold1": "both",
+  "gear": "dumbbell",
+  "cam": 60
+ },
+ "Standing_One-Arm_Dumbbell_Triceps_Extension": {
+  "like": "Standing_Dumbbell_Triceps_Extension",
+  "vi": "Duỗi cơ tay sau một tay với tạ đơn khi đứng",
+  "hold1": "L",
+  "cam": 60,
+  "a": {
+   "r": {
+    "elev": 0,
+    "plane": 0,
+    "elbow": 0,
+    "pron": 90,
+    "grip": 0,
+    "arot": 0
+   }
+  },
+  "b": {
+   "r": {
+    "elev": 0,
+    "plane": 0,
+    "elbow": 0,
+    "pron": 90,
+    "grip": 0,
+    "arot": 0
+   }
+  }
+ },
+ "Kettlebell_Overhead_Triceps_Extension": {
+  "like": "Standing_Dumbbell_Triceps_Extension",
+  "vi": "Duỗi tay sau trên đầu với kettlebell",
+  "gear": "kettlebell",
+  "hold1": "both",
+  "cam": 60
+ },
+ "Sled_Overhead_Triceps_Extension": {
+  "vi": "Duỗi tay sau qua đầu với sled",
+  "cam": 75,
+  "gear": null,
+  "kit": null,
+  "all": {
+   "pitch": 14,
+   "nflex": -4,
+   "l": {
+    "hip": 32,
+    "knee": 10,
+    "flat": 1,
+    "habd": 3
+   },
+   "r": {
+    "hip": 0,
+    "knee": 0,
+    "flat": 1,
+    "habd": 3
+   }
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.55,
+     0.1,
+     1.0
+    ],
+    "at": [
+     0,
+     0.05,
+     -1.85
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.07,
+     0.55,
+     0.07
+    ],
+    "at": [
+     0,
+     0.37,
+     -1.45
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "cyl",
+    "r": 0.22,
+    "len": 0.12,
+    "axis": "x",
+    "at": [
+     0,
+     0.32,
+     -1.95
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "line",
+    "from": "handL",
+    "to": [
+     0,
+     0.55,
+     -1.45
+    ],
+    "w": 0.014,
+    "fill": "ink"
+   },
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     0,
+     0.55,
+     -1.45
+    ],
+    "w": 0.014,
+    "fill": "ink"
+   }
+  ]
+ },
+ "Body_Tricep_Press": {
+  "zero": 1,
+  "vi": "Đẩy tay sau dựa xà",
+  "cam": 80,
+  "gear": null,
+  "kit": null,
+  "anchor": "feet",
+  "all": {
+   "hip": 0,
+   "knee": 0,
+   "habd": 0,
+   "flat": 1,
+   "plane": 0,
+   "pron": 90,
+   "grip": 0.9
+  },
+  "a": {
+   "pitch": 47,
+   "hip": 0,
+   "knee": 0,
+   "elev": 170,
+   "plane": 25,
+   "elbow": 90,
+   "reach": {
+    "handL": [
+     0.2,
+     1.22,
+     1.32
+    ],
+    "handR": [
+     -0.2,
+     1.22,
+     1.32
+    ]
+   }
+  },
+  "b": {
+   "pitch": 34,
+   "hip": 0,
+   "knee": 0,
+   "elev": 132,
+   "plane": 0,
+   "elbow": 8,
+   "reach": {
+    "handL": [
+     0.2,
+     1.22,
+     1.32
+    ],
+    "handR": [
+     -0.2,
+     1.22,
+     1.32
+    ]
+   }
+  },
+  "props": [
+   {
+    "t": "cyl",
+    "r": 0.025,
+    "len": 1.32,
+    "axis": "x",
+    "at": [
+     0,
+     1.22,
+     1.32
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     1.5,
+     0.06
+    ],
+    "at": [
+     0.63,
+     0.75,
+     1.32
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     1.5,
+     0.06
+    ],
+    "at": [
+     -0.63,
+     0.75,
+     1.32
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Cable_One_Arm_Tricep_Extension": {
+  "zero": 1,
+  "vi": "Duỗi tay sau một tay cáp",
+  "cam": 285,
+  "gear": "cable",
+  "kit": null,
+  "all": {
+   "pitch": 5,
+   "nflex": 0,
+   "l": {
+    "elev": 2,
+    "plane": 14,
+    "elbow": 34,
+    "pron": 100,
+    "grip": 0.3,
+    "hip": 8,
+    "knee": 10,
+    "flat": 1
+   },
+   "r": {
+    "elev": 4,
+    "plane": 6,
+    "pron": 0,
+    "grip": 0.9,
+    "hip": -6,
+    "knee": 6,
+    "flat": 1,
+    "elbow": 124
+   }
+  },
+  "a": {
+   "r": {
+    "elev": 4,
+    "plane": 6,
+    "pron": 0,
+    "grip": 0.9,
+    "hip": -6,
+    "knee": 6,
+    "flat": 1,
+    "elbow": 124
+   }
+  },
+  "b": {
+   "r": {
+    "elev": 4,
+    "plane": 6,
+    "pron": 0,
+    "grip": 0.9,
+    "hip": -6,
+    "knee": 6,
+    "flat": 1,
+    "elbow": 4
+   }
+  },
+  "props": [
+   {
+    "t": "stack",
+    "at": [
+     -0.24,
+     0.74
+    ]
+   },
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     -0.24,
+     2.05,
+     0.74
+    ],
+    "w": 0.012
+   },
+   {
+    "t": "cyl",
+    "r": 0.018,
+    "len": 0.12,
+    "axis": "z",
+    "at": [
+     "handR",
+     0,
+     0.02,
+     0.0
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Reverse_Grip_Triceps_Pushdown": {
+  "zero": 1,
+  "vi": "Duỗi tay sau cáp gồng ngửa",
+  "cam": 285,
+  "gear": "cable",
+  "kit": null,
+  "all": {
+   "pitch": 5,
+   "nflex": 0,
+   "hip": -4,
+   "knee": 4,
+   "flat": 1,
+   "elev": 0,
+   "plane": 3,
+   "arot": 0,
+   "pron": 0,
+   "grip": 0.9
+  },
+  "a": {
+   "elbow": 124
+  },
+  "b": {
+   "elbow": 4
+  },
+  "props": [
+   {
+    "t": "stack",
+    "at": [
+     0,
+     0.74
+    ]
+   },
+   {
+    "t": "line",
+    "from": [
+     "hands",
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     2.05,
+     0.74
+    ],
+    "w": 0.012
+   },
+   {
+    "t": "cyl",
+    "r": 0.02,
+    "len": 0.44,
+    "axis": "x",
+    "at": [
+     "hands",
+     0,
+     0,
+     0
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Triceps_Pushdown": {
+  "zero": 1,
+  "vi": "Duỗi tay sau với cáp",
+  "cam": 285,
+  "gear": "cable",
+  "kit": null,
+  "all": {
+   "pitch": 5,
+   "nflex": 0,
+   "hip": -4,
+   "knee": 4,
+   "flat": 1,
+   "elev": 0,
+   "plane": 3,
+   "arot": 0,
+   "pron": 165,
+   "grip": 0.9
+  },
+  "a": {
+   "elbow": 124
+  },
+  "b": {
+   "elbow": 4
+  },
+  "props": [
+   {
+    "t": "stack",
+    "at": [
+     0,
+     0.74
+    ]
+   },
+   {
+    "t": "line",
+    "from": [
+     "hands",
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     2.05,
+     0.74
+    ],
+    "w": 0.012
+   },
+   {
+    "t": "cyl",
+    "r": 0.02,
+    "len": 0.44,
+    "axis": "x",
+    "at": [
+     "hands",
+     0,
+     0,
+     0
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Triceps_Pushdown_-_Rope_Attachment": {
+  "zero": 1,
+  "vi": "Duỗi tay sau với dây thừng",
+  "cam": 285,
+  "gear": "cable",
+  "kit": null,
+  "all": {
+   "pitch": 5,
+   "nflex": 0,
+   "hip": -4,
+   "knee": 4,
+   "flat": 1,
+   "elev": 0,
+   "plane": 4,
+   "arot": 16,
+   "pron": 90,
+   "grip": 0.9
+  },
+  "a": {
+   "elbow": 124
+  },
+  "b": {
+   "elbow": 4
+  },
+  "props": [
+   {
+    "t": "stack",
+    "at": [
+     0,
+     0.74
+    ]
+   },
+   {
+    "t": "line",
+    "from": "handL",
+    "to": [
+     "hands",
+     0,
+     0.13,
+     0.0
+    ],
+    "w": 0.022,
+    "fill": "ink"
+   },
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     "hands",
+     0,
+     0.13,
+     0.0
+    ],
+    "w": 0.022,
+    "fill": "ink"
+   },
+   {
+    "t": "line",
+    "from": [
+     "hands",
+     0,
+     0.13,
+     0.0
+    ],
+    "to": [
+     0,
+     2.05,
+     0.74
+    ],
+    "w": 0.012
+   }
+  ]
+ },
+ "Triceps_Pushdown_-_V-Bar_Attachment": {
+  "zero": 1,
+  "vi": "Duỗi tay sau với thanh chữ V",
+  "cam": 285,
+  "gear": "cable",
+  "kit": null,
+  "all": {
+   "pitch": 5,
+   "nflex": 0,
+   "hip": -4,
+   "knee": 4,
+   "flat": 1,
+   "elev": 0,
+   "plane": 3,
+   "arot": 0,
+   "pron": 165,
+   "grip": 0.9
+  },
+  "a": {
+   "elbow": 124
+  },
+  "b": {
+   "elbow": 4
+  },
+  "props": [
+   {
+    "t": "stack",
+    "at": [
+     0,
+     0.74
+    ]
+   },
+   {
+    "t": "line",
+    "from": "handL",
+    "to": [
+     "hands",
+     0,
+     0.06,
+     0.0
+    ],
+    "w": 0.02,
+    "fill": "steel"
+   },
+   {
+    "t": "line",
+    "from": "handR",
+    "to": [
+     "hands",
+     0,
+     0.06,
+     0.0
+    ],
+    "w": 0.02,
+    "fill": "steel"
+   },
+   {
+    "t": "line",
+    "from": [
+     "hands",
+     0,
+     0.06,
+     0.0
+    ],
+    "to": [
+     0,
+     2.05,
+     0.74
+    ],
+    "w": 0.012
+   }
+  ]
+ },
+ "Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension": {
+  "zero": 1,
+  "vi": "Ngồi cúi người duỗi tay sau một tay với tạ đơn",
+  "cam": 85,
+  "all": {
+   "pitch": 78,
+   "nflex": -32,
+   "hip": 168,
+   "knee": 92,
+   "habd": 10,
+   "flat": 1,
+   "elev": -20,
+   "plane": 10,
+   "elbow": 92,
+   "pron": 90,
+   "grip": 0.85,
+   "l": {
+    "elev": -20,
+    "plane": 10,
+    "elbow": 92,
+    "pron": 90,
+    "grip": 0.85
+   },
+   "r": {
+    "elev": 55,
+    "plane": 10,
+    "elbow": 100,
+    "pron": 90,
+    "grip": 0.2
+   },
+   "reach": {
+    "handR": [
+     "kneeR",
+     -0.02,
+     0.07,
+     -0.08
+    ]
+   }
+  },
+  "a": {
+   "l": {
+    "elbow": 92
+   }
+  },
+  "b": {
+   "l": {
+    "elbow": 6
+   }
+  },
+  "hold1": "L",
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.32,
+     0.07,
+     1.15
+    ],
+    "at": [
+     "pelvis",
+     0,
+     -0.145,
+     -0.42
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.31,
+     0.06
+    ],
+    "at": [
+     0.12,
+     0.155,
+     -0.35
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.31,
+     0.06
+    ],
+    "at": [
+     -0.12,
+     0.155,
+     -0.35
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.31,
+     0.06
+    ],
+    "at": [
+     0.12,
+     0.155,
+     -1.25
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.31,
+     0.06
+    ],
+    "at": [
+     -0.12,
+     0.155,
+     -1.25
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": {
+  "zero": 1,
+  "vi": "Ngồi cúi người duỗi tay sau hai tay với tạ đơn",
+  "cam": 85,
+  "all": {
+   "pitch": 78,
+   "nflex": -32,
+   "hip": 168,
+   "knee": 92,
+   "habd": 18,
+   "flat": 1,
+   "elev": -20,
+   "plane": 10,
+   "elbow": 92,
+   "pron": 90,
+   "grip": 0.85
+  },
+  "a": {
+   "elbow": 92
+  },
+  "b": {
+   "elbow": 6
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.32,
+     0.07,
+     1.15
+    ],
+    "at": [
+     "pelvis",
+     0,
+     -0.145,
+     -0.42
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.31,
+     0.06
+    ],
+    "at": [
+     0.12,
+     0.155,
+     -0.35
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.31,
+     0.06
+    ],
+    "at": [
+     -0.12,
+     0.155,
+     -0.35
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.31,
+     0.06
+    ],
+    "at": [
+     0.12,
+     0.155,
+     -1.25
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.06,
+     0.31,
+     0.06
+    ],
+    "at": [
+     -0.12,
+     0.155,
+     -1.25
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension": {
+  "zero": 1,
+  "vi": "Cúi người duỗi tay sau một tay với tạ đơn",
+  "cam": 85,
+  "all": {
+   "pitch": 82,
+   "nflex": -32,
+   "hip": 80,
+   "knee": 12,
+   "flat": 1,
+   "elev": -20,
+   "plane": 8,
+   "elbow": 90,
+   "pron": 90,
+   "grip": 0.85,
+   "l": {
+    "elev": -20,
+    "plane": 8,
+    "elbow": 90,
+    "pron": 90,
+    "grip": 0.85
+   },
+   "r": {
+    "elev": 82,
+    "plane": 0,
+    "elbow": 10,
+    "pron": 90,
+    "grip": 0.2
+   }
+  },
+  "a": {
+   "l": {
+    "elbow": 90
+   }
+  },
+  "b": {
+   "l": {
+    "elbow": 6
+   }
+  },
+  "hold1": "L"
+ },
+ "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": {
+  "zero": 1,
+  "vi": "Cúi người duỗi tay sau hai tay với tạ đơn",
+  "cam": 85,
+  "all": {
+   "pitch": 82,
+   "nflex": -32,
+   "hip": 80,
+   "knee": 12,
+   "flat": 1,
+   "elev": -20,
+   "plane": 8,
+   "elbow": 90,
+   "pron": 90,
+   "grip": 0.85
+  },
+  "a": {
+   "elbow": 90
+  },
+  "b": {
+   "elbow": 6
+  }
+ },
+ "Tricep_Dumbbell_Kickback": {
+  "like": "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+  "vi": "Kickback tay sau với tạ đơn"
+ },
+ "Machine_Triceps_Extension": {
+  "zero": 1,
+  "vi": "Ngồi duỗi tay sau bằng máy",
+  "cam": 15,
+  "anchor": "pelvis",
+  "y": 0.53,
+  "gear": null,
+  "kit": null,
+  "all": {
+   "pitch": -4,
+   "hip": 86,
+   "knee": 90,
+   "habd": 10,
+   "flat": 1,
+   "elev": 156,
+   "plane": 26,
+   "arot": -45,
+   "elbow": 118,
+   "pron": 90,
+   "grip": 0.9,
+   "wrist": 0
+  },
+  "a": {
+   "elbow": 122
+  },
+  "b": {
+   "elbow": 8
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.44,
+     0.08,
+     0.44
+    ],
+    "at": [
+     0,
+     0.39,
+     0.0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.34,
+     0.35,
+     0.34
+    ],
+    "at": [
+     0,
+     0.175,
+     0.0
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.38,
+     0.62,
+     0.07
+    ],
+    "at": [
+     0,
+     0.77,
+     -0.18
+    ],
+    "rot": [
+     -4,
+     0,
+     0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.14,
+     0.34,
+     0.12
+    ],
+    "at": [
+     0.27,
+     1.13,
+     0.1
+    ],
+    "rot": [
+     25,
+     0,
+     0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.14,
+     0.34,
+     0.12
+    ],
+    "at": [
+     -0.27,
+     1.13,
+     0.1
+    ],
+    "rot": [
+     25,
+     0,
+     0
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "stack",
+    "at": [
+     -0.62,
+     -0.05
+    ]
+   },
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     1.76,
+     0.1
+    ],
+    "at": [
+     -0.45,
+     0.88,
+     -0.28
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     1.76,
+     0.1
+    ],
+    "at": [
+     0.45,
+     0.88,
+     -0.28
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "cyl",
+    "r": 0.025,
+    "len": 0.16,
+    "axis": "y",
+    "at": [
+     "handL",
+     0,
+     0,
+     0
+    ],
+    "fill": "ink"
+   },
+   {
+    "t": "cyl",
+    "r": 0.025,
+    "len": 0.16,
+    "axis": "y",
+    "at": [
+     "handR",
+     0,
+     0,
+     0
+    ],
+    "fill": "ink"
+   }
+  ]
+ }
+}

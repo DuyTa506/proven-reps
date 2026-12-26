@@ -1,0 +1,1312 @@
+{
+ "Adductor": {
+  "zero": 1,
+  "vi": "Lăn foam cơ khép đùi",
+  "cam": 60,
+  "anchor": "body",
+  "y": 0,
+  "support": "floor",
+  "all": {
+   "pitch": 62,
+   "nflex": -10,
+   "elev": 25,
+   "plane": 20,
+   "elbow": 80,
+   "pron": 95,
+   "grip": 0.2,
+   "l": {
+    "hip": -25,
+    "habd": 42,
+    "hrot": 52,
+    "knee": 95,
+    "flat": 0,
+    "ankle": -15
+   },
+   "r": {
+    "hip": -28,
+    "habd": 3,
+    "knee": 6,
+    "flat": 0,
+    "ankle": -55
+   },
+   "reach": {
+    "handL": [
+     "shoulderL",
+     0.06,
+     -0.32,
+     0.16
+    ],
+    "handR": [
+     "shoulderR",
+     -0.06,
+     -0.32,
+     0.16
+    ]
+   }
+  },
+  "a": {
+   "shift": 0.0
+  },
+  "b": {
+   "shift": 0.2
+  },
+  "props": [
+   {
+    "t": "cyl",
+    "r": 0.085,
+    "len": 0.4,
+    "axis": "x",
+    "at": [
+     0.26,
+     0.085,
+     -0.19
+    ],
+    "fill": "pad"
+   }
+  ]
+ },
+ "Side_Leg_Raises": {
+  "zero": 1,
+  "vi": "Nâng chân sang bên",
+  "cam": 0,
+  "anchor": "footL",
+  "y": 0,
+  "all": {
+   "elev": 35,
+   "plane": 35,
+   "elbow": 60,
+   "pron": 110,
+   "grip": 0.3,
+   "l": {
+    "elev": 40,
+    "plane": 45,
+    "elbow": 20,
+    "pron": 90,
+    "grip": 0.7
+   },
+   "r": {
+    "elev": 25,
+    "plane": 35,
+    "elbow": 95,
+    "pron": 120,
+    "grip": 0.2
+   },
+   "reach": {
+    "handL": [
+     0.5,
+     0.97,
+     -0.15
+    ],
+    "handR": [
+     "hipR",
+     -0.08,
+     0.12,
+     0.03
+    ]
+   }
+  },
+  "a": {
+   "l": {
+    "hip": 0,
+    "knee": 0,
+    "habd": 0,
+    "flat": 1
+   },
+   "r": {
+    "hip": 0,
+    "knee": 2,
+    "habd": -5,
+    "flat": 0.8
+   }
+  },
+  "b": {
+   "roll": 2,
+   "l": {
+    "hip": 0,
+    "knee": 0,
+    "habd": 0,
+    "flat": 1
+   },
+   "r": {
+    "hip": 0,
+    "knee": 0,
+    "habd": 62,
+    "flat": 0.15
+   }
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.42,
+     0.05,
+     0.42
+    ],
+    "at": [
+     0.5,
+     0.45,
+     0
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.42,
+     0.5,
+     0.04
+    ],
+    "at": [
+     0.5,
+     0.72,
+     -0.2
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.04,
+     0.45,
+     0.04
+    ],
+    "at": [
+     0.33,
+     0.225,
+     -0.17
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.04,
+     0.45,
+     0.04
+    ],
+    "at": [
+     0.67,
+     0.225,
+     -0.17
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.04,
+     0.45,
+     0.04
+    ],
+    "at": [
+     0.33,
+     0.225,
+     0.17
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.04,
+     0.45,
+     0.04
+    ],
+    "at": [
+     0.67,
+     0.225,
+     0.17
+    ],
+    "fill": "steel"
+   }
+  ]
+ },
+ "Band_Hip_Adductions": {
+  "zero": 1,
+  "vi": "Dạng chân với dây kháng lực",
+  "cam": 0,
+  "anchor": "footL",
+  "y": 0,
+  "cable": [
+   1,
+   -0.8,
+   0
+  ],
+  "kit": {
+   "line": "ankle"
+  },
+  "all": {
+   "elev": 30,
+   "plane": 40,
+   "elbow": 95,
+   "pron": 140,
+   "grip": 0.2,
+   "reach": {
+    "handL": [
+     "hipL",
+     0.1,
+     0.14,
+     0.02
+    ],
+    "handR": [
+     "hipR",
+     -0.1,
+     0.14,
+     0.02
+    ]
+   }
+  },
+  "a": {
+   "l": {
+    "hip": 0,
+    "knee": 0,
+    "habd": 0,
+    "flat": 1
+   },
+   "r": {
+    "hip": 4,
+    "knee": 6,
+    "habd": -8,
+    "flat": 0.6
+   }
+  },
+  "b": {
+   "l": {
+    "hip": 0,
+    "knee": 0,
+    "habd": 0,
+    "flat": 1
+   },
+   "r": {
+    "hip": 0,
+    "knee": 0,
+    "habd": 38,
+    "flat": 0.2
+   }
+  }
+ },
+ "Side-Lying_Hip_Adduction": {
+  "zero": 1,
+  "vi": "Khép đùi nằm nghiêng",
+  "cam": 0,
+  "anchor": "body",
+  "y": 0,
+  "support": "floor",
+  "all": {
+   "roll": 90,
+   "pitch": 0,
+   "l": {
+    "elev": 150,
+    "plane": 30,
+    "elbow": 20,
+    "pron": 150,
+    "grip": 0.3,
+    "hip": 0,
+    "knee": 0,
+    "habd": 0,
+    "ankle": 0,
+    "flat": 0
+   },
+   "r": {
+    "elev": 50,
+    "plane": 10,
+    "elbow": 80,
+    "pron": 90,
+    "grip": 0.1,
+    "hip": 78,
+    "knee": 88,
+    "habd": -14,
+    "ankle": 0,
+    "flat": 0
+   },
+   "reach": {
+    "handR": [
+     "chest",
+     0.05,
+     -0.24,
+     0.3
+    ],
+    "footR": [
+     "pelvis",
+     -0.38,
+     -0.05,
+     0.33
+    ]
+   }
+  },
+  "a": {
+   "l": {
+    "habd": 0
+   }
+  },
+  "b": {
+   "l": {
+    "habd": -24
+   }
+  }
+ },
+ "Cable_Hip_Adduction": {
+  "zero": 1,
+  "vi": "Khép hông cable",
+  "cam": 0,
+  "anchor": "pelvis",
+  "y": 0.92,
+  "kit": null,
+  "all": {
+   "elev": 35,
+   "plane": 35,
+   "elbow": 60,
+   "pron": 120,
+   "grip": 0.4,
+   "l": {
+    "elev": 55,
+    "plane": 30,
+    "elbow": 20,
+    "pron": 90,
+    "grip": 0.8
+   },
+   "r": {
+    "elev": 25,
+    "plane": 35,
+    "elbow": 95,
+    "pron": 120,
+    "grip": 0.2
+   },
+   "reach": {
+    "handL": [
+     0.6,
+     1.04,
+     0.04
+    ],
+    "handR": [
+     "hipR",
+     -0.08,
+     0.12,
+     0.03
+    ]
+   }
+  },
+  "a": {
+   "l": {
+    "hip": 0,
+    "habd": 36,
+    "knee": 0,
+    "flat": 0.15
+   },
+   "r": {
+    "hip": 0,
+    "habd": 0,
+    "knee": 0,
+    "flat": 1
+   }
+  },
+  "b": {
+   "l": {
+    "hip": 12,
+    "habd": -30,
+    "knee": 4,
+    "flat": 0.15
+   },
+   "r": {
+    "hip": 0,
+    "habd": 0,
+    "knee": 0,
+    "flat": 1
+   }
+  },
+  "props": [
+   {
+    "t": "stack",
+    "at": [
+     0.8,
+     0.0
+    ]
+   },
+   {
+    "t": "box",
+    "size": [
+     0.1,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0.6,
+     1.04,
+     0.04
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "line",
+    "from": "ankleL",
+    "to": [
+     0.7,
+     0.12,
+     0.0
+    ],
+    "w": 0.014,
+    "fill": "ink"
+   }
+  ]
+ },
+ "Ball_Adductor_Squeeze": {
+  "zero": 1,
+  "vi": "Ngồi ép bóng khép đùi",
+  "cam": 35,
+  "anchor": "pelvis",
+  "y": 0.56,
+  "support": "seat",
+  "all": {
+   "pitch": 0,
+   "hip": 90,
+   "knee": 92,
+   "flat": 1,
+   "elev": 25,
+   "plane": 18,
+   "elbow": 78,
+   "pron": 90,
+   "grip": 0.3,
+   "reach": {
+    "handL": [
+     "kneeL",
+     -0.02,
+     0.1,
+     -0.14
+    ],
+    "handR": [
+     "kneeR",
+     0.02,
+     0.1,
+     -0.14
+    ]
+   }
+  },
+  "a": {
+   "habd": 20
+  },
+  "b": {
+   "habd": 13
+  },
+  "props": [
+   {
+    "t": "ball",
+    "r": 0.13,
+    "at": [
+     "knees",
+     0,
+     0.0,
+     0.0
+    ],
+    "still": true
+   }
+  ]
+ },
+ "Thigh_Adductor": {
+  "zero": 1,
+  "vi": "Ngồi khép đùi trên máy",
+  "cam": 35,
+  "anchor": "pelvis",
+  "y": 0.51,
+  "all": {
+   "pitch": -5,
+   "hip": 92,
+   "knee": 90,
+   "flat": 1,
+   "elev": 35,
+   "plane": 35,
+   "elbow": 95,
+   "pron": 90,
+   "grip": 0.9,
+   "reach": {
+    "handL": [
+     0.33,
+     0.7,
+     0.05
+    ],
+    "handR": [
+     -0.33,
+     0.7,
+     0.05
+    ]
+   }
+  },
+  "a": {
+   "habd": 22
+  },
+  "b": {
+   "habd": 2
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.48,
+     0.08,
+     0.5
+    ],
+    "at": [
+     0,
+     0.36,
+     -0.02
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.16,
+     0.36,
+     0.16
+    ],
+    "at": [
+     0,
+     0.18,
+     -0.02
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.44,
+     0.58,
+     0.08
+    ],
+    "at": [
+     0,
+     0.7,
+     -0.3
+    ],
+    "fill": "pad"
+   },
+   {
+    "t": "cyl",
+    "r": 0.02,
+    "len": 0.22,
+    "axis": "z",
+    "at": [
+     0.33,
+     0.7,
+     0.04
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "cyl",
+    "r": 0.02,
+    "len": 0.22,
+    "axis": "z",
+    "at": [
+     -0.33,
+     0.7,
+     0.04
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "line",
+    "from": [
+     0.33,
+     0.7,
+     -0.07
+    ],
+    "to": [
+     0.33,
+     0.38,
+     -0.07
+    ],
+    "w": 0.035,
+    "fill": "steel"
+   },
+   {
+    "t": "line",
+    "from": [
+     -0.33,
+     0.7,
+     -0.07
+    ],
+    "to": [
+     -0.33,
+     0.38,
+     -0.07
+    ],
+    "w": 0.035,
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.26,
+     0.5,
+     0.22
+    ],
+    "at": [
+     0.6,
+     0.25,
+     0.18
+    ],
+    "fill": "steel"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.2,
+     0.06,
+     0.16
+    ],
+    "at": [
+     0.6,
+     0.43,
+     0.18
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.05,
+     0.28,
+     0.14
+    ],
+    "at": [
+     "kneeL",
+     -0.085,
+     0.0,
+     0.04
+    ],
+    "turn": true,
+    "fill": "pad"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.05,
+     0.28,
+     0.14
+    ],
+    "at": [
+     "kneeR",
+     0.085,
+     0.0,
+     -0.04
+    ],
+    "turn": true,
+    "fill": "pad"
+   }
+  ]
+ },
+ "Lateral_Bound": {
+  "zero": 1,
+  "vi": "Bật nhảy ngang",
+  "cam": 0,
+  "all": {
+   "flat": 1,
+   "pron": 90,
+   "grip": 0.4
+  },
+  "a": {
+   "pitch": 22,
+   "roll": -10,
+   "nflex": 4,
+   "l": {
+    "hip": 20,
+    "knee": 15,
+    "habd": 39
+   },
+   "r": {
+    "hip": 78,
+    "knee": 110,
+    "habd": 10
+   },
+   "elev": 38,
+   "plane": 12,
+   "elbow": 108,
+   "arot": 18,
+   "grip": 0.5
+  },
+  "b": {
+   "pitch": 14,
+   "roll": 12,
+   "l": {
+    "hip": 55,
+    "knee": 70,
+    "habd": 20
+   },
+   "r": {
+    "hip": 0,
+    "knee": 15,
+    "habd": -2
+   },
+   "elev": 65,
+   "plane": 70,
+   "elbow": 28
+  }
+ },
+ "Lateral_Box_Jump": {
+  "zero": 1,
+  "vi": "Nhảy box sang ngang",
+  "cam": 0,
+  "all": {
+   "flat": 1,
+   "pron": 100,
+   "grip": 0.5
+  },
+  "a": {
+   "pitch": 14,
+   "hip": 20,
+   "knee": 28,
+   "habd": 20,
+   "elev": 40,
+   "plane": 10,
+   "elbow": 120,
+   "arot": 28
+  },
+  "b": {
+   "pitch": 16,
+   "lift": 0.3,
+   "hip": 40,
+   "knee": 65,
+   "habd": 0,
+   "elev": 38,
+   "plane": 12,
+   "elbow": 115,
+   "arot": 24
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.28,
+     0.3,
+     0.36
+    ],
+    "at": [
+     0,
+     0.15,
+     0.08
+    ],
+    "fill": "red"
+   }
+  ]
+ },
+ "Lateral_Cone_Hops": {
+  "zero": 1,
+  "vi": "Nhảy qua nón sang ngang",
+  "cam": 0,
+  "all": {
+   "flat": 1,
+   "pron": 90,
+   "grip": 0.4
+  },
+  "a": {
+   "pitch": 32,
+   "roll": -8,
+   "hip": 82,
+   "knee": 112,
+   "habd": 12,
+   "elev": 28,
+   "plane": 22,
+   "elbow": 78,
+   "arot": 10
+  },
+  "b": {
+   "pitch": 16,
+   "roll": 18,
+   "lift": 0.4,
+   "hip": 100,
+   "knee": 120,
+   "habd": 14,
+   "elev": 40,
+   "plane": 60,
+   "elbow": 55
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.22,
+     0.02,
+     0.22
+    ],
+    "at": [
+     0.28,
+     0.01,
+     0.0
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "cyl",
+    "r": 0.095,
+    "len": 0.12,
+    "axis": "y",
+    "at": [
+     0.28,
+     0.08,
+     0.0
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "cyl",
+    "r": 0.065,
+    "len": 0.12,
+    "axis": "y",
+    "at": [
+     0.28,
+     0.18,
+     0.0
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "cyl",
+    "r": 0.035,
+    "len": 0.1,
+    "axis": "y",
+    "at": [
+     0.28,
+     0.28,
+     0.0
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.22,
+     0.02,
+     0.22
+    ],
+    "at": [
+     0.94,
+     0.01,
+     0.0
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "cyl",
+    "r": 0.095,
+    "len": 0.12,
+    "axis": "y",
+    "at": [
+     0.94,
+     0.08,
+     0.0
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "cyl",
+    "r": 0.065,
+    "len": 0.12,
+    "axis": "y",
+    "at": [
+     0.94,
+     0.18,
+     0.0
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "cyl",
+    "r": 0.035,
+    "len": 0.1,
+    "axis": "y",
+    "at": [
+     0.94,
+     0.28,
+     0.0
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "box",
+    "size": [
+     0.22,
+     0.02,
+     0.22
+    ],
+    "at": [
+     1.6,
+     0.01,
+     0.0
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "cyl",
+    "r": 0.095,
+    "len": 0.12,
+    "axis": "y",
+    "at": [
+     1.6,
+     0.08,
+     0.0
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "cyl",
+    "r": 0.065,
+    "len": 0.12,
+    "axis": "y",
+    "at": [
+     1.6,
+     0.18,
+     0.0
+    ],
+    "fill": "red"
+   },
+   {
+    "t": "cyl",
+    "r": 0.035,
+    "len": 0.1,
+    "axis": "y",
+    "at": [
+     1.6,
+     0.28,
+     0.0
+    ],
+    "fill": "red"
+   }
+  ]
+ },
+ "Copenhagen_Plank": {
+  "zero": 1,
+  "vi": "Plank Copenhagen chống cạnh",
+  "cam": 20,
+  "anchor": "body",
+  "y": 0,
+  "all": {
+   "pitch": 0,
+   "roll": 78,
+   "l": {
+    "hip": 0,
+    "knee": 3,
+    "habd": 0,
+    "flat": 0,
+    "elev": 90,
+    "plane": 90,
+    "elbow": 82,
+    "pron": 90,
+    "grip": 0
+   },
+   "r": {
+    "hip": 0,
+    "knee": 3,
+    "habd": 30,
+    "flat": 0,
+    "elev": 15,
+    "plane": 25,
+    "elbow": 95,
+    "pron": 60,
+    "grip": 0
+   },
+   "reach": {
+    "handR": [
+     "hipR",
+     -0.02,
+     0.02,
+     0.06
+    ],
+    "footR": [
+     -0.6,
+     0.42,
+     -0.2
+    ]
+   }
+  },
+  "props": [
+   {
+    "t": "box",
+    "size": [
+     0.85,
+     0.42,
+     0.45
+    ],
+    "at": [
+     -0.6,
+     0.21,
+     -0.26
+    ],
+    "fill": "pad"
+   }
+  ]
+ },
+ "Carioca_Quick_Step": {
+  "zero": 1,
+  "vi": "Bước chéo nâng gối",
+  "cam": 15,
+  "all": {
+   "pitch": 6,
+   "nflex": -5,
+   "flat": 1,
+   "pron": 60,
+   "grip": 0.4
+  },
+  "a": {
+   "hip": 6,
+   "knee": 12,
+   "habd": 5,
+   "l": {
+    "hip": 6,
+    "knee": 12,
+    "habd": 5,
+    "flat": 1,
+    "elev": 42,
+    "plane": 20,
+    "elbow": 100
+   },
+   "r": {
+    "hip": 6,
+    "knee": 12,
+    "habd": 5,
+    "flat": 1,
+    "elev": 10,
+    "plane": 12,
+    "elbow": 25
+   }
+  },
+  "b": {
+   "pitch": 4,
+   "l": {
+    "hip": 2,
+    "knee": 5,
+    "habd": 3,
+    "flat": 1,
+    "elev": 45,
+    "plane": 15,
+    "elbow": 100
+   },
+   "r": {
+    "hip": 100,
+    "knee": 105,
+    "habd": 0,
+    "flat": 0,
+    "ankle": -10,
+    "elev": 32,
+    "plane": 170,
+    "elbow": 50
+   }
+  }
+ },
+ "Adductor_Groin": {
+  "zero": 1,
+  "vi": "Nằm ngửa giạng chân",
+  "cam": 55,
+  "anchor": "body",
+  "y": 0,
+  "all": {
+   "pitch": -90,
+   "hip": 72,
+   "knee": 6,
+   "flat": 0,
+   "ankle": 0,
+   "elev": 14,
+   "plane": 155,
+   "elbow": 8,
+   "pron": 90,
+   "grip": 0.2
+  },
+  "a": {
+   "habd": 8,
+   "hrot": 0
+  },
+  "b": {
+   "habd": 38,
+   "hrot": 8
+  }
+ },
+ "Groin_and_Back_Stretch": {
+  "zero": 1,
+  "vi": "Ngồi bướm gập người giãn háng",
+  "cam": 35,
+  "anchor": "pelvis",
+  "y": 0.12,
+  "all": {
+   "pitch": 0,
+   "hip": 128,
+   "knee": 120,
+   "habd": 30,
+   "hrot": 32,
+   "flat": 0,
+   "ankle": 0,
+   "elev": 118,
+   "plane": 35,
+   "elbow": 125,
+   "pron": 90,
+   "grip": 0.2,
+   "reach": {
+    "handL": [
+     "head",
+     0.11,
+     0.04,
+     -0.09
+    ],
+    "handR": [
+     "head",
+     -0.11,
+     0.04,
+     -0.09
+    ]
+   }
+  },
+  "a": {
+   "flex": 0,
+   "nflex": -5
+  },
+  "b": {
+   "pitch": 16,
+   "hip": 144,
+   "flex": 44,
+   "nflex": 28
+  }
+ },
+ "Groiners": {
+  "zero": 1,
+  "vi": "Nhảy chân về phía tay",
+  "cam": 80,
+  "anchor": "handsfeet",
+  "all": {
+   "pron": 90,
+   "grip": 0.1,
+   "flat": 0
+  },
+  "a": {
+   "pitch": 80,
+   "hip": 0,
+   "knee": 5,
+   "elev": 88,
+   "plane": 10,
+   "elbow": 4,
+   "ankle": -15,
+   "nflex": -10
+  },
+  "b": {
+   "pitch": 88,
+   "hip": 146,
+   "knee": 70,
+   "elev": 84,
+   "plane": 10,
+   "elbow": 4,
+   "ankle": 22,
+   "flat": 1,
+   "nflex": -22
+  }
+ },
+ "Side_Lying_Groin_Stretch": {
+  "zero": 1,
+  "vi": "Giãn bẹn nằm nghiêng",
+  "cam": 10,
+  "anchor": "body",
+  "y": 0,
+  "all": {
+   "roll": -90,
+   "pitch": 0,
+   "l": {
+    "hip": 4,
+    "habd": 82,
+    "knee": 8,
+    "flat": 0
+   },
+   "r": {
+    "hip": 68,
+    "knee": 95,
+    "habd": 0,
+    "flat": 0
+   },
+   "elev": 0,
+   "plane": 0,
+   "elbow": 10,
+   "grip": 0.4,
+   "pron": 80
+  },
+  "a": {
+   "l": {
+    "habd": 80,
+    "knee": 10
+   },
+   "reach": {
+    "handL": [
+     "kneeL",
+     -0.01,
+     -0.01,
+     -0.08
+    ],
+    "handR": [
+     "head",
+     0.06,
+     0.02,
+     0.1
+    ]
+   }
+  },
+  "b": {
+   "l": {
+    "habd": 98,
+    "knee": 2
+   },
+   "reach": {
+    "handL": [
+     "kneeL",
+     -0.01,
+     -0.01,
+     -0.08
+    ],
+    "handR": [
+     "head",
+     0.06,
+     0.02,
+     0.1
+    ]
+   }
+  }
+ },
+ "Lying_Bent_Leg_Groin": {
+  "zero": 1,
+  "vi": "Nằm ngửa ép bẹn gập gối",
+  "cam": 35,
+  "anchor": "body",
+  "y": 0,
+  "all": {
+   "pitch": -90,
+   "elev": 0,
+   "plane": 0,
+   "elbow": 0,
+   "pron": 90,
+   "grip": 0.2,
+   "ankle": 0,
+   "flat": 0
+  },
+  "a": {
+   "l": {
+    "hip": 40,
+    "habd": 45,
+    "hrot": 35,
+    "knee": 125
+   },
+   "r": {
+    "hip": 40,
+    "habd": 45,
+    "hrot": 35,
+    "knee": 125
+   }
+  },
+  "b": {
+   "l": {
+    "hip": 22,
+    "habd": 60,
+    "hrot": 45,
+    "knee": 140
+   },
+   "r": {
+    "hip": 22,
+    "habd": 60,
+    "hrot": 45,
+    "knee": 140
+   }
+  }
+ }
+}

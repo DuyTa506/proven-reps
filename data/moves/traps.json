@@ -1,0 +1,326 @@
+{
+ "Kettlebell_Sumo_High_Pull": {
+  "zero": 1,
+  "vi": "Sumo high pull với kettlebell",
+  "cam": 35,
+  "gear": "kettlebell",
+  "hold1": "both",
+  "all": {
+   "hrot": 10,
+   "flat": 1,
+   "flex": -8,
+   "prot": 10
+  },
+  "a": {
+   "pitch": 50,
+   "hip": 116,
+   "knee": 108,
+   "habd": 34,
+   "nflex": -15,
+   "flex": -8,
+   "elev": 35,
+   "plane": 5,
+   "elbow": 6,
+   "pron": 150,
+   "grip": 0.95,
+   "prot": 14,
+   "reach": {
+    "handL": [
+     0.09,
+     0.27,
+     0.12
+    ],
+    "handR": [
+     -0.09,
+     0.27,
+     0.12
+    ]
+   }
+  },
+  "b": {
+   "pitch": -3,
+   "hip": 3,
+   "knee": 5,
+   "habd": 9,
+   "nflex": -6,
+   "flex": -4,
+   "elev": 90,
+   "plane": 70,
+   "elbow": 120,
+   "arot": 0,
+   "pron": 100,
+   "grip": 0.95,
+   "shrug": 18,
+   "prot": 0,
+   "reach": {
+    "handL": [
+     0.09,
+     1.44,
+     0.2
+    ],
+    "handR": [
+     -0.09,
+     1.44,
+     0.2
+    ]
+   }
+  },
+  "up": 0.9,
+  "down": 1.3
+ },
+ "Scapular_Pull-Up": {
+  "vi": "Treo xà nâng xương bả vai",
+  "all": {
+   "elev": 176,
+   "plane": 90,
+   "elbow": 3,
+   "pron": 165,
+   "grip": 0.9,
+   "pitch": 0,
+   "flex": 0,
+   "prot": 0,
+   "hip": 2,
+   "knee": 6,
+   "flat": 0,
+   "ankle": -25
+  },
+  "a": {
+   "shrug": 8
+  },
+  "b": {
+   "shrug": -10
+  }
+ },
+ "Barbell_Shrug": {
+  "zero": 1,
+  "vi": "Đứng nhún vai giữ tạ đòn",
+  "cam": 30,
+  "gear": "barbell",
+  "all": {
+   "pitch": 0,
+   "flex": -2,
+   "habd": 8,
+   "flat": 1,
+   "elev": 12,
+   "plane": 38,
+   "elbow": 0,
+   "pron": 165,
+   "grip": 0.95,
+   "prot": 0,
+   "shrug": 0
+  },
+  "a": {
+   "shrug": 0
+  },
+  "b": {
+   "shrug": 28
+  }
+ },
+ "Barbell_Shrug_Behind_The_Back": {
+  "zero": 1,
+  "vi": "Đứng nhún vai sau lưng với tạ đòn",
+  "cam": 30,
+  "gear": "barbell",
+  "all": {
+   "pitch": 0,
+   "flex": -2,
+   "habd": 8,
+   "flat": 1,
+   "elev": 24,
+   "plane": 158,
+   "elbow": 4,
+   "arot": 0,
+   "pron": 165,
+   "grip": 0.95,
+   "prot": 0,
+   "shrug": 0
+  },
+  "a": {
+   "shrug": 0
+  },
+  "b": {
+   "shrug": 28
+  }
+ },
+ "Clean_Shrug": {
+  "zero": 1,
+  "vi": "Clean shrug",
+  "cam": 30,
+  "gear": "barbell",
+  "all": {
+   "pitch": 10,
+   "hip": 12,
+   "knee": 10,
+   "habd": 8,
+   "flat": 1,
+   "flex": -5,
+   "nflex": -8,
+   "elev": 12,
+   "plane": 28,
+   "elbow": 2,
+   "pron": 165,
+   "grip": 0.95,
+   "prot": 0,
+   "shrug": 0
+  },
+  "a": {
+   "shrug": 0
+  },
+  "b": {
+   "shrug": 28
+  }
+ },
+ "Snatch_Shrug": {
+  "vi": "Snatch shrug",
+  "cam": 20,
+  "all": {
+   "pitch": 8,
+   "nflex": -8,
+   "grip": 0.9,
+   "pron": 160,
+   "elev": 18,
+   "plane": 68,
+   "elbow": 4
+  }
+ },
+ "Cable_Shrugs": {
+  "vi": "Nhún vai cable",
+  "cam": 65,
+  "cable": [
+   0,
+   -0.65,
+   0.55
+  ],
+  "all": {
+   "pitch": 2,
+   "nflex": -2,
+   "elev": 22,
+   "plane": 15,
+   "elbow": 0,
+   "pron": 165,
+   "grip": 0.9
+  }
+ },
+ "Dumbbell_Shrug": {
+  "ok": 1
+ },
+ "Calf-Machine_Shoulder_Shrug": {
+  "ok": 1
+ },
+ "Leverage_Shrug": {
+  "ok": 1
+ },
+ "Smith_Machine_Behind_the_Back_Shrug": {
+  "vi": "Shrug sau lưng trên máy Smith",
+  "cam": 180,
+  "all": {
+   "elev": 14,
+   "plane": 170,
+   "elbow": 4,
+   "pron": 150,
+   "grip": 0.9
+  }
+ },
+ "Upright_Row_-_With_Bands": {
+  "vi": "Kéo dây kháng lực thẳng đứng",
+  "cable": [
+   0,
+   -1,
+   -0.14
+  ],
+  "b": {
+   "elev": 90,
+   "plane": 68,
+   "elbow": 132,
+   "arot": -75,
+   "pron": 150,
+   "grip": 0.9,
+   "reach": {
+    "handL": [
+     0.16,
+     1.43,
+     0.2
+    ],
+    "handR": [
+     -0.16,
+     1.43,
+     0.2
+    ]
+   }
+  }
+ },
+ "Upright_Cable_Row": {
+  "vi": "Kéo cáp thẳng đứng",
+  "cable": [
+   0.35,
+   -1,
+   0.5
+  ],
+  "b": {
+   "elev": 90,
+   "plane": 68,
+   "elbow": 132,
+   "arot": -75,
+   "pron": 150,
+   "grip": 0.9,
+   "reach": {
+    "handL": [
+     0.16,
+     1.43,
+     0.2
+    ],
+    "handR": [
+     -0.16,
+     1.43,
+     0.2
+    ]
+   }
+  }
+ },
+ "Standing_Dumbbell_Upright_Row": {
+  "vi": "Kéo tạ đơn dọc thân khi đứng",
+  "b": {
+   "elev": 90,
+   "plane": 68,
+   "elbow": 132,
+   "arot": -75,
+   "pron": 150,
+   "grip": 0.9,
+   "reach": {
+    "handL": [
+     0.16,
+     1.43,
+     0.2
+    ],
+    "handR": [
+     -0.16,
+     1.43,
+     0.2
+    ]
+   }
+  }
+ },
+ "Smith_Machine_Upright_Row": {
+  "vi": "Upright row trên máy Smith",
+  "b": {
+   "elev": 90,
+   "plane": 68,
+   "elbow": 132,
+   "arot": -75,
+   "pron": 150,
+   "grip": 0.9,
+   "reach": {
+    "handL": [
+     0.16,
+     1.43,
+     0.2
+    ],
+    "handR": [
+     -0.16,
+     1.43,
+     0.2
+    ]
+   }
+  }
+ }
+}
