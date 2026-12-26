@@ -377,15 +377,23 @@
    }
   },
   "b": {
-   "pitch": 38,
-   "hip": 20,
-   "knee": 12,
+   "pitch": 30,
    "ankle": -10,
-   "flat": 0,
    "nflex": -10,
    "elev": 128,
    "plane": 2,
-   "elbow": 6
+   "elbow": 6,
+   "l": {
+    "hip": 52,
+    "knee": 34,
+    "flat": 1
+   },
+   "r": {
+    "hip": 6,
+    "knee": 12,
+    "flat": 0,
+    "ankle": -20
+   }
   }
  },
  "Kettlebell_Halo_With_Overhead_Extension": {
@@ -955,7 +963,7 @@
   },
   "b": {
    "elev": 88,
-   "plane": 92,
+   "plane": 76,
    "elbow": 2,
    "prot": -8
   },
@@ -1170,7 +1178,7 @@
  },
  "Low_Pulley_Row_To_Neck": {
   "zero": 1,
-  "vi": "Ngoi keo cap thap len co",
+  "vi": "Ngồi kéo cáp thấp lên cổ",
   "cam": 75,
   "anchor": "pelvis",
   "y": 0.52,
@@ -1246,7 +1254,7 @@
  },
  "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench": {
   "zero": 1,
-  "vi": "Cui nguoi nang ta vai sau tua tran ghe",
+  "vi": "Cúi người nâng tạ vai sau, tựa trán lên ghế",
   "cam": 35,
   "all": {
    "pitch": 88,
@@ -1331,7 +1339,7 @@
  },
  "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise": {
   "zero": 1,
-  "vi": "Nam up nang vai sau mot tay voi ta don",
+  "vi": "Nằm úp nâng vai sau một tay với tạ đơn",
   "cam": 35,
   "anchor": "pelvis",
   "y": 0.53,
@@ -1341,7 +1349,7 @@
    "pitch": 75,
    "hip": 75,
    "knee": 78,
-   "habd": 10,
+   "habd": 42,
    "flat": 0,
    "ankle": -40,
    "pron": 90,
@@ -1439,17 +1447,16 @@
  },
  "Dumbbell_Lying_Rear_Lateral_Raise": {
   "zero": 1,
-  "vi": "Nam up nang vai sau voi ta don",
+  "vi": "Nằm úp nâng vai sau với tạ đơn",
   "cam": 35,
   "anchor": "pelvis",
   "y": 0.53,
   "gear": "dumbbell",
-  "hold1": "both",
   "all": {
    "pitch": 75,
    "hip": 75,
    "knee": 78,
-   "habd": 10,
+   "habd": 42,
    "flat": 0,
    "ankle": -40,
    "pron": 90,
@@ -1531,17 +1538,16 @@
  },
  "Lying_Rear_Delt_Raise": {
   "zero": 1,
-  "vi": "Nam sap nang ta vai sau",
+  "vi": "Nằm sấp nâng tạ vai sau",
   "cam": 35,
   "anchor": "pelvis",
   "y": 0.55,
   "gear": "dumbbell",
-  "hold1": "both",
   "all": {
    "pitch": 90,
    "hip": 88,
    "knee": 73,
-   "habd": 10,
+   "habd": 42,
    "flat": 0,
    "ankle": -40,
    "pron": 90,
@@ -1790,15 +1796,16 @@
   "y": 0.53,
   "gear": "dumbbell",
   "all": {
-   "pitch": 64,
-   "hip": 154,
+   "pitch": 50,
+   "hip": 140,
    "knee": 90,
    "habd": 6,
    "flat": 1,
    "nflex": -12,
    "elbow": 15,
    "pron": 90,
-   "grip": 0.9
+   "grip": 0.9,
+   "flex": 14
   },
   "a": {
    "elev": 64,
@@ -2605,9 +2612,9 @@
    }
   },
   "b": {
-   "pitch": 60,
+   "pitch": 50,
    "nflex": 22,
-   "hip": 150,
+   "hip": 140,
    "knee": 92,
    "l": {
     "elev": 30,
@@ -2634,7 +2641,8 @@
      0.67,
      -0.185
     ]
-   }
+   },
+   "flex": 10
   },
   "props": [
    {

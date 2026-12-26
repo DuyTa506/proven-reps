@@ -1270,7 +1270,6 @@
   },
   "b": {
    "pitch": -55,
-   "y": 0.15,
    "l": {
     "hip": 43,
     "knee": 28,
@@ -1529,43 +1528,6 @@
    "pron": 90,
    "grip": 0.5
   },
-  "a": {
-   "pitch": 28,
-   "hip": 68,
-   "knee": 62,
-   "ankle": 22,
-   "nflex": -6,
-   "elev": 5,
-   "plane": 10,
-   "elbow": 25
-  },
-  "b": {
-   "pitch": 8,
-   "hip": 22,
-   "knee": 28,
-   "ankle": 8,
-   "lift": 0.45,
-   "shift": 0.55,
-   "elev": 40,
-   "plane": 10,
-   "elbow": 100,
-   "pron": 35,
-   "grip": 0.8,
-   "reach": {
-    "handL": [
-     "chest",
-     0.03,
-     -0.02,
-     0.15
-    ],
-    "handR": [
-     "chest",
-     -0.03,
-     -0.02,
-     0.15
-    ]
-   }
-  },
   "props": [
    {
     "t": "box",
@@ -1581,6 +1543,117 @@
     ],
     "fill": "pad"
    }
+  ],
+  "frames": [
+   [
+    {
+     "pitch": 28,
+     "hip": 68,
+     "knee": 62,
+     "ankle": 22,
+     "nflex": -6,
+     "elev": 5,
+     "plane": 10,
+     "elbow": 25
+    },
+    0.45,
+    0.7
+   ],
+   [
+    {
+     "pitch": 22,
+     "hip": 88,
+     "knee": 104,
+     "ankle": -10,
+     "flat": 0,
+     "elev": 60,
+     "plane": 10,
+     "elbow": 50,
+     "shift": 0.12,
+     "lift": 0.61
+    },
+    0.35,
+    1
+   ],
+   [
+    {
+     "pitch": 30,
+     "hip": 74,
+     "knee": 72,
+     "ankle": 18,
+     "flat": 1,
+     "elev": 50,
+     "plane": 12,
+     "elbow": 40,
+     "shift": 0.5,
+     "lift": 0.45
+    },
+    0.5,
+    0.8
+   ],
+   [
+    {
+     "pitch": 8,
+     "hip": 22,
+     "knee": 28,
+     "ankle": 8,
+     "lift": 0.45,
+     "shift": 0.55,
+     "elev": 40,
+     "plane": 10,
+     "elbow": 100,
+     "pron": 35,
+     "grip": 0.8,
+     "reach": {
+      "handL": [
+       "chest",
+       0.03,
+       -0.02,
+       0.15
+      ],
+      "handR": [
+       "chest",
+       -0.03,
+       -0.02,
+       0.15
+      ]
+     }
+    },
+    0.5,
+    0.4
+   ],
+   [
+    {
+     "pitch": 30,
+     "hip": 74,
+     "knee": 72,
+     "ankle": 18,
+     "flat": 1,
+     "elev": 50,
+     "plane": 12,
+     "elbow": 40,
+     "shift": 0.5,
+     "lift": 0.45
+    },
+    0.35,
+    0.4
+   ],
+   [
+    {
+     "pitch": 22,
+     "hip": 88,
+     "knee": 104,
+     "ankle": -10,
+     "flat": 0,
+     "elev": 60,
+     "plane": 10,
+     "elbow": 50,
+     "shift": 0.12,
+     "lift": 0.61
+    },
+    0.45,
+    0.6
+   ]
   ]
  },
  "Box_Skip": {
@@ -1594,49 +1667,6 @@
    "pron": 90,
    "grip": 0.5
   },
-  "a": {
-   "pitch": 12,
-   "nflex": -4,
-   "l": {
-    "hip": 4,
-    "knee": 4,
-    "ankle": 0,
-    "elev": -8,
-    "plane": 14,
-    "elbow": 28
-   },
-   "r": {
-    "hip": 18,
-    "knee": 4,
-    "ankle": 2,
-    "elev": -8,
-    "plane": 14,
-    "elbow": 28
-   }
-  },
-  "b": {
-   "pitch": 8,
-   "nflex": -4,
-   "lift": 0.35,
-   "shift": 0.55,
-   "l": {
-    "hip": 10,
-    "knee": 4,
-    "ankle": 0,
-    "elev": 45,
-    "plane": 10,
-    "elbow": 80
-   },
-   "r": {
-    "hip": 100,
-    "knee": 95,
-    "ankle": -10,
-    "flat": 0,
-    "elev": -25,
-    "plane": 15,
-    "elbow": 55
-   }
-  },
   "props": [
    {
     "t": "box",
@@ -1648,10 +1678,103 @@
     "at": [
      0,
      0.175,
-     0.55
+     0.62
     ],
     "fill": "pad"
    }
+  ],
+  "frames": [
+   [
+    {
+     "pitch": 12,
+     "nflex": -4,
+     "l": {
+      "hip": 4,
+      "knee": 4,
+      "ankle": 0,
+      "elev": -8,
+      "plane": 14,
+      "elbow": 28
+     },
+     "r": {
+      "hip": 18,
+      "knee": 4,
+      "ankle": 2,
+      "elev": -8,
+      "plane": 14,
+      "elbow": 28
+     }
+    },
+    0.45,
+    0.6
+   ],
+   [
+    {
+     "pitch": 22,
+     "hip": 88,
+     "knee": 104,
+     "ankle": -10,
+     "flat": 0,
+     "elev": 60,
+     "plane": 10,
+     "elbow": 50,
+     "shift": 0.12,
+     "lift": 0.51,
+     "r": {
+      "hip": 95,
+      "knee": 100
+     }
+    },
+    0.35,
+    1
+   ],
+   [
+    {
+     "pitch": 8,
+     "nflex": -4,
+     "lift": 0.35,
+     "shift": 0.6,
+     "l": {
+      "hip": 10,
+      "knee": 4,
+      "ankle": 0,
+      "elev": 45,
+      "plane": 10,
+      "elbow": 80
+     },
+     "r": {
+      "hip": 100,
+      "knee": 95,
+      "ankle": -10,
+      "flat": 0,
+      "elev": -25,
+      "plane": 15,
+      "elbow": 55
+     }
+    },
+    0.7,
+    0.8
+   ],
+   [
+    {
+     "pitch": 22,
+     "hip": 88,
+     "knee": 104,
+     "ankle": -10,
+     "flat": 0,
+     "elev": 60,
+     "plane": 10,
+     "elbow": 50,
+     "shift": 0.12,
+     "lift": 0.51,
+     "r": {
+      "hip": 95,
+      "knee": 100
+     }
+    },
+    0.5,
+    0.5
+   ]
   ]
  },
  "Front_Box_Jump": {
@@ -1664,28 +1787,6 @@
    "flat": 1,
    "pron": 90,
    "grip": 0.5
-  },
-  "a": {
-   "pitch": 32,
-   "hip": 84,
-   "knee": 74,
-   "ankle": 24,
-   "nflex": -8,
-   "elev": -30,
-   "plane": 15,
-   "elbow": 20
-  },
-  "b": {
-   "pitch": 24,
-   "hip": 58,
-   "knee": 66,
-   "ankle": 16,
-   "lift": 0.45,
-   "shift": 0.55,
-   "elev": 65,
-   "plane": 15,
-   "elbow": 35,
-   "nflex": -4
   },
   "props": [
    {
@@ -1702,6 +1803,102 @@
     ],
     "fill": "pad"
    }
+  ],
+  "frames": [
+   [
+    {
+     "pitch": 32,
+     "hip": 84,
+     "knee": 74,
+     "ankle": 24,
+     "nflex": -8,
+     "elev": -30,
+     "plane": 15,
+     "elbow": 20
+    },
+    0.45,
+    0.7
+   ],
+   [
+    {
+     "pitch": 22,
+     "hip": 88,
+     "knee": 104,
+     "ankle": -10,
+     "flat": 0,
+     "elev": 60,
+     "plane": 10,
+     "elbow": 50,
+     "shift": 0.12,
+     "lift": 0.61
+    },
+    0.35,
+    1
+   ],
+   [
+    {
+     "pitch": 30,
+     "hip": 74,
+     "knee": 72,
+     "ankle": 18,
+     "flat": 1,
+     "elev": 50,
+     "plane": 12,
+     "elbow": 40,
+     "shift": 0.5,
+     "lift": 0.45
+    },
+    0.5,
+    0.8
+   ],
+   [
+    {
+     "pitch": 24,
+     "hip": 58,
+     "knee": 66,
+     "ankle": 16,
+     "lift": 0.45,
+     "shift": 0.55,
+     "elev": 65,
+     "plane": 15,
+     "elbow": 35,
+     "nflex": -4
+    },
+    0.5,
+    0.4
+   ],
+   [
+    {
+     "pitch": 30,
+     "hip": 74,
+     "knee": 72,
+     "ankle": 18,
+     "flat": 1,
+     "elev": 50,
+     "plane": 12,
+     "elbow": 40,
+     "shift": 0.5,
+     "lift": 0.45
+    },
+    0.35,
+    0.4
+   ],
+   [
+    {
+     "pitch": 22,
+     "hip": 88,
+     "knee": 104,
+     "ankle": -10,
+     "flat": 0,
+     "elev": 60,
+     "plane": 10,
+     "elbow": 50,
+     "shift": 0.12,
+     "lift": 0.61
+    },
+    0.45,
+    0.6
+   ]
   ]
  },
  "Hurdle_Hops": {

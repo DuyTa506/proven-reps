@@ -872,19 +872,19 @@
    }
   },
   "a": {
-   "side": -32,
+   "side": 28,
    "l": {
-    "elev": 32,
-    "plane": -90,
-    "elbow": 5
+    "elev": 28,
+    "plane": 90,
+    "elbow": 4
    }
   },
   "b": {
-   "side": 0,
+   "side": -6,
    "l": {
-    "elev": 2,
-    "plane": 5,
-    "elbow": 5
+    "elev": 4,
+    "plane": 90,
+    "elbow": 4
    }
   }
  },
@@ -893,7 +893,7 @@
   "vi": "Gập bên trên bóng tạ",
   "cam": 0,
   "anchor": "pelvis",
-  "y": 0.66,
+  "y": 0.7,
   "all": {
    "roll": 70,
    "l": {
@@ -1534,9 +1534,10 @@
    "pitch": -90
   },
   "b": {
-   "pitch": 22,
-   "hip": 150,
-   "nflex": 10
+   "pitch": 12,
+   "hip": 140,
+   "nflex": 10,
+   "flex": 10
   }
  },
  "Otis-Up": {
@@ -2224,15 +2225,15 @@
    "pitch": 35,
    "nflex": 5,
    "l": {
-    "hip": 30,
-    "knee": 34,
+    "hip": 62,
+    "knee": 44,
     "elev": 75,
     "plane": 4,
     "elbow": 8
    },
    "r": {
-    "hip": 10,
-    "knee": 18,
+    "hip": 36,
+    "knee": 26,
     "elev": 75,
     "plane": 4,
     "elbow": 8
@@ -2268,39 +2269,13 @@
     "from": "handL",
     "to": "handR",
     "w": 0.032,
-    "fill": "pad"
-   },
-   {
-    "t": "line",
-    "from": [
-     "handR",
-     0,
-     0,
-     0
-    ],
-    "to": [
-     "handR",
-     0,
-     -0.72,
-     0
-    ],
-    "w": 0.032,
     "fill": "pad",
-    "turn": true
-   },
-   {
-    "t": "cyl",
-    "r": 0.075,
-    "len": 0.24,
-    "axis": "x",
-    "at": [
-     "handR",
-     0,
-     -0.74,
-     0
-    ],
-    "fill": "steel",
-    "turn": true
+    "past": 0.62,
+    "cap": [
+     0.13,
+     0.13,
+     0.26
+    ]
    }
   ]
  },
@@ -2523,15 +2498,7 @@
    "habd": 18,
    "flat": 1,
    "grip": 0.9,
-   "pron": 90,
-   "cable": [
-    0.9,
-    -0.4,
-    0.0
-   ],
-   "kit": {
-    "rope": true
-   }
+   "pron": 90
   },
   "a": {
    "pitch": 8,
@@ -2558,8 +2525,8 @@
   },
   "b": {
    "pitch": 62,
-   "hip": 62,
-   "knee": 36,
+   "hip": 80,
+   "knee": 40,
    "twist": -35,
    "elev": 58,
    "plane": 10,
@@ -2578,6 +2545,14 @@
      0.42
     ]
    }
+  },
+  "cable": [
+   0.9,
+   -0.4,
+   0.0
+  ],
+  "kit": {
+   "rope": true
   }
  },
  "Cable_Russian_Twists": {
@@ -2597,11 +2572,6 @@
    "elbow": 12,
    "pron": 90,
    "grip": 0.9,
-   "cable": [
-    1.0,
-    0.12,
-    0.0
-   ],
    "reach": {
     "handL": [
      "chest",
@@ -2633,6 +2603,11 @@
      -0.45
     ]
    }
+  ],
+  "cable": [
+   1.0,
+   0.12,
+   0.0
   ]
  },
  "Pallof_Press": {
@@ -2646,12 +2621,7 @@
    "hip": 10,
    "knee": 14,
    "pron": 90,
-   "grip": 0.9,
-   "cable": [
-    1.0,
-    0.05,
-    0.0
-   ]
+   "grip": 0.9
   },
   "a": {
    "elev": 35,
@@ -2690,7 +2660,12 @@
      0.49
     ]
    }
-  }
+  },
+  "cable": [
+   1.0,
+   0.05,
+   0.0
+  ]
  },
  "Pallof_Press_With_Rotation": {
   "zero": 1,
@@ -3005,7 +2980,7 @@
    "knee": 100,
    "habd": 10,
    "flat": 0,
-   "elev": 28,
+   "elev": 46,
    "plane": 12,
    "elbow": 62,
    "pron": 100,
@@ -3038,7 +3013,7 @@
      "twist": 50,
      "side": 10,
      "pitch": -34,
-     "elev": 20,
+     "elev": 40,
      "plane": 30,
      "elbow": 22
     },
@@ -3055,7 +3030,7 @@
      "twist": -50,
      "side": -10,
      "pitch": -34,
-     "elev": 20,
+     "elev": 40,
      "plane": 30,
      "elbow": 22
     },

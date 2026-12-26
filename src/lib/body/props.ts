@@ -36,7 +36,8 @@ export function buildProps({ s, P, piece, at }: Ctx, list: Prop[]): () => void {
 		const fill = FILL[p.fill ?? (p.t === 'line' ? 'ink' : p.t === 'box' ? 'paper' : p.t === 'ball' ? 'pad' : 'steel')] ?? p.fill;
 		if (p.t === 'line') {
 			const w = p.w ?? 0.012, g = piece(w < 0.03 ? new THREE.CylinderGeometry(w / 2, w / 2, 1, 8) : new THREE.BoxGeometry(w, 1, w), fill), a = where(p.from, p.still), b = where(p.to, p.still), d = V(); P.add(g);
-			run.push(() => { const u = a(), v = b(), len = Math.max(d.subVectors(v, u).length(), 1e-3); g.position.copy(u).addScaledVector(d, 0.5); g.quaternion.setFromUnitVectors(UP, d.divideScalar(len)); g.scale.y = len; });
+			const cap = p.cap ? piece(new THREE.BoxGeometry(...p.cap), FILL.steel) : null; if (cap) P.add(cap);
+			run.push(() => { const u = a(), v = b(); if (p.past) v.addScaledVector(d.subVectors(v, u).normalize(), p.past); const len = Math.max(d.subVectors(v, u).length(), 1e-3); g.position.copy(u).addScaledVector(d, 0.5); g.quaternion.setFromUnitVectors(UP, d.divideScalar(len)); g.scale.y = len; if (cap) (cap.position.copy(v), cap.quaternion.copy(g.quaternion)); });
 			continue;
 		}
 		if (p.t === 'stack') {

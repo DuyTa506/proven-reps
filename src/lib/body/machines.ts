@@ -45,13 +45,13 @@ export function buildKit({ s, P, m, piece, at }: Ctx, k: Kit): () => void {
 	if (k.line) {
 		const foot = k.line === 'ankle', dir = V(...(foot ? PULL[m.id] : (m.cable ?? PULL[m.id] ?? [0, -1, 0.3]))).normalize();
 		const [[a0, b0], [a1, b1]] = ends(() => (foot ? ([ankle('L', 0), ankle('R', 0)] as const) : hands()));
-		const both = !foot && Math.abs(dir.x) > 0.5, one = foot && m.id.startsWith('hip') || m.id === 'glute_kickback';
+		const both = !foot && Math.abs(dir.x) > 0.5 && Math.max(a0.distanceTo(b0), a1.distanceTo(b1)) > 0.3, one = foot && m.id.startsWith('hip') || m.id === 'glute_kickback';
 		// Hai tay giữ khoảng cách không đổi thì cầm chung một thanh, ngược lại mỗi tay một tay cầm
 		const joined = !both && !foot && !k.rope && (m.id === 'pulldown' && !k.band || Math.abs(a0.distanceTo(b0) - a1.distanceTo(b1)) < 0.18);
 		const from = one ? a0 : mid(a0, b0), flat = V(dir.x, 0, dir.z), reach = both ? 1.15 : foot ? 0.8 : 0.95;
 		if (flat.length() < 0.05) flat.set(0, 0, 1);
 		flat.normalize();
-		const src = (sx: number) => { const p = from.clone().add(V(dir.x * sx, dir.y, dir.z).multiplyScalar(reach)); p.y = THREE.MathUtils.clamp(foot ? 0.12 : p.y, 0.06, 2.3); return p; };
+		const fore = foot && Math.abs(dir.x) > 0.5 ? 0.42 : 0, src = (sx: number) => { const p = from.clone().add(V(dir.x * sx, dir.y, dir.z).multiplyScalar(reach)); p.z += fore; p.y = THREE.MathUtils.clamp(foot ? 0.12 : p.y, 0.06, 2.3); return p; };
 		const pts = both ? [src(1), src(-1)] : [src(1)];
 		pts.forEach((p, i) => {
 			if (k.band) { if (p.y > 0.2) { const h = Math.max(1.6, p.y + 0.15); box(0.06, h, 0.06, p.x, h / 2, p.z); box(0.3, 0.04, 0.3, p.x, 0.02, p.z); } else if (dir.y > -0.9) box(0.12, 0.08, 0.12, p.x, 0.04, p.z, PAD); return; }
@@ -62,18 +62,21 @@ export function buildKit({ s, P, m, piece, at }: Ctx, k: Kit): () => void {
 		});
 		const w = k.band ? 0.016 : 0.009, col = k.band ? RED : INK, l1 = link(w, col), l2 = joined || one ? null : link(w, col), neck = k.rope ? link(w, col) : null;
 		const grip = foot ? null : joined ? link(0.019) : null, g1 = !foot && !joined ? cyl(0.016, 0.11) : null, g2 = g1 && cyl(0.016, 0.11), cuff = foot ? [cyl(0.055, 0.05, INK), one ? null : cyl(0.055, 0.05, INK)] : [];
+		for (const c of cuff) if (c) c.name = 'đai';
 		run.push(() => {
 			const [a, b] = foot ? [ankle('L', 0), ankle('R', 0)] : hands(), p = pts[0], q = pts[1] ?? p;
 			if (joined) { const c = mid(a, b), d = V().subVectors(a, b).normalize().multiplyScalar(0.07); l1(p, c); grip!(a.add(d), b.sub(d)); }
 			else if (neck) { const c = mid(a, b).lerp(p, 0.16); neck(p, c); l1(c, a); l2!(c, b); }
+			// Dây móc vào mặt ngoài vòng cổ chân, vòng trước chân kia chứ không xuyên qua
+			else if (foot) { const edge = (v: THREE.Vector3, to: THREE.Vector3) => v.clone().addScaledVector(V().subVectors(to, v).normalize(), 0.05); l1(p, edge(a, p)); l2?.(q, edge(b, q)); }
 			else { l1(p, a); l2?.(q, b); }
 			g1?.position.copy(a); g2?.position.copy(b); cuff[0]?.position.copy(a); cuff[1]?.position.copy(b);
 		});
 	}
 	if (k.lever) {
 		const [[a0, , h0], [a1, , h1]] = ends(() => [...hands(), joint('head')] as const), y = (a0.y + a1.y) / 2, top = k.lever === 'top', back = k.lever === 'back';
-		const z = top ? h0.z - 0.12 : back ? Math.min(a0.z, a1.z, h0.z, h1.z) - 0.34 : Math.max(a0.z, a1.z) + 0.5, py = top ? Math.max(h0.y, a0.y, a1.y) + 0.34 : Math.max(0.4, y);
-		const post = top ? z - 0.42 : z, X = Math.min(Math.abs(a0.x), 0.42);
+		const z = top ? h0.z - 0.12 : back ? Math.min(a0.z, a1.z, h0.z, h1.z) - 0.34 : Math.max(a0.z, a1.z) + 0.5, chest = back && /^(bench|incline)_press$/.test(m.id), py = top ? Math.max(h0.y, a0.y, a1.y) + 0.34 : chest ? Math.max(h0.y, h1.y) + 0.1 : Math.max(0.4, y);
+		const post = top ? z - 0.42 : z, X = chest ? 0.46 : /shrug|deadlift/.test(m.id) ? 0.36 : Math.min(Math.abs(a0.x), 0.42);
 		for (const i of [-1, 1]) { beam(V(i * 0.16, 0, post), V(i * 0.16, py + 0.06, post), 0.055); if (top) beam(V(i * 0.16, py, post), V(i * 0.16, py, z), 0.045); }
 		box(0.6, 0.05, 0.08, 0, 0.025, post); if (!top) { const sh = cyl(0.022, X * 2 + 0.1); sh.position.set(0, py, z); }
 		const arms = [1, -1].map((i) => ({ i, arm: link(0.04, STEEL), grip: cyl(0.02, 0.15), disc: top ? null : cyl(0.14, 0.05, STEEL) })), o = V(), a = V();
@@ -89,11 +92,14 @@ export function buildKit({ s, P, m, piece, at }: Ctx, k: Kit): () => void {
 		run.push(() => { const q = pose(); sled.position.copy(q.c); sled.quaternion.setFromRotationMatrix(M.makeBasis(V(1), V().crossVectors(q.n, V(1)).normalize(), q.n)); });
 	}
 	if (k.shin) {
-		const z = k.shin === 'front' ? 0.075 : -0.075, pad = cyl(0.05, 0.36, PAD), arm = link(0.04, STEEL), axle = cyl(0.025, 0.12), kn = joint('tibia.L'), X = 0.25, o = V(X, kn.y, kn.z), rest = mid(ankle('L', z), ankle('R', z));
-		beam(V(X + 0.05, 0, kn.z), V(X + 0.05, kn.y + 0.05, kn.z)); box(0.08, 0.05, 0.4, X + 0.05, 0.025, kn.z); axle.position.copy(o);
-		const hub = cyl(0.12, 0.03, STEEL); hub.position.set(X + 0.1, kn.y, kn.z);
-		const back = k.shin === 'front' ? -0.75 : 1.15; stack(X + 0.12, kn.z + back, () => rest.distanceTo(mid(ankle('L', z), ankle('R', z))) * 0.6, 1.3); beam(V(X + 0.05, 0.03, kn.z), V(X + 0.12, 0.03, kn.z + back), 0.05);
-		run.push(() => { const c = mid(ankle('L', z), ankle('R', z)); pad.position.copy(c); arm(o, V(X, c.y, c.z)); });
+		const z = k.shin === 'front' ? 0.075 : -0.075, [[l0, r0], [l1, r1]] = ends(() => [ankle('L', z), ankle('R', z)] as const), goL = l0.distanceTo(l1), goR = r0.distanceTo(r1);
+		// Tập một chân thì đệm chỉ đặt ở chân đang gập duỗi
+		const only = goL > goR * 2 + 0.03 ? 'L' : goR > goL * 2 + 0.03 ? 'R' : null, at0 = () => (only ? ankle(only, z) : mid(ankle('L', z), ankle('R', z)));
+		const sx = only === 'R' ? -1 : 1, pad = cyl(0.05, only ? 0.15 : 0.36, PAD), arm = link(0.04, STEEL), axle = cyl(0.025, 0.12), kn = joint(`tibia.${only ?? 'L'}`), X = 0.25 * sx, o = V(X, kn.y, kn.z), rest = at0(), rod = only ? link(0.03, STEEL) : null;
+		beam(V(X + 0.05 * sx, 0, kn.z), V(X + 0.05 * sx, kn.y + 0.05, kn.z)); box(0.08, 0.05, 0.4, X + 0.05 * sx, 0.025, kn.z); axle.position.copy(o);
+		const hub = cyl(0.12, 0.03, STEEL); hub.position.set(X + 0.1 * sx, kn.y, kn.z);
+		const back = k.shin === 'front' ? -0.75 : 1.15; stack(X + 0.12 * sx, kn.z + back, () => rest.distanceTo(at0()) * 0.6, 1.3); beam(V(X + 0.05 * sx, 0.03, kn.z), V(X + 0.12 * sx, 0.03, kn.z + back), 0.05);
+		run.push(() => { const c = at0(), e = V(X, c.y, c.z); pad.position.copy(c); arm(o, e); rod?.(e, c); });
 	}
 	if (k.shoulders) {
 		const at0 = () => [worldPoint(s, 'thorax', [0.13, 1.49, -0.01]), worldPoint(s, 'thorax', [-0.13, 1.49, -0.01])] as const;
@@ -132,11 +138,15 @@ export function buildKit({ s, P, m, piece, at }: Ctx, k: Kit): () => void {
 		run.push(() => { const h = hands(), g = grip(); cs.forEach(({ x, c }, i) => { if (k.chains === 'bar') c.position.set(x, g.y, g.z); else c.position.copy(h[i]); c.count = Math.min(56, Math.max(0, Math.floor(c.position.y / step))); pile[i].position.set(c.position.x, 0, c.position.z); }); });
 	}
 	if (k.thigh) {
-		// Đệm tì vào đùi trái, cần xoay quanh trục ngang hông đặt phía trước
-		const side = k.thigh === 'outer' ? 0.115 : -0.105, hip = joint('femur.L'), o = V(hip.x, hip.y, hip.z + 0.36), pad = piece(new THREE.CylinderGeometry(0.05, 0.05, 0.24, 24).rotateX(Math.PI / 2), PAD), arm = link(0.04, STEEL), hub = piece(new THREE.CylinderGeometry(0.13, 0.13, 0.04, 28).rotateX(Math.PI / 2), STEEL);
-		P.add(pad, hub); hub.position.copy(o); beam(V(o.x, 0, o.z + 0.06), V(o.x, o.y, o.z + 0.06), 0.06); box(0.5, 0.05, 0.1, o.x, 0.025, o.z + 0.06); const bar = cyl(0.016, 0.6); bar.position.set(0, hip.y + 0.12, o.z + 0.06);
-		const beamTo = link(0.03, INK);
-		run.push(() => { const kn = joint('tibia.L'), h = joint('femur.L'), d = V().subVectors(kn, h).normalize(), c = h.lerp(kn, 0.8).add(V(-d.y, d.x).multiplyScalar(side)); pad.position.copy(c); arm(o, V(c.x, c.y, o.z)); beamTo(V(c.x, c.y, o.z), c); });
+		// Ngồi máy: hai đệm tì vào hai gối, cần xoay đặt trước gối. Đứng: một đệm tì vào đùi trái
+		const lat = k.thigh === 'outer' ? 0.105 : -0.105, sit = joint('tibia.L').z - joint('femur.L').z > 0.25;
+		for (const sd of sit ? (['L', 'R'] as const) : (['L'] as const)) {
+			const sx = sd === 'L' ? 1 : -1, hip = joint(`femur.${sd}`), o = V(sit ? sx * 0.1 : hip.x, hip.y - (sit ? 0.16 : 0), sit ? joint(`tibia.${sd}`).z + 0.3 : hip.z + 0.36), pad = piece(sit ? new THREE.BoxGeometry(0.05, 0.16, 0.2) : new THREE.CylinderGeometry(0.05, 0.05, 0.24, 24).rotateX(Math.PI / 2), PAD), arm = link(0.04, STEEL), arm2 = link(0.03, INK);
+			P.add(pad);
+			if (!sit) { const hub = piece(new THREE.CylinderGeometry(0.13, 0.13, 0.04, 28).rotateX(Math.PI / 2), STEEL); P.add(hub); hub.position.copy(o); const bar = cyl(0.016, 0.6); bar.position.set(0, hip.y + 0.12, o.z + 0.06); }
+			beam(V(o.x, 0, o.z + 0.06), V(o.x, o.y + 0.04, o.z + 0.06), 0.06); if (sx > 0) box(0.5, 0.05, 0.1, sit ? 0 : o.x, 0.025, o.z + 0.06);
+			run.push(() => { const kn = joint(`tibia.${sd}`), h = joint(`femur.${sd}`), d = V().subVectors(kn, h).normalize(), n = V(sx).addScaledVector(d, -d.x * sx).normalize(), c = h.lerp(kn, sit ? 0.9 : 0.8).addScaledVector(n, lat); pad.position.copy(c); if (sit) pad.rotation.y = Math.atan2(d.x, d.z); const e = sit ? V(c.x + n.x * lat * 0.4, o.y, c.z + 0.12) : V(c.x, c.y, o.z); arm(o, e); arm2(e, c); });
+		}
 	}
 	if (k.held === 'tire') {
 		// Mép gần nằm trong tay, mép xa tì xuống sàn

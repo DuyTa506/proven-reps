@@ -1206,7 +1206,7 @@
    }
   },
   "b": {
-   "lift": 0.25,
+   "lift": 0.36,
    "pitch": 8,
    "l": {
     "hip": -6,
@@ -1256,58 +1256,6 @@
    "grip": 0.3,
    "yaw": -90
   },
-  "a": {
-   "pitch": 12,
-   "nflex": -2,
-   "l": {
-    "hip": 55,
-    "knee": 75,
-    "habd": 5,
-    "flat": 1
-   },
-   "r": {
-    "hip": 8,
-    "knee": 10,
-    "flat": 1
-   },
-   "elev": 8,
-   "plane": 15,
-   "elbow": 15,
-   "reach": {
-    "footL": [
-     0.0,
-     0.32,
-     0.2
-    ]
-   }
-  },
-  "b": {
-   "shift": 0.85,
-   "pitch": 12,
-   "nflex": -2,
-   "l": {
-    "hip": 18,
-    "knee": 24,
-    "habd": 8,
-    "flat": 1
-   },
-   "r": {
-    "hip": 30,
-    "knee": 40,
-    "habd": 15,
-    "flat": 1
-   },
-   "elev": 8,
-   "plane": 15,
-   "elbow": 15,
-   "reach": {
-    "footR": [
-     0.0,
-     0.32,
-     0.62
-    ]
-   }
-  },
   "props": [
    {
     "t": "box",
@@ -1323,6 +1271,102 @@
     ],
     "fill": "steel"
    }
+  ],
+  "frames": [
+   [
+    {
+     "pitch": 12,
+     "nflex": -2,
+     "l": {
+      "hip": 55,
+      "knee": 75,
+      "habd": 5,
+      "flat": 1
+     },
+     "r": {
+      "hip": 8,
+      "knee": 10,
+      "flat": 1
+     },
+     "elev": 8,
+     "plane": 15,
+     "elbow": 15,
+     "reach": {
+      "footL": [
+       0.0,
+       0.32,
+       0.2
+      ]
+     }
+    },
+    0.35,
+    0.9
+   ],
+   [
+    {
+     "shift": 0.42,
+     "lift": 0.3,
+     "pitch": 10,
+     "hip": 50,
+     "knee": 72,
+     "habd": 6,
+     "flat": 0,
+     "ankle": -15,
+     "elev": 35,
+     "plane": 40,
+     "elbow": 50
+    },
+    0.35,
+    1
+   ],
+   [
+    {
+     "shift": 0.85,
+     "pitch": 12,
+     "nflex": -2,
+     "l": {
+      "hip": 18,
+      "knee": 24,
+      "habd": 8,
+      "flat": 1
+     },
+     "r": {
+      "hip": 30,
+      "knee": 40,
+      "habd": 15,
+      "flat": 1
+     },
+     "elev": 8,
+     "plane": 15,
+     "elbow": 15,
+     "reach": {
+      "footR": [
+       0.0,
+       0.32,
+       0.62
+      ]
+     }
+    },
+    0.35,
+    0.9
+   ],
+   [
+    {
+     "shift": 0.42,
+     "lift": 0.3,
+     "pitch": 10,
+     "hip": 50,
+     "knee": 72,
+     "habd": 6,
+     "flat": 0,
+     "ankle": -15,
+     "elev": 35,
+     "plane": 40,
+     "elbow": 50
+    },
+    0.35,
+    1
+   ]
   ]
  },
  "Banded_Terminal_Knee_Extension": {
@@ -2306,7 +2350,8 @@
     ],
     "fill": "steel"
    }
-  ]
+  ],
+  "kit": null
  },
  "Kickboard_Swimming": {
   "zero": 1,
@@ -2559,6 +2604,13 @@
     "knee": 48,
     "flat": 0,
     "ankle": -35
+   },
+   "reach": {
+    "footR": [
+     -0.09,
+     0.5,
+     -0.62
+    ]
    }
   },
   "b": {
@@ -2573,6 +2625,13 @@
     "knee": 111,
     "flat": 0,
     "ankle": -20
+   },
+   "reach": {
+    "footR": [
+     -0.09,
+     0.5,
+     -0.62
+    ]
    }
   },
   "props": [
@@ -2648,11 +2707,6 @@
   "vi": "Lunge tạ đơn",
   "cam": 60,
   "b": {
-   "elev": 0,
-   "plane": 5,
-   "elbow": 5,
-   "pron": 90,
-   "grip": 1,
    "l": {
     "hip": 0,
     "knee": 0,
@@ -2665,6 +2719,13 @@
     "ankle": 0,
     "flat": 1
    }
+  },
+  "all": {
+   "elev": 9,
+   "plane": 90,
+   "elbow": 4,
+   "pron": 90,
+   "grip": 1
   }
  },
  "Dumbbell_Rear_Lunge": {

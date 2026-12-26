@@ -1,6 +1,8 @@
 // free-exercise-db + bản dịch tiếng Việt -> chỉ mục gọn cho trình duyệt và chi tiết cho từng trang.
 // Chạy: npm run build:exercises
 import fs from 'node:fs';
+import os from 'node:os';
+import { Worker } from 'node:worker_threads';
 import { MOTIONS } from '../src/lib/body/motions.ts';
 const src = JSON.parse(fs.readFileSync('data/exercises.json', 'utf8'));
 const extra = JSON.parse(fs.readFileSync('data/extra-exercises.json', 'utf8'));
@@ -39,22 +41,19 @@ for (const e of src) {
 }
 fs.writeFileSync('src/lib/data/exercises.json', JSON.stringify(index));
 // Động tác riêng: gộp data/moves/*.json, giải sẵn chỗ tay chân phải chạm
-const { solveMove } = await import('../src/lib/body/reach.ts'), { resolveMove, playMove } = await import('../src/lib/body/moves.ts');
 const raw = {}, moves = {}, far = [];
 for (const f of fs.readdirSync('data/moves').filter((f) => f.endsWith('.json')).sort()) for (const [id, m] of Object.entries(JSON.parse(fs.readFileSync(`data/moves/${f}`, 'utf8')))) {
 	if (raw[id]) throw new Error(`${f}: ${id} đã khai ở tệp khác`);
 	if (!byId.has(id)) throw new Error(`${f}: không có bài ${id}`);
 	raw[id] = m;
 }
-for (const e of index) {
-	const m = resolveMove(e.id, raw);
-	if (!m || m.ok) continue;
-	const { move, miss } = solveMove(e, m);
-	playMove(e, move); moves[e.id] = move;
-	if (miss.length) far.push(`${e.id}: ${miss.join(', ')}`);
-}
+// Giải góc khớp, giữ tay chân bám chỗ, gỡ dụng cụ khỏi người: nặng nên chia cho nhiều luồng
+const N = Math.max(1, Math.min(6, os.cpus().length - 2));
+const done = (await Promise.all(Array.from({ length: N }, (_, k) => new Promise((ok, no) => { const w = new Worker(new URL('./solve-moves.mjs', import.meta.url), { workerData: { list: index.filter((_, i) => i % N === k), raw } }); w.once('message', ok); w.once('error', no); })))).flat();
+const got = new Map(done.map((d) => [d.id, d]));
+for (const e of index) { const { move, miss } = got.get(e.id); if (move) moves[e.id] = move; if (miss.length) far.push(`${e.id}: ${miss.join(', ')}`); }
 fs.writeFileSync('src/lib/data/moves.json', JSON.stringify(moves));
-console.log(`${Object.keys(moves).length} động tác riêng, ${Object.values(raw).filter((m) => m.ok).length} dùng mẫu chung, ${index.length - Object.keys(raw).length} chưa soát`);
+console.log(`${Object.values(moves).filter((m) => !m.ok).length} động tác riêng, ${Object.values(moves).filter((m) => m.via).length} bài phải giữ tay chân dọc đường, ${Object.values(raw).filter((m) => m.ok).length} dùng mẫu chung, ${index.length - Object.keys(raw).length} chưa soát`);
 if (far.length) console.log('Tay chân chưa chạm:\n' + far.join('\n'));
 fs.writeFileSync('src/lib/server/details.json', JSON.stringify(detail));
 console.log(`${index.length} bài, ${index.filter((x) => detail[x.id].steps).length} có hướng dẫn tiếng Việt`);

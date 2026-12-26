@@ -982,7 +982,7 @@
    "nflex": -10
   },
   "a": {
-   "elbow": 168
+   "elbow": 147
   },
   "b": {
    "elbow": 6
@@ -1236,40 +1236,305 @@
   "vi": "Duỗi cơ tay sau bằng tạ đơn khi đứng",
   "hold1": "both",
   "gear": "dumbbell",
-  "cam": 60
+  "cam": 60,
+  "frames": [
+   [
+    {
+     "elev": 168,
+     "plane": 18,
+     "elbow": 128,
+     "reach": {
+      "handL": [
+       "head",
+       0.035,
+       -0.1,
+       -0.2
+      ],
+      "handR": [
+       "head",
+       -0.035,
+       -0.1,
+       -0.2
+      ]
+     }
+    },
+    0.6,
+    1
+   ],
+   [
+    {
+     "elev": 172,
+     "plane": 15,
+     "elbow": 75,
+     "reach": {
+      "handL": [
+       "head",
+       0.035,
+       0.22,
+       -0.22
+      ],
+      "handR": [
+       "head",
+       -0.035,
+       0.22,
+       -0.22
+      ]
+     }
+    },
+    0.6,
+    1
+   ],
+   [
+    {
+     "elev": 176,
+     "plane": 10,
+     "elbow": 10,
+     "reach": {
+      "handL": [
+       "head",
+       0.035,
+       0.5,
+       -0.02
+      ],
+      "handR": [
+       "head",
+       -0.035,
+       0.5,
+       -0.02
+      ]
+     }
+    },
+    0.9,
+    0.7
+   ],
+   [
+    {
+     "elev": 172,
+     "plane": 15,
+     "elbow": 75,
+     "reach": {
+      "handL": [
+       "head",
+       0.035,
+       0.22,
+       -0.22
+      ],
+      "handR": [
+       "head",
+       -0.035,
+       0.22,
+       -0.22
+      ]
+     }
+    },
+    0.8,
+    0.5
+   ]
+  ]
  },
  "Standing_One-Arm_Dumbbell_Triceps_Extension": {
-  "like": "Standing_Dumbbell_Triceps_Extension",
   "vi": "Duỗi cơ tay sau một tay với tạ đơn khi đứng",
   "hold1": "L",
   "cam": 60,
-  "a": {
-   "r": {
-    "elev": 0,
-    "plane": 0,
-    "elbow": 0,
-    "pron": 90,
-    "grip": 0,
-    "arot": 0
-   }
-  },
-  "b": {
-   "r": {
-    "elev": 0,
-    "plane": 0,
-    "elbow": 0,
-    "pron": 90,
-    "grip": 0,
-    "arot": 0
-   }
-  }
+  "gear": "dumbbell",
+  "frames": [
+   [
+    {
+     "elev": 168,
+     "plane": 18,
+     "elbow": 128,
+     "reach": {
+      "handL": [
+       "head",
+       0.06,
+       -0.1,
+       -0.2
+      ]
+     },
+     "r": {
+      "elev": 4,
+      "plane": 60,
+      "elbow": 6,
+      "pron": 90,
+      "grip": 0.2
+     }
+    },
+    0.6,
+    1
+   ],
+   [
+    {
+     "elev": 172,
+     "plane": 15,
+     "elbow": 75,
+     "reach": {
+      "handL": [
+       "head",
+       0.06,
+       0.22,
+       -0.22
+      ]
+     },
+     "r": {
+      "elev": 4,
+      "plane": 60,
+      "elbow": 6,
+      "pron": 90,
+      "grip": 0.2
+     }
+    },
+    0.6,
+    1
+   ],
+   [
+    {
+     "elev": 176,
+     "plane": 10,
+     "elbow": 10,
+     "reach": {
+      "handL": [
+       "head",
+       0.06,
+       0.5,
+       -0.02
+      ]
+     },
+     "r": {
+      "elev": 4,
+      "plane": 60,
+      "elbow": 6,
+      "pron": 90,
+      "grip": 0.2
+     }
+    },
+    0.9,
+    0.7
+   ],
+   [
+    {
+     "elev": 172,
+     "plane": 15,
+     "elbow": 75,
+     "reach": {
+      "handL": [
+       "head",
+       0.06,
+       0.22,
+       -0.22
+      ]
+     },
+     "r": {
+      "elev": 4,
+      "plane": 60,
+      "elbow": 6,
+      "pron": 90,
+      "grip": 0.2
+     }
+    },
+    0.8,
+    0.5
+   ]
+  ]
  },
  "Kettlebell_Overhead_Triceps_Extension": {
-  "like": "Standing_Dumbbell_Triceps_Extension",
   "vi": "Duỗi tay sau trên đầu với kettlebell",
   "gear": "kettlebell",
   "hold1": "both",
-  "cam": 60
+  "cam": 60,
+  "frames": [
+   [
+    {
+     "elev": 168,
+     "plane": 18,
+     "elbow": 128,
+     "reach": {
+      "handL": [
+       "head",
+       0.035,
+       -0.1,
+       -0.2
+      ],
+      "handR": [
+       "head",
+       -0.035,
+       -0.1,
+       -0.2
+      ]
+     }
+    },
+    0.6,
+    1
+   ],
+   [
+    {
+     "elev": 172,
+     "plane": 15,
+     "elbow": 75,
+     "reach": {
+      "handL": [
+       "head",
+       0.035,
+       0.22,
+       -0.22
+      ],
+      "handR": [
+       "head",
+       -0.035,
+       0.22,
+       -0.22
+      ]
+     }
+    },
+    0.6,
+    1
+   ],
+   [
+    {
+     "elev": 176,
+     "plane": 10,
+     "elbow": 10,
+     "reach": {
+      "handL": [
+       "head",
+       0.035,
+       0.5,
+       -0.02
+      ],
+      "handR": [
+       "head",
+       -0.035,
+       0.5,
+       -0.02
+      ]
+     }
+    },
+    0.9,
+    0.7
+   ],
+   [
+    {
+     "elev": 172,
+     "plane": 15,
+     "elbow": 75,
+     "reach": {
+      "handL": [
+       "head",
+       0.035,
+       0.22,
+       -0.22
+      ],
+      "handR": [
+       "head",
+       -0.035,
+       0.22,
+       -0.22
+      ]
+     }
+    },
+    0.8,
+    0.5
+   ]
+  ]
  },
  "Sled_Overhead_Triceps_Extension": {
   "vi": "Duỗi tay sau qua đầu với sled",
@@ -1355,6 +1620,100 @@
     "w": 0.014,
     "fill": "ink"
    }
+  ],
+  "frames": [
+   [
+    {
+     "elev": 168,
+     "plane": 18,
+     "elbow": 128,
+     "reach": {
+      "handL": [
+       "head",
+       0.035,
+       -0.1,
+       -0.2
+      ],
+      "handR": [
+       "head",
+       -0.035,
+       -0.1,
+       -0.2
+      ]
+     }
+    },
+    0.6,
+    1
+   ],
+   [
+    {
+     "elev": 172,
+     "plane": 15,
+     "elbow": 75,
+     "reach": {
+      "handL": [
+       "head",
+       0.035,
+       0.22,
+       -0.22
+      ],
+      "handR": [
+       "head",
+       -0.035,
+       0.22,
+       -0.22
+      ]
+     }
+    },
+    0.6,
+    1
+   ],
+   [
+    {
+     "elev": 176,
+     "plane": 10,
+     "elbow": 10,
+     "reach": {
+      "handL": [
+       "head",
+       0.035,
+       0.5,
+       -0.02
+      ],
+      "handR": [
+       "head",
+       -0.035,
+       0.5,
+       -0.02
+      ]
+     }
+    },
+    0.9,
+    0.7
+   ],
+   [
+    {
+     "elev": 172,
+     "plane": 15,
+     "elbow": 75,
+     "reach": {
+      "handL": [
+       "head",
+       0.035,
+       0.22,
+       -0.22
+      ],
+      "handR": [
+       "head",
+       -0.035,
+       0.22,
+       -0.22
+      ]
+     }
+    },
+    0.8,
+    0.5
+   ]
   ]
  },
  "Body_Tricep_Press": {
@@ -1818,9 +2177,9 @@
   "vi": "Ngồi cúi người duỗi tay sau một tay với tạ đơn",
   "cam": 85,
   "all": {
-   "pitch": 78,
+   "pitch": 50,
    "nflex": -32,
-   "hip": 168,
+   "hip": 140,
    "knee": 92,
    "habd": 10,
    "flat": 1,
@@ -1850,7 +2209,8 @@
      0.07,
      -0.08
     ]
-   }
+   },
+   "flex": 28
   },
   "a": {
    "l": {
@@ -1942,9 +2302,9 @@
   "vi": "Ngồi cúi người duỗi tay sau hai tay với tạ đơn",
   "cam": 85,
   "all": {
-   "pitch": 78,
+   "pitch": 50,
    "nflex": -32,
-   "hip": 168,
+   "hip": 140,
    "knee": 92,
    "habd": 18,
    "flat": 1,
@@ -1952,7 +2312,8 @@
    "plane": 10,
    "elbow": 92,
    "pron": 90,
-   "grip": 0.85
+   "grip": 0.85,
+   "flex": 28
   },
   "a": {
    "elbow": 92
@@ -2045,13 +2406,13 @@
    "knee": 12,
    "flat": 1,
    "elev": -20,
-   "plane": 8,
+   "plane": -32,
    "elbow": 90,
    "pron": 90,
    "grip": 0.85,
    "l": {
     "elev": -20,
-    "plane": 8,
+    "plane": -32,
     "elbow": 90,
     "pron": 90,
     "grip": 0.85
@@ -2087,7 +2448,7 @@
    "knee": 12,
    "flat": 1,
    "elev": -20,
-   "plane": 8,
+   "plane": -32,
    "elbow": 90,
    "pron": 90,
    "grip": 0.85

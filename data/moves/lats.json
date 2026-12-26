@@ -954,7 +954,9 @@
     ],
     "fill": "steel"
    }
-  ]
+  ],
+  "up": 2.38,
+  "down": 3.06
  },
  "Kipping_Muscle_Up": {
   "zero": 1,
@@ -963,40 +965,13 @@
   "anchor": "hands",
   "y": 2.0,
   "kit": null,
-  "up": 0.7,
-  "down": 1.2,
   "all": {
    "grip": 1,
    "pron": 25,
    "wrist": 15,
    "habd": 5,
    "flat": 0,
-   "ankle": -15
-  },
-  "a": {
-   "pitch": 0,
-   "flex": -8,
-   "nflex": 0,
-   "hip": 18,
-   "knee": 36,
-   "flat": 1,
-   "ankle": 0,
-   "elev": 177,
-   "plane": 90,
-   "elbow": 2,
-   "arot": 0
-  },
-  "b": {
-   "pitch": -35,
-   "flex": -12,
-   "nflex": -15,
-   "hip": 58,
-   "knee": 72,
-   "habd": 8,
-   "elev": 22,
-   "plane": 8,
-   "elbow": 110,
-   "arot": 0
+   "ankle": -20
   },
   "props": [
    {
@@ -1403,6 +1378,161 @@
     "w": 0.028,
     "fill": "pad"
    }
+  ],
+  "frames": [
+   [
+    {
+     "pitch": 6,
+     "flex": -10,
+     "hip": -12,
+     "knee": 30,
+     "elev": 177,
+     "plane": 90,
+     "elbow": 2,
+     "reach": {
+      "handL": [
+       0.23,
+       2.0,
+       0
+      ],
+      "handR": [
+       -0.23,
+       2.0,
+       0
+      ]
+     }
+    },
+    0.6,
+    1
+   ],
+   [
+    {
+     "pitch": -38,
+     "flex": 8,
+     "hip": 75,
+     "knee": 45,
+     "elev": 40,
+     "plane": 60,
+     "elbow": 135,
+     "reach": {
+      "handL": [
+       0.23,
+       2.0,
+       0
+      ],
+      "handR": [
+       -0.23,
+       2.0,
+       0
+      ]
+     }
+    },
+    0.45,
+    1
+   ],
+   [
+    {
+     "pitch": 34,
+     "flex": 14,
+     "nflex": -8,
+     "hip": 50,
+     "knee": 55,
+     "elev": -55,
+     "plane": -12,
+     "elbow": 128,
+     "reach": {
+      "handL": [
+       0.23,
+       2.0,
+       0
+      ],
+      "handR": [
+       -0.23,
+       2.0,
+       0
+      ]
+     }
+    },
+    0.8,
+    1
+   ],
+   [
+    {
+     "pitch": 6,
+     "flex": 0,
+     "hip": 4,
+     "knee": 25,
+     "elev": 4,
+     "plane": 60,
+     "elbow": 3,
+     "shrug": -6,
+     "reach": {
+      "handL": [
+       0.23,
+       2.0,
+       0
+      ],
+      "handR": [
+       -0.23,
+       2.0,
+       0
+      ]
+     }
+    },
+    0.9,
+    0.6
+   ],
+   [
+    {
+     "pitch": 34,
+     "flex": 14,
+     "nflex": -8,
+     "hip": 50,
+     "knee": 55,
+     "elev": -55,
+     "plane": -12,
+     "elbow": 128,
+     "reach": {
+      "handL": [
+       0.23,
+       2.0,
+       0
+      ],
+      "handR": [
+       -0.23,
+       2.0,
+       0
+      ]
+     }
+    },
+    0.8,
+    0.6
+   ],
+   [
+    {
+     "pitch": -38,
+     "flex": 8,
+     "hip": 75,
+     "knee": 45,
+     "elev": 40,
+     "plane": 60,
+     "elbow": 135,
+     "reach": {
+      "handL": [
+       0.23,
+       2.0,
+       0
+      ],
+      "handR": [
+       -0.23,
+       2.0,
+       0
+      ]
+     }
+    },
+    0.9,
+    0.5
+   ]
   ]
  },
  "London_Bridges": {
@@ -1495,7 +1625,7 @@
     "at": [
      0.85,
      1.45,
-     0.0
+     0.3
     ],
     "fill": "steel"
    },
@@ -1509,7 +1639,7 @@
     "at": [
      -0.85,
      1.45,
-     0.0
+     0.3
     ],
     "fill": "steel"
    },
@@ -1523,7 +1653,7 @@
     "at": [
      0,
      2.9,
-     0.0
+     0.3
     ],
     "fill": "steel"
    },
@@ -1533,7 +1663,7 @@
     "to": [
      0,
      2.86,
-     0.0
+     0.3
     ],
     "w": 0.035,
     "fill": "pad"
@@ -1544,8 +1674,8 @@
     "to": [
      "hands",
      0,
-     -0.8,
-     0
+     -0.55,
+     0.34
     ],
     "w": 0.035,
     "fill": "pad"
@@ -1559,41 +1689,13 @@
   "anchor": "hands",
   "y": 2.04,
   "kit": null,
-  "up": 1.0,
-  "down": 1.5,
   "all": {
    "grip": 1,
    "pron": 20,
    "wrist": 15,
    "habd": 5,
    "flat": 0,
-   "ankle": -15
-  },
-  "a": {
-   "pitch": 0,
-   "flex": -3,
-   "nflex": 0,
-   "hip": 15,
-   "knee": 25,
-   "flat": 1,
-   "ankle": 0,
-   "elev": 177,
-   "plane": 90,
-   "elbow": 2,
-   "arot": 0
-  },
-  "b": {
-   "pitch": 8,
-   "flex": 0,
-   "nflex": 0,
-   "hip": 0,
-   "knee": 35,
-   "ankle": -20,
-   "elev": 5,
-   "plane": 90,
-   "elbow": 3,
-   "arot": 0,
-   "shrug": -8
+   "ankle": -20
   },
   "props": [
    {
@@ -2000,6 +2102,161 @@
     "w": 0.028,
     "fill": "pad"
    }
+  ],
+  "frames": [
+   [
+    {
+     "pitch": 0,
+     "flex": -3,
+     "hip": 12,
+     "knee": 30,
+     "elev": 177,
+     "plane": 90,
+     "elbow": 2,
+     "reach": {
+      "handL": [
+       0.23,
+       2.04,
+       0
+      ],
+      "handR": [
+       -0.23,
+       2.04,
+       0
+      ]
+     }
+    },
+    0.9,
+    1
+   ],
+   [
+    {
+     "pitch": -20,
+     "flex": 8,
+     "hip": 25,
+     "knee": 40,
+     "elev": 40,
+     "plane": 60,
+     "elbow": 135,
+     "reach": {
+      "handL": [
+       0.23,
+       2.04,
+       0
+      ],
+      "handR": [
+       -0.23,
+       2.04,
+       0
+      ]
+     }
+    },
+    0.6,
+    1
+   ],
+   [
+    {
+     "pitch": 34,
+     "flex": 14,
+     "nflex": -8,
+     "hip": 40,
+     "knee": 55,
+     "elev": -55,
+     "plane": -12,
+     "elbow": 128,
+     "reach": {
+      "handL": [
+       0.23,
+       2.04,
+       0
+      ],
+      "handR": [
+       -0.23,
+       2.04,
+       0
+      ]
+     }
+    },
+    0.8,
+    1
+   ],
+   [
+    {
+     "pitch": 6,
+     "flex": 0,
+     "hip": 4,
+     "knee": 25,
+     "elev": 4,
+     "plane": 60,
+     "elbow": 3,
+     "shrug": -6,
+     "reach": {
+      "handL": [
+       0.23,
+       2.04,
+       0
+      ],
+      "handR": [
+       -0.23,
+       2.04,
+       0
+      ]
+     }
+    },
+    0.9,
+    0.6
+   ],
+   [
+    {
+     "pitch": 34,
+     "flex": 14,
+     "nflex": -8,
+     "hip": 40,
+     "knee": 55,
+     "elev": -55,
+     "plane": -12,
+     "elbow": 128,
+     "reach": {
+      "handL": [
+       0.23,
+       2.04,
+       0
+      ],
+      "handR": [
+       -0.23,
+       2.04,
+       0
+      ]
+     }
+    },
+    0.8,
+    0.6
+   ],
+   [
+    {
+     "pitch": -20,
+     "flex": 8,
+     "hip": 25,
+     "knee": 40,
+     "elev": 40,
+     "plane": 60,
+     "elbow": 135,
+     "reach": {
+      "handL": [
+       0.23,
+       2.04,
+       0
+      ],
+      "handR": [
+       -0.23,
+       2.04,
+       0
+      ]
+     }
+    },
+    0.9,
+    0.5
+   ]
   ]
  },
  "Rocky_Pull-Ups_Pulldowns": {
@@ -2593,7 +2850,8 @@
     "w": 0.015,
     "fill": "red"
    }
-  ]
+  ],
+  "kit": null
  },
  "Close-Grip_Front_Lat_Pulldown": {
   "vi": "Lat pulldown trước tay hẹp",
@@ -4462,12 +4720,13 @@
    "plane": 2
   },
   "a": {
-   "pitch": 34,
-   "hip": 149,
+   "pitch": 25,
+   "hip": 140,
    "knee": 70,
    "elev": 126,
    "elbow": 6,
-   "prot": 16
+   "prot": 16,
+   "flex": 9
   },
   "b": {
    "pitch": -12,
@@ -5602,6 +5861,12 @@
      -0.22,
      0.04,
      0.1
+    ],
+    "handL": [
+     "head",
+     -0.03,
+     -0.06,
+     -0.17
     ]
    }
   },

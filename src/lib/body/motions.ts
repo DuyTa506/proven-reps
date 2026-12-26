@@ -4,7 +4,11 @@ import { fullPose, lerpPose, type FullPose, type Pose } from './rig.ts';
 export type Anchor = 'feet' | 'ground' | 'pelvis' | 'hands' | 'handsfeet' | 'footL' | 'body';
 export type Support = 'bench' | 'incline' | 'seat' | 'floor' | 'bar' | 'dipbars' | 'box' | 'pad' | 'roller' | 'none';
 /** Khung hình: tư thế, thời gian (giây) đi tới khung kế, mức gắng sức 0–1 trong đoạn đó. */
-export type Frame = { p: FullPose; d: number; e: number };
+export type Frame = {
+	p: FullPose; d: number; e: number;
+	/** Tư thế cách đều nhau giữa khung này và khung kế, để tay chân không rời chỗ bám dọc đường */
+	via?: FullPose[];
+};
 /** Chỗ gắn dụng cụ trên người: tay, chân, gối, hông, ngực… */
 export type Spot = 'handL' | 'handR' | 'hands' | 'footL' | 'footR' | 'feet' | 'ankleL' | 'ankleR' | 'ankles' | 'kneeL' | 'kneeR' | 'knees' | 'hipL' | 'hipR' | 'pelvis' | 'elbowL' | 'elbowR' | 'elbows' | 'shoulderL' | 'shoulderR' | 'chest' | 'back' | 'neck' | 'head';
 export type V3 = [number, number, number];
@@ -15,7 +19,9 @@ export type Prop = { fill?: string; still?: boolean; turn?: boolean; rot?: V3 } 
 	| { t: 'box'; size: V3; at: At }
 	| { t: 'cyl'; r: number; len: number; axis?: 'x' | 'y' | 'z'; at: At }
 	| { t: 'ball'; r: number; at: At }
-	| { t: 'line'; from: At; to: At; w?: number }
+	| { t: 'line'; from: At; to: At; w?: number;
+		/** Kéo dài quá điểm `to` (mét), đầu mút gắn khối trụ [bán kính, dài]: cán búa, gậy */
+		past?: number; cap?: V3 }
 	| { t: 'stack'; at: [number, number]; h?: number });
 export type Bar = 'hands' | 'back' | 'front' | 'hips' | 'knees' | 'elbows' | 'handL' | 'handR';
 export type Motion = {
@@ -211,6 +217,11 @@ export const MOTIONS = M;
 export const duration = (m: { frames: Frame[] }) => m.frames.reduce((s, f) => s + f.d, 0);
 const ease = (t: number) => t * t * (3 - 2 * t);
 
+function between(f: Frame, next: Frame, t: number): FullPose {
+	const v = f.via; if (!v?.length) return lerpPose(f.p, next.p, t);
+	const n = v.length + 1, i = Math.min(n - 1, Math.floor(t * n));
+	return lerpPose(i ? v[i - 1] : f.p, i < n - 1 ? v[i] : next.p, t * n - i);
+}
 /** Tư thế và mức gắng sức tại thời điểm t (giây), lặp vòng. */
 export function sample(m: { frames: Frame[] }, t: number): { pose: FullPose; effort: number } {
 	const T = duration(m), n = m.frames.length;
@@ -219,7 +230,7 @@ export function sample(m: { frames: Frame[] }, t: number): { pose: FullPose; eff
 		const f = m.frames[i], next = m.frames[(i + 1) % n];
 		if (u <= f.d || i === n - 1) {
 			const k = Math.min(1, u / f.d), j = Math.max(0, Math.min(1, (k - 0.7) / 0.3));
-			return { pose: lerpPose(f.p, next.p, ease(k)), effort: f.e + (next.e - f.e) * j };
+			return { pose: between(f, next, ease(k)), effort: f.e + (next.e - f.e) * j };
 		}
 		u -= f.d;
 	}

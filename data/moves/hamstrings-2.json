@@ -332,7 +332,8 @@
     "w": 0.02,
     "fill": "ink"
    }
-  ]
+  ],
+  "kit": null
  },
  "Band_Good_Morning_Pull_Through": {
   "zero": 1,
@@ -434,7 +435,8 @@
     "w": 0.02,
     "fill": "ink"
    }
-  ]
+  ],
+  "kit": null
  },
  "Good_Morning": {
   "zero": 1,

@@ -1198,8 +1198,8 @@
   },
   "a": {
    "pitch": 75,
-   "hip": 95,
-   "knee": 80,
+   "hip": 114,
+   "knee": 92,
    "flex": 15,
    "nflex": -15,
    "elev": 75,
@@ -2080,7 +2080,7 @@
     ],
     "at": [
      0,
-     0.845,
+     0.81,
      -0.02
     ],
     "fill": "pad"
@@ -4564,7 +4564,7 @@
   "frames": [
    [
     {
-     "shift": -0.62,
+     "shift": -0.78,
      "lift": 0,
      "pitch": 32,
      "hip": 68,
@@ -4574,44 +4574,60 @@
      "plane": 160,
      "elbow": 20
     },
-    0.35,
-    0
+    0.4,
+    0.7
    ],
    [
     {
-     "shift": -0.28,
-     "lift": 0.34,
-     "pitch": 6,
-     "hip": -6,
-     "knee": 6,
-     "ankle": -30,
-     "flat": 0,
-     "elev": 130,
-     "plane": 0,
-     "elbow": 15
-    },
-    0.3,
-    1
-   ],
-   [
-    {
-     "shift": 0.06,
+     "shift": -0.5,
      "lift": 0.5,
-     "pitch": 32,
-     "hip": 86,
-     "knee": 104,
+     "pitch": 26,
+     "hip": 88,
+     "knee": 106,
      "ankle": -10,
      "flat": 0,
-     "elev": 55,
-     "plane": 5,
-     "elbow": 80
+     "elev": 60,
+     "plane": 8,
+     "elbow": 45
     },
-    0.3,
+    0.25,
     1
    ],
    [
     {
-     "shift": 0.58,
+     "shift": 0.0,
+     "lift": 0.56,
+     "pitch": 26,
+     "hip": 88,
+     "knee": 106,
+     "ankle": -10,
+     "flat": 0,
+     "elev": 60,
+     "plane": 8,
+     "elbow": 45
+    },
+    0.25,
+    1
+   ],
+   [
+    {
+     "shift": 0.42,
+     "lift": 0.5,
+     "pitch": 26,
+     "hip": 88,
+     "knee": 106,
+     "ankle": -10,
+     "flat": 0,
+     "elev": 60,
+     "plane": 8,
+     "elbow": 45
+    },
+    0.35,
+    0.8
+   ],
+   [
+    {
+     "shift": 0.72,
      "lift": 0,
      "pitch": 26,
      "hip": 56,
@@ -4622,8 +4638,56 @@
      "plane": 10,
      "elbow": 30
     },
-    0.4,
-    0
+    0.5,
+    0.3
+   ],
+   [
+    {
+     "shift": 0.42,
+     "lift": 0.5,
+     "pitch": 26,
+     "hip": 88,
+     "knee": 106,
+     "ankle": -10,
+     "flat": 0,
+     "elev": 60,
+     "plane": 8,
+     "elbow": 45
+    },
+    0.25,
+    1
+   ],
+   [
+    {
+     "shift": 0,
+     "lift": 0.56,
+     "pitch": 26,
+     "hip": 88,
+     "knee": 106,
+     "ankle": -10,
+     "flat": 0,
+     "elev": 60,
+     "plane": 8,
+     "elbow": 45
+    },
+    0.25,
+    1
+   ],
+   [
+    {
+     "shift": -0.5,
+     "lift": 0.5,
+     "pitch": 26,
+     "hip": 88,
+     "knee": 106,
+     "ankle": -10,
+     "flat": 0,
+     "elev": 60,
+     "plane": 8,
+     "elbow": 45
+    },
+    0.35,
+    0.8
    ]
   ],
   "props": [
@@ -4663,110 +4727,145 @@
      "plane": 10,
      "elbow": 10
     },
-    0.4,
-    0
+    0.55,
+    0.2
    ],
    [
     {
-     "pitch": 72,
-     "hip": 168,
-     "knee": 110,
-     "flat": 1,
-     "elev": 75,
+     "shift": -0.2,
+     "pitch": 62,
+     "flex": 18,
+     "hip": 138,
+     "knee": 126,
+     "flat": 0,
+     "ankle": -10,
+     "elev": 80,
      "plane": 8,
-     "elbow": 15,
+     "elbow": 10,
      "reach": {
       "handL": [
-       0.18,
-       0.06,
-       0.5
+       0.19,
+       0.05,
+       0.42
       ],
       "handR": [
-       -0.18,
-       0.06,
-       0.5
+       -0.19,
+       0.05,
+       0.42
       ]
      }
     },
-    0.35,
-    0.15
+    0.4,
+    0.5
    ],
    [
     {
+     "shift": -0.12,
      "pitch": 68,
      "hip": 0,
      "knee": 0,
      "flat": 0,
-     "ankle": -65,
+     "ankle": -10,
      "elev": 88,
      "plane": 5,
-     "elbow": 10,
+     "elbow": 5,
      "reach": {
       "handL": [
-       0.18,
+       0.19,
        0.05,
-       1.55
+       0.42
       ],
       "handR": [
-       -0.18,
+       -0.19,
        0.05,
-       1.55
+       0.42
       ]
      }
     },
-    0.35,
-    0.35
-   ],
-   [
-    {
-     "pitch": 81,
-     "hip": 0,
-     "knee": 0,
-     "flat": 0,
-     "ankle": -65,
-     "elev": 70,
-     "plane": 12,
-     "elbow": 95,
-     "reach": {
-      "handL": [
-       0.18,
-       0.05,
-       1.55
-      ],
-      "handR": [
-       -0.18,
-       0.05,
-       1.55
-      ]
-     }
-    },
-    0.35,
+    0.5,
     0.6
    ],
    [
     {
-     "pitch": 72,
-     "hip": 168,
-     "knee": 110,
-     "flat": 1,
-     "elev": 75,
-     "plane": 8,
-     "elbow": 15,
+     "shift": -0.14,
+     "pitch": 80,
+     "hip": 0,
+     "knee": 0,
+     "flat": 0,
+     "ankle": -10,
+     "elev": 60,
+     "plane": 25,
+     "elbow": 105,
      "reach": {
       "handL": [
-       0.18,
-       0.06,
-       0.5
+       0.19,
+       0.05,
+       0.42
       ],
       "handR": [
-       -0.18,
-       0.06,
-       0.5
+       -0.19,
+       0.05,
+       0.42
       ]
      }
     },
-    0.25,
-    0.75
+    0.5,
+    0.8
+   ],
+   [
+    {
+     "shift": -0.12,
+     "pitch": 68,
+     "hip": 0,
+     "knee": 0,
+     "flat": 0,
+     "ankle": -10,
+     "elev": 88,
+     "plane": 5,
+     "elbow": 5,
+     "reach": {
+      "handL": [
+       0.19,
+       0.05,
+       0.42
+      ],
+      "handR": [
+       -0.19,
+       0.05,
+       0.42
+      ]
+     }
+    },
+    0.4,
+    0.7
+   ],
+   [
+    {
+     "shift": -0.2,
+     "pitch": 62,
+     "flex": 18,
+     "hip": 138,
+     "knee": 126,
+     "flat": 0,
+     "ankle": -10,
+     "elev": 80,
+     "plane": 8,
+     "elbow": 10,
+     "reach": {
+      "handL": [
+       0.19,
+       0.05,
+       0.42
+      ],
+      "handR": [
+       -0.19,
+       0.05,
+       0.42
+      ]
+     }
+    },
+    0.45,
+    1
    ],
    [
     {
@@ -4775,28 +4874,30 @@
      "knee": 5,
      "flat": 0,
      "ankle": -30,
-     "lift": 0.28,
-     "elev": 168,
+     "lift": 0.25,
+     "elev": 165,
      "plane": 12,
      "elbow": 8
     },
     0.35,
-    1.0
+    0.6
    ],
    [
     {
      "pitch": 18,
-     "hip": 60,
-     "knee": 66,
+     "hip": 50,
+     "knee": 58,
      "flat": 1,
      "elev": 40,
      "plane": 15,
      "elbow": 35
     },
-    0.3,
-    0.8
+    0.4,
+    0.4
    ]
-  ]
+  ],
+  "anchor": "body",
+  "y": 0
  },
  "Double_Leg_Butt_Kick": {
   "zero": 1,
@@ -4891,11 +4992,12 @@
    "flat": 1
   },
   "b": {
-   "pitch": 48,
-   "hip": 152,
+   "pitch": 36,
+   "hip": 140,
    "knee": 134,
    "flat": 1,
-   "shift": 0.65
+   "shift": 0.65,
+   "flex": 12
   }
  },
  "Jumping_Jacks": {
@@ -5071,36 +5173,11 @@
   "zero": 1,
   "vi": "Nhảy depth bật lên hộp cao",
   "cam": 270,
-  "anchor": "ground",
+  "anchor": "body",
   "all": {
    "habd": 2,
    "pron": 90,
    "grip": 0.3
-  },
-  "a": {
-   "lift": 0.35,
-   "pitch": 2,
-   "hip": 0,
-   "knee": 0,
-   "ankle": 0,
-   "flat": 1,
-   "elev": 4,
-   "plane": 4,
-   "elbow": 6,
-   "nflex": 12
-  },
-  "b": {
-   "pitch": 40,
-   "hip": 100,
-   "knee": 80,
-   "ankle": 20,
-   "flat": 1,
-   "elev": 55,
-   "plane": 10,
-   "elbow": 70,
-   "pron": 90,
-   "grip": 0.4,
-   "nflex": -5
   },
   "props": [
    {
@@ -5122,16 +5199,160 @@
     "size": [
      0.5,
      0.6,
-     0.5
+     0.45
     ],
     "at": [
      0,
      0.3,
-     0.75
+     1.05
     ],
     "fill": "pad"
    }
-  ]
+  ],
+  "frames": [
+   [
+    {
+     "shift": 0,
+     "lift": 0.35,
+     "pitch": 2,
+     "hip": 0,
+     "knee": 0,
+     "flat": 1,
+     "elev": 4,
+     "plane": 4,
+     "elbow": 6
+    },
+    0.5,
+    0.2
+   ],
+   [
+    {
+     "shift": 0.2,
+     "lift": 0.37,
+     "pitch": 6,
+     "flat": 0,
+     "ankle": -15,
+     "elev": 30,
+     "plane": 20,
+     "elbow": 25,
+     "l": {
+      "hip": 45,
+      "knee": 35
+     },
+     "r": {
+      "hip": 20,
+      "knee": 45
+     }
+    },
+    0.35,
+    0.3
+   ],
+   [
+    {
+     "shift": 0.26,
+     "lift": 0,
+     "pitch": 38,
+     "hip": 88,
+     "knee": 78,
+     "flat": 1,
+     "ankle": 20,
+     "elev": -25,
+     "plane": 10,
+     "elbow": 30,
+     "nflex": -5
+    },
+    0.4,
+    1
+   ],
+   [
+    {
+     "shift": 0.42,
+     "lift": 0.8,
+     "pitch": 24,
+     "hip": 88,
+     "knee": 108,
+     "flat": 0,
+     "ankle": -10,
+     "elev": 80,
+     "plane": 8,
+     "elbow": 35
+    },
+    0.4,
+    1
+   ],
+   [
+    {
+     "shift": 0.93,
+     "lift": 0.6,
+     "pitch": 30,
+     "hip": 74,
+     "knee": 72,
+     "flat": 1,
+     "ankle": 18,
+     "elev": 45,
+     "plane": 10,
+     "elbow": 40
+    },
+    0.6,
+    0.5
+   ],
+   [
+    {
+     "shift": 0.42,
+     "lift": 0.8,
+     "pitch": 24,
+     "hip": 88,
+     "knee": 108,
+     "flat": 0,
+     "ankle": -10,
+     "elev": 80,
+     "plane": 8,
+     "elbow": 35
+    },
+    0.45,
+    0.4
+   ],
+   [
+    {
+     "shift": 0.26,
+     "lift": 0,
+     "pitch": 38,
+     "hip": 88,
+     "knee": 78,
+     "flat": 1,
+     "ankle": 20,
+     "elev": -25,
+     "plane": 10,
+     "elbow": 30,
+     "nflex": -5
+    },
+    0.5,
+    0.5
+   ],
+   [
+    {
+     "shift": 0.2,
+     "lift": 0.37,
+     "pitch": 6,
+     "flat": 0,
+     "ankle": -15,
+     "elev": 30,
+     "plane": 20,
+     "elbow": 25,
+     "l": {
+      "hip": 45,
+      "knee": 35
+     },
+     "r": {
+      "hip": 20,
+      "knee": 45
+     }
+    },
+    0.5,
+    0.6
+   ]
+  ],
+  "y": 0
  },
  "Front_Cone_Hops_or_hurdle_hops": {
   "zero": 1,
@@ -5285,36 +5506,11 @@
   "zero": 1,
   "vi": "Nhảy depth jump tuyến tính",
   "cam": 270,
-  "anchor": "ground",
+  "anchor": "body",
   "all": {
    "habd": 2,
    "pron": 90,
    "grip": 0.3
-  },
-  "a": {
-   "lift": 0.45,
-   "pitch": 2,
-   "hip": 0,
-   "knee": 0,
-   "ankle": 0,
-   "flat": 1,
-   "elev": 4,
-   "plane": 4,
-   "elbow": 6,
-   "nflex": 12
-  },
-  "b": {
-   "pitch": 40,
-   "hip": 100,
-   "knee": 80,
-   "ankle": 20,
-   "flat": 1,
-   "elev": 45,
-   "plane": 10,
-   "elbow": 40,
-   "pron": 90,
-   "grip": 0.4,
-   "nflex": -5
   },
   "props": [
    {
@@ -5336,16 +5532,160 @@
     "size": [
      0.5,
      0.45,
-     0.5
+     0.45
     ],
     "at": [
      0,
      0.225,
-     0.8
+     1.05
     ],
     "fill": "pad"
    }
-  ]
+  ],
+  "frames": [
+   [
+    {
+     "shift": 0,
+     "lift": 0.45,
+     "pitch": 2,
+     "hip": 0,
+     "knee": 0,
+     "flat": 1,
+     "elev": 4,
+     "plane": 4,
+     "elbow": 6
+    },
+    0.5,
+    0.2
+   ],
+   [
+    {
+     "shift": 0.2,
+     "lift": 0.47000000000000003,
+     "pitch": 6,
+     "flat": 0,
+     "ankle": -15,
+     "elev": 30,
+     "plane": 20,
+     "elbow": 25,
+     "l": {
+      "hip": 45,
+      "knee": 35
+     },
+     "r": {
+      "hip": 20,
+      "knee": 45
+     }
+    },
+    0.35,
+    0.3
+   ],
+   [
+    {
+     "shift": 0.26,
+     "lift": 0,
+     "pitch": 38,
+     "hip": 88,
+     "knee": 78,
+     "flat": 1,
+     "ankle": 20,
+     "elev": -25,
+     "plane": 10,
+     "elbow": 30,
+     "nflex": -5
+    },
+    0.4,
+    1
+   ],
+   [
+    {
+     "shift": 0.42,
+     "lift": 0.65,
+     "pitch": 24,
+     "hip": 88,
+     "knee": 108,
+     "flat": 0,
+     "ankle": -10,
+     "elev": 80,
+     "plane": 8,
+     "elbow": 35
+    },
+    0.4,
+    1
+   ],
+   [
+    {
+     "shift": 0.93,
+     "lift": 0.45,
+     "pitch": 30,
+     "hip": 74,
+     "knee": 72,
+     "flat": 1,
+     "ankle": 18,
+     "elev": 45,
+     "plane": 10,
+     "elbow": 40
+    },
+    0.6,
+    0.5
+   ],
+   [
+    {
+     "shift": 0.42,
+     "lift": 0.65,
+     "pitch": 24,
+     "hip": 88,
+     "knee": 108,
+     "flat": 0,
+     "ankle": -10,
+     "elev": 80,
+     "plane": 8,
+     "elbow": 35
+    },
+    0.45,
+    0.4
+   ],
+   [
+    {
+     "shift": 0.26,
+     "lift": 0,
+     "pitch": 38,
+     "hip": 88,
+     "knee": 78,
+     "flat": 1,
+     "ankle": 20,
+     "elev": -25,
+     "plane": 10,
+     "elbow": 30,
+     "nflex": -5
+    },
+    0.5,
+    0.5
+   ],
+   [
+    {
+     "shift": 0.2,
+     "lift": 0.47000000000000003,
+     "pitch": 6,
+     "flat": 0,
+     "ankle": -15,
+     "elev": 30,
+     "plane": 20,
+     "elbow": 25,
+     "l": {
+      "hip": 45,
+      "knee": 35
+     },
+     "r": {
+      "hip": 20,
+      "knee": 45
+     }
+    },
+    0.5,
+    0.6
+   ]
+  ],
+  "y": 0
  },
  "Quick_Leap": {
   "zero": 1,

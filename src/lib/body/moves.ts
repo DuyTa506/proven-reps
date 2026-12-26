@@ -1,4 +1,4 @@
-import { fullPose, type FullPose, type LimbPose, type Pose } from './rig.ts';
+import { fullPose, lerpPose, type FullPose, type LimbPose, type Pose } from './rig.ts';
 import { MOTIONS, type At, type Bar, type Frame, type Motion, type Prop } from './motions.ts';
 import { kitOf, type Kit } from './kit.ts';
 import raw from '../data/moves.json' with { type: 'json' };
@@ -24,6 +24,10 @@ export type Move = Partial<Pick<Motion, 'vi' | 'anchor' | 'y' | 'support' | 'cam
 	/** Chuỗi nhiều khung [tư thế, giây tới khung kế, mức gắng sức]; mỗi khung chồng lên `all` */
 	frames?: [Goal, number, number][];
 	up?: number; down?: number;
+	/** Góc khớp thay thế ở khung chính để tay chân không lún sàn, tính sẵn lúc gộp dữ liệu */
+	set?: Record<number, Pick<Pose, 'l' | 'r'>>;
+	/** Góc khớp giữa hai khung, tính sẵn lúc gộp dữ liệu; khoá là số thứ tự khung (xem hold.ts) */
+	via?: Record<number, Pick<Pose, 'l' | 'r'>[]>;
 	bar?: Bar | null; gear?: Exercise['g']; kit?: Partial<Record<keyof Kit, unknown>> | null;
 };
 export type Played = { motion: Motion; gear: Exercise['g']; kit: Kit | null };
@@ -44,10 +48,17 @@ export function resolveMove(id: string, all: Record<string, Move>, depth = 0): M
 	const { like: _l, ...own } = m;
 	return { ...p, ...own, all: join(p.all, m.all), a: join(p.a, m.a), b: join(p.b, m.b) };
 }
+function withVia(F: Frame[], { via = {}, set }: Move): Frame[] {
+	if (set) F = F.map((f, i) => (set[i] ? { ...f, p: lay(f.p, set[i]) } : f));
+	const out = F.map((f, i) => { const g = F[(i + 1) % F.length], v = via[i]; return v ? { ...f, via: v.map((d, k) => lay(lerpPose(f.p, g.p, (k + 1) / (v.length + 1)), d)) } : f; });
+	// Bài lặp đi và về cùng một đường
+	if (F.length === 4 && via[0] && !via[2] && JSON.stringify([F[0].p, F[1].p]) === JSON.stringify([F[3].p, F[2].p])) out[2] = { ...out[2], via: [...out[0].via!].reverse() };
+	return out;
+}
 export function playMove(e: Pick<Exercise, 'id' | 'en' | 'q' | 'm' | 'g'>, v: Move | undefined): Played {
 	const base = MOTIONS[v?.base ?? e.m];
 	if (!base) throw new Error(`${e.id}: không có mẫu "${v?.base ?? e.m}"`);
-	if (!v || v.ok) return { motion: base, gear: e.g, kit: kitOf(e) };
+	if (!v || v.ok) return { motion: v?.via || v?.set ? { ...base, frames: withVia(base.frames, v) } : base, gear: e.g, kit: kitOf(e) };
 	const zero = fullPose();
 	let frames: Frame[];
 	if (v.frames) frames = v.frames.map(([p, d, f]) => ({ p: lay(lay(v.zero ? zero : base.frames[0].p, v.all), p), d, e: f }));
@@ -58,6 +69,7 @@ export function playMove(e: Pick<Exercise, 'id' | 'en' | 'q' | 'm' | 'g'>, v: Mo
 	const pick = <K extends keyof Motion>(k: K) => ((v as Partial<Motion>)[k] !== undefined ? { [k]: (v as Partial<Motion>)[k] } : {});
 	const motion: Motion = { ...base, ...(v.zero ? { anchor: 'feet' as const, y: 0, support: 'none' as const, backbar: undefined, stretch: undefined } : {}), ...pick('vi'), ...pick('anchor'), ...pick('y'), ...pick('support'), ...pick('cam'), ...pick('cable'), ...pick('delts'), ...pick('backbar'), ...pick('hold1'), ...pick('props'), ...pick('stretch'), ...(v.bar ? { bar: v.bar } : {}), frames, own: true };
 	if (v.bar) motion.backbar = undefined;
+	if (v.via || v.set) motion.frames = withVia(frames, v);
 	let kit = v.kit === null ? null : kitOf(e);
 	if (v.kit) { const k = Object.fromEntries(Object.entries({ ...kit, ...v.kit }).filter(([, x]) => x !== null && x !== false)) as Kit; kit = Object.keys(k).length ? k : null; }
 	return { motion, gear: v.gear !== undefined ? v.gear : e.g, kit };

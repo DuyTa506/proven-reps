@@ -196,7 +196,8 @@
     "w": 0.02,
     "fill": "red"
    }
-  ]
+  ],
+  "kit": null
  },
  "Glute_Kickback": {
   "zero": 1,
@@ -350,7 +351,8 @@
     "w": 0.014,
     "fill": "ink"
    }
-  ]
+  ],
+  "kit": null
  },
  "Diagonal_Cable_Glute_Kickback": {
   "zero": 1,
@@ -1071,7 +1073,7 @@
     "at": [
      0,
      0.3,
-     -0.9
+     -0.98
     ]
    }
   ]
@@ -1980,16 +1982,16 @@
    "elbow": 60
   },
   "a": {
-   "pitch": 12,
+   "pitch": -8,
    "r": {
-    "hip": 156,
+    "hip": 136,
     "knee": 114,
     "habd": 4,
     "hrot": -4,
     "flat": 1
    },
    "l": {
-    "hip": 156,
+    "hip": 136,
     "knee": 114,
     "habd": 28,
     "hrot": 78,
@@ -2008,20 +2010,21 @@
      0.04,
      0.05
     ]
-   }
+   },
+   "flex": 20
   },
   "b": {
-   "pitch": 32,
+   "pitch": 0,
    "nflex": 8,
    "r": {
-    "hip": 176,
+    "hip": 144,
     "knee": 114,
     "habd": 4,
     "hrot": -4,
     "flat": 1
    },
    "l": {
-    "hip": 176,
+    "hip": 144,
     "knee": 114,
     "habd": 28,
     "hrot": 78,
@@ -2040,7 +2043,8 @@
      0.04,
      0.05
     ]
-   }
+   },
+   "flex": 32
   }
  }
 }

@@ -2189,14 +2189,14 @@
    "grip": 0.5
   },
   "a": {
-   "pitch": 24,
-   "flex": 8,
+   "pitch": 14,
+   "flex": 18,
    "nflex": 6,
    "l": {
-    "hip": 114
+    "hip": 104
    },
    "r": {
-    "hip": 152
+    "hip": 142
    },
    "reach": {
     "handL": [
@@ -2214,14 +2214,14 @@
    }
   },
   "b": {
-   "pitch": 42,
-   "flex": 12,
+   "pitch": 12,
+   "flex": 42,
    "nflex": 10,
    "l": {
-    "hip": 132
+    "hip": 102
    },
    "r": {
-    "hip": 170
+    "hip": 140
    },
    "reach": {
     "handL": [

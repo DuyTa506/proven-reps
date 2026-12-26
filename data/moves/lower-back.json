@@ -1058,9 +1058,10 @@
    }
   },
   "a": {
-   "pitch": 66,
-   "hip": 156,
-   "nflex": -8
+   "pitch": 50,
+   "hip": 140,
+   "nflex": -8,
+   "flex": 16
   },
   "b": {
    "pitch": 4,
@@ -1133,9 +1134,9 @@
   "anchor": "pelvis",
   "y": 0.14,
   "all": {
-   "pitch": 30,
+   "pitch": -8,
    "habd": 22,
-   "hip": 178,
+   "hip": 140,
    "knee": 120,
    "flat": 1,
    "elev": 75,
@@ -1154,19 +1155,22 @@
      0.48,
      0.6
     ]
-   }
+   },
+   "flex": 38
   },
   "a": {
-   "pitch": 28,
-   "hip": 174,
+   "pitch": -6,
+   "hip": 140,
    "knee": 120,
-   "nflex": 0
+   "nflex": 0,
+   "flex": 34
   },
   "b": {
-   "pitch": 35,
-   "hip": 180,
+   "pitch": -5,
+   "hip": 140,
    "knee": 122,
-   "nflex": 8
+   "nflex": 8,
+   "flex": 40
   },
   "props": [
    {
@@ -1276,10 +1280,10 @@
    }
   },
   "b": {
-   "pitch": 95,
-   "hip": 150,
+   "pitch": 85,
+   "hip": 140,
    "knee": 140,
-   "flex": 0,
+   "flex": 10,
    "nflex": 42,
    "elev": 170,
    "elbow": 5,
