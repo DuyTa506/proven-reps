@@ -61,8 +61,8 @@
 	});
 
 	$effect(() => { if (viewer) viewer.idle = asleep; });
-	// Màn nhỏ: hình phải nằm lọt giữa hàng nút trên và cụm nút dưới. Luôn chừa sẵn chỗ cho dòng chữ hiện lúc dừng.
-	$effect(() => { if (viewer) viewer.inset = narrow && motion && barH ? [48, untrack(() => barH + (stage.playing && steps.length ? 30 : 0)) + 2] : null; });
+	// Hình phải nằm lọt giữa hàng nút trên và cụm nút dưới. Luôn chừa sẵn chỗ cho dòng chữ hiện lúc dừng.
+	$effect(() => { if (viewer) viewer.inset = motion && barH ? [narrow ? 48 : 62, untrack(() => barH + (stage.playing && steps.length ? 30 : 0)) + 2] : null; });
 	$effect(() => { viewer?.setLayers({ ...stage.layers }); });
 	$effect(() => { if (viewer) viewer.only = stage.alone; });
 	$effect(() => { if (viewer) { viewer.playing = stage.playing; viewer.speed = stage.speed; } });
@@ -218,7 +218,7 @@
 		.bar.film { display: flex; flex-wrap: wrap; }
 		.film .play, .film .steps { display: contents; }
 		.film .play button { min-width: 3.4rem; min-height: 2.5rem; flex: 0 0 auto; padding-inline: .4rem; order: 1; }
-		.film .steps button { order: 2; flex: 1 0 2.2rem; pointer-events: auto; }
+		.film .steps button { order: 2; flex: 1 0 1.9rem; pointer-events: auto; }
 		.film .play button:last-child { order: 3; min-width: 3rem; }
 		.film .play input { order: 4; flex: 1 0 100%; height: 1.5rem; }
 		.film .play > * { pointer-events: auto; }

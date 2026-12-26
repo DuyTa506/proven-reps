@@ -332,6 +332,8 @@ export class Viewer {
 		const f = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)), a = THREE.MathUtils.degToRad(this.view.yaw);
 		const H = this.host.clientHeight, small = H < 560, [top, bottom] = this._inset ?? [0, 0], free = this._inset ? Math.max(0.3, (H - top - bottom) / H) : 1;
 		const d = this._inset ? Math.max(this.view.h / 2 / f / free, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * 1.02 + 0.1 : Math.max(this.view.h / 2 / f, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * (small ? 1.22 : 1.06) + (this.view.h < 0.5 ? 0.06 : 0.25);
+		// Bài đu xà, nhảy cao cần lùi xa hơn mức thường, nếu không máy quay bị chặn lại và hình trôi khỏi khung
+		this.controls.maxDistance = Math.max(9, d * 1.25);
 		// Nhìn thẳng từ trên xuống một phần nhỏ thì vạch sàn chỉ làm rối
 		this.ground.visible = !(this.view.top && !this.motion);
 		// Chừa chỗ cho thanh điều khiển ở mép dưới

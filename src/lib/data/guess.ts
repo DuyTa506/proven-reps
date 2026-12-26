@@ -40,10 +40,10 @@ export type Hit = { dish: Dish; p: number };
 export type Guess = { kind: 'none' } | { kind: 'sure' | 'maybe'; hits: Hit[]; n: Macro; food?: Food };
 
 /**
- * Chọn trên tập validation (proven-reps-ml/eval.py): khi p ≥ 0,75 thì khoảng 95% ảnh test đúng món.
+ * Chọn trên tập validation (proven-reps-ml/eval.py): khi p ≥ 0,8 thì khoảng 95% ảnh test đúng món.
  * floor chặn ảnh quá khác; đồ lạ chủ yếu do nhãn khong_biet chặn, và vẫn lọt khoảng ba trên mười ảnh.
  */
-export const TUNE = { scale: 18, floor: 0.7, sure: 0.75 };
+export const TUNE = { scale: 20, floor: 0.7, sure: 0.8 };
 
 /** So vector ảnh với kho vector rồi tự ước lượng dinh dưỡng một phần. Khi phân vân thì lấy trung bình các món có khả năng. */
 export function guess(vec: ArrayLike<number>, bank: Bank, tune = TUNE): Guess {
