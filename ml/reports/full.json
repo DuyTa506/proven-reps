@@ -1,0 +1,79 @@
+{
+ "tag": "full",
+ "held": [],
+ "n_train": 17581,
+ "n_test": 5040,
+ "params_M": 2.82,
+ "teacher": [
+  93.1,
+  98.1,
+  98.8
+ ],
+ "student_head": [
+  86.8,
+  95.3,
+  97.3
+ ],
+ "test_near_duplicates": 124,
+ "student_head_no_dup": [
+  86.7,
+  95.3,
+  97.3
+ ],
+ "student_vectors": [
+  86.5,
+  94.9,
+  96.7
+ ],
+ "per_dish": {
+  "Banh beo": 88,
+  "Banh bot loc": 75,
+  "Banh can": 90,
+  "Banh canh": 73,
+  "Banh chung": 88,
+  "Banh cuon": 85,
+  "Banh duc": 74,
+  "Banh gio": 89,
+  "Banh khot": 90,
+  "Banh mi": 94,
+  "Banh pia": 98,
+  "Banh tet": 76,
+  "Banh trang nuong": 92,
+  "Banh xeo": 87,
+  "Bun bo Hue": 83,
+  "Bun dau mam tom": 99,
+  "Bun mam": 84,
+  "Bun rieu": 85,
+  "Bun thit nuong": 86,
+  "Ca kho to": 95,
+  "Canh chua": 81,
+  "Cao lau": 85,
+  "Chao long": 89,
+  "Com tam": 94,
+  "Goi cuon": 95,
+  "Hu tieu": 78,
+  "Mi quang": 89,
+  "Nem chua": 77,
+  "Pho": 81,
+  "Xoi xeo": 96
+ },
+ "files": {
+  "food.onnx": {
+   "MB": 11.26,
+   "top1/3/5": [
+    86.5,
+    94.9,
+    96.8
+   ]
+  },
+  "food.int8.onnx": {
+   "MB": 3.12,
+   "top1/3/5": [
+    21.2,
+    36.5,
+    44.6
+   ]
+  }
+ },
+ "seconds": 1445
+}

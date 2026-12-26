@@ -1,0 +1,17 @@
+name: Dựng app iOS
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run ios
+      # Chưa cần tài khoản Apple: chỉ kiểm tra app dựng được, bản chạy trên máy ảo
+      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath out CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with: { name: proven-reps-simulator, path: out/Build/Products/Debug-iphonesimulator/App.app }

@@ -1,0 +1,73 @@
+# Proven Reps
+
+App tập luyện, ăn uống và ngủ nghỉ miễn phí cho người Việt. Chạy trên web, Linux, Windows, có sẵn khung dự án iOS. Dữ liệu nằm trên máy người dùng.
+
+*Free, offline-first fitness app for Vietnamese adults: an original 3D muscle and skeleton figure, workout planning and logging, Vietnamese food tracking, and on-device food photo recognition. UI in Vietnamese; muscle, joint and exercise names in both languages.*
+
+![Hình 3D](docs/img/hinh-3d.png)
+
+- **Hình 3D cơ và xương** tự dựng, bấm được từng cơ, tô cơ đang làm việc theo động tác. Tên tiếng Việt và tiếng Anh.
+- **944 bài tập**, lịch tuần lập từ 10 câu hỏi, gợi ý mức tạ buổi sau.
+- **Buổi tập từng hiệp**: ghi kg và số lần, đếm giờ nghỉ, tự sang bài tiếp, tổng kết.
+- **Tiến bộ**: cơ đang hồi phục, kỷ lục, mức tạ tối đa ước tính, so tuần.
+- **Ăn ngủ**: 110 món Việt, ghi cả bữa bằng một câu, chụp ảnh ước lượng kcal và đạm ngay trên máy (30 món).
+
+![Màn hình điện thoại](docs/img/dien-thoai.png)
+
+Bản cài ở trang [Releases](https://github.com/DuyTa506/proven-reps/releases). File Windows chưa ký số nên Windows sẽ hỏi lại khi mở.
+
+App để học và tham khảo, không thay lời khuyên của bác sĩ. Hình giải phẫu chưa được chuyên gia duyệt.
+
+## Chạy từ mã nguồn
+
+Cần Node 22.
+
+```sh
+npm install
+npm run dev        # phát triển
+npm run check      # kiểm tra kiểu
+npm test           # kiểm tra logic
+npm run build      # xuất web tĩnh ra build/
+npm run build:figure   # dựng lại bộ xương 3D
+```
+
+Bản desktop: `cd desktop && npm install && npm run linux` hoặc `npm run windows`, sau khi đã build web.
+
+## Giấy phép
+
+- Mã nguồn và hình 3D: [MIT](LICENSE).
+- `static/ai/food.onnx`, `static/ai/vectors.json`: **CC BY-NC-SA 4.0**, không dùng thương mại, xem [ml/README.md](ml/README.md). Bản cài có kèm model nên cũng chịu giới hạn này.
+- Bài tập: free-exercise-db (Unlicense). Dinh dưỡng: USDA SR Legacy (phạm vi công cộng).
+
+## Cách hoạt động
+
+- `scripts/build-figure.ts`: dựng 143 khối xương từ `src/lib/body/own/skeleton.ts`, ghi `static/model/bones.bin` (khoảng 1 MB). Cơ khai trong `own/flesh.ts`, tính đường thớ theo tư thế ở `own/fibres.ts`, dựng bề mặt trên card đồ hoạ.
+- `src/lib/body/rig.ts`: khung xương và góc khớp theo thuật ngữ lâm sàng. Tâm hông và vai lấy bằng khớp mặt cầu vào chỏm xương.
+- `src/lib/body/motions.ts`: các mẫu chuyển động. Thêm mẫu mới bằng `rep('ten', 'Tên', tưThếĐầu, tưThếCuối, tuỳChọn)`.
+- `src/lib/data/joints.ts`, `muscles.ts`: bảng khớp, cơ chính, cơ phụ, chỗ bám.
+- `scripts/build-exercises.mjs`: ghép free-exercise-db với `data/exercises.vi.json`. Muốn đổi mẫu chuyển động của một bài, thêm vào `data/motion-fixes.json`.
+
+- `src/lib/data/profile.ts`: 10 câu hỏi lúc mở app và cách chọn ngày tập.
+- `src/lib/data/program.ts`: xếp lịch tuần, dời buổi lỡ, bản 15 phút, gợi ý mức tạ. `staples.ts` là danh sách bài nền được ưu tiên.
+- `src/lib/data/store.ts`: đọc, chuyển và kiểm tra dữ liệu đã lưu.
+
+Hồ sơ, kế hoạch và nhật ký nằm trong localStorage (khoá `pr.db`), không có máy chủ. Sao lưu và nhập lại ở trang Hồ sơ.
+
+## Giấy phép dữ liệu
+
+- Hình 3D (xương, cơ) do dự án tự dựng, không dùng mô hình của bên khác.
+- Bài tập: free-exercise-db, Unlicense. Bản tiếng Việt dịch bằng máy (DeepSeek qua opencode).
+
+## Ăn, ngủ, hồi phục
+
+- `data/dishes.json` (món và số gam), `data/ingredient-mix.json` (nguyên liệu quy về mã USDA), `data/usda.json` (trích USDA SR Legacy). Sửa xong chạy `npm run build:foods`.
+- `src/lib/data/nutrition.ts`: mục tiêu calo và đạm, mức sàn, chỉnh theo cân nặng. `recovery.ts`: giấc ngủ, tập nặng hay nhẹ. `foods.ts`: tìm món, lọc chay và dị ứng, gợi ý bù đạm.
+- Bài tập bổ sung nằm ở `data/extra-exercises.json`, sửa xong chạy `npm run build:exercises`.
+
+## Đưa lên mạng, cài lên điện thoại, đăng nhập
+
+Bản App Store: [docs/app-store.md](docs/app-store.md). Xem [docs/dua-len-mang.md](docs/dua-len-mang.md). Không đặt biến `VITE_SUPABASE_*` thì app chạy hoàn toàn trên máy người dùng.
+
+## Nhận món từ ảnh
+
+`static/ai/food.onnx` và `vectors.json` được huấn luyện, nén và chấm ở [ml/](ml/README.md).

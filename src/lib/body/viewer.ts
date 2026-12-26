@@ -1,0 +1,469 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { applyPose, buildBones, fullPose, JOINTS, palm, solePoints, worldPoint, type FullPose, type Skel } from './rig.ts';
+import { duration, sample, type Anchor, type Motion } from './motions.ts';
+import { ALONG, Fibres } from './own/fibres.ts';
+import { BONES } from './own/skeleton.ts';
+import { boneSid, STRUCTURES } from './structures.ts';
+
+export type Layers = { outer: boolean; deep: boolean; bone: boolean };
+type Gear = 'barbell' | 'dumbbell' | 'kettlebell' | 'cable' | 'band' | 'ball' | null;
+
+const INK = '#1d2b3a', PAPER = '#eef0dc';
+const N = STRUCTURES.length;
+
+// Xương đi cứng theo khớp. Cơ là tấm cong dựng ngay trên card đồ hoạ quanh các đường thớ do Fibres tính.
+const vert = /* glsl */ `
+attribute float _sid; attribute vec3 aInk;
+uniform sampler2D uState; uniform float uN;
+varying vec3 vN; varying vec3 vV; varying vec3 vInk; varying float vAo; flat varying vec4 vSt; flat varying float vSid;
+#ifdef FLESH
+attribute vec4 aA; attribute vec4 aB; uniform highp sampler2D uLine;
+vec4 at(float r, float i){ return texelFetch(uLine, ivec2(int(i), int(aA.x + clamp(r, 0., aA.w - 1.))), 0); }
+#else
+attribute float aJoint; attribute float aAo; uniform mat4 uBones[JOINTS];
+#endif
+void main(){
+  vSt = texture2D(uState, vec2((_sid + .5) / uN, .5)); vSid = _sid;
+  vec3 p, n;
+#ifdef FLESH
+  float x = aA.y * (aA.w - 1.), r = min(floor(x), aA.w - 2.), t = x - r, i = aA.z, i0 = max(i - 1., 0.), i1 = min(i + 1., ALONG - 1.);
+  vec4 a = at(r - 1., i), b = at(r, i), c = at(r + 1., i), d = at(r + 2., i);
+  vec4 C = .5 * (2. * b + (c - a) * t + (2. * a - 5. * b + 4. * c - d) * t * t + (3. * b - a - 3. * c + d) * t * t * t);
+  vec3 U = .5 * ((c - a) + 2. * (2. * a - 5. * b + 4. * c - d) * t + 3. * (3. * b - a - 3. * c + d) * t * t).xyz * (aA.w - 1.);
+  vec4 D = mix(at(r, i1), at(r + 1., i1), t) - mix(at(r, i0), at(r + 1., i0), t);
+  float lu = max(length(U), 1e-5), ld = max(length(D.xyz), 1e-5), h = aB.x * C.w;
+  vec3 N = cross(U, D.xyz); N *= aB.w / max(length(N), 1e-9);
+  p = C.xyz + N * h * aB.y;
+  n = normalize(N * aB.y * sign(aB.x) + 1e-4 * N - (U / lu) * abs(aB.x) * C.w * aB.z / lu - (D.xyz / ld) * abs(aB.x) * D.w * aB.y * aB.y / ld);
+  vInk = aInk; vAo = mix(.25, 1., smoothstep(0., .62, aB.y)) * (aB.x < 0. && aA.w > 2.5 ? .6 : 1.);
+#else
+  mat4 M = uBones[int(aJoint + .5)]; p = (M * vec4(position, 1.)).xyz; n = mat3(M) * normal; vAo = aAo;
+  vInk = vec3(position.y + position.z * .35, position.x * .9 - position.y * .5 + position.z * .6, 0.);
+#endif
+  vec4 mv = modelViewMatrix * vec4(p, 1.);
+  vN = normalize(normalMatrix * n); vV = -mv.xyz;
+  gl_Position = projectionMatrix * mv;
+  if (vSt.g < .05) gl_Position = vec4(2., 2., 2., 1.);
+}`;
+
+// Hai bản kẽm: bản mực đen khắc nét dọc thớ cơ và vòng quanh xương, bản mực màu chỉ in ở cơ đang làm việc.
+const frag = /* glsl */ `
+uniform float uPick, uPx; uniform vec3 uInk, uPaper, uRed, uOchre, uMuscle;
+varying vec3 vN; varying vec3 vV; varying vec3 vInk; varying float vAo; flat varying vec4 vSt; flat varying float vSid;
+float hatch(float c, float w){ float f = fwidth(c); float d = abs(fract(c) - .5) * 2.; return (smoothstep(w + f * 1.6, w - f * 1.6, d) * step(f, .75) + w * step(.75, f)) * smoothstep(.01, .16, w); }
+void main(){
+  if (uPick > .5) { gl_FragColor = vec4(floor(vSid / 256.) / 255., mod(vSid, 256.) / 255., 1., 1.); return; }
+  if (vSt.g < .75 && mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y) * 2., 5.) > .5) discard;
+#ifdef FLESH
+  float bone = 0.;
+#else
+  float bone = 1.;
+#endif
+  vec3 n = normalize(vN), v = normalize(vV);
+  if (!gl_FrontFacing && bone > .5) n = -n;
+  float key = dot(n, normalize(vec3(-.45, .7, .65))) * .5 + .5, ao = smoothstep(.1, .95, vAo);
+  float light = clamp(key * mix(.5, 1., ao) * 1.08, 0., 1.), rim = abs(dot(n, v)), act = vSt.r;
+  float tendon = vInk.z * (1. - bone);
+  vec3 col = mix(mix(uMuscle, uPaper, tendon * .85), uPaper, bone);
+  col = mix(col, mix(uRed, uOchre, step(.5, vSt.a)), (act <= .01 ? 0. : mix(.3, 1., act)) * (1. - tendon * .6));
+  // Bước nét giữ quanh 4–8 điểm ảnh ở mọi khoảng cách, tính theo độ xa chứ không theo góc nghiêng
+  float px = length(vV) * uPx, lod = log2(max(px * 4.2, .0011) / .0011), oct = exp2(floor(lod)), nxt = fract(lod), dark = 1. - light;
+  float w = smoothstep(mix(.0, .24, bone), .95, dark) * .9, c = vInk.x / .0011;
+  float ink = mix(hatch(c / oct, w), hatch(c / (oct * 2.), w), smoothstep(.6, 1., nxt));
+  ink = max(ink, hatch((vInk.y + vInk.x * .5 * (1. - bone)) / .0013 / oct, smoothstep(.52, 1., dark) * .7)) * .84;
+  ink = max(ink, smoothstep(.32, .12, rim) * .95);
+  ink = max(ink, smoothstep(.45, .1, vAo) * mix(.5, .8, bone));
+  col = mix(col, uInk, ink * (act > .4 ? .82 : .9));
+  if (vSt.b > .5) col = mix(mix(col, vec3(1.), .25 * (1. - ink)), uInk, smoothstep(.52, .4, rim));
+  gl_FragColor = vec4(col, 1.);
+}`;
+
+type BoneFile = { pos: Float32Array; nor: Float32Array; ao: Float32Array; sid: Float32Array; joint: Float32Array; idx: Uint32Array };
+/** Giải tệp xương do scripts/build-figure.ts ghi, rồi soi gương ra bên phải */
+function unpack(buf: ArrayBuffer): BoneFile {
+	const d = new DataView(buf), V = d.getUint32(0, true), T = d.getUint32(4, true), o = 8 + V * 12;
+	const P = new Float32Array(V * 3), one = new Uint8Array(V);
+	for (let k = 0; k < 3; k++) { let q = 0; for (let i = 0; i < V; i++) { q = ((q + d.getInt16(8 + (V * k + i) * 2, true) + 32768) & 65535) - 32768; P[i * 3 + k] = (q + (k === 1 ? 28000 : 0)) / 32000; } }
+	const src = (i: number) => d.getUint8(8 + V * 10 + i), I = new Uint32Array(T);
+	for (let i = 0, last = 0; i < T; i++) I[i] = last += d.getInt32(o + i * 4, true);
+	let extra = 0; const map = new Int32Array(V);
+	for (let i = 0; i < V; i++) if (!BONES[src(i)][3]) { one[i] = 1; map[i] = V + extra++; }
+	const W = V + extra, r: BoneFile = { pos: new Float32Array(W * 3), nor: new Float32Array(W * 3), ao: new Float32Array(W), sid: new Float32Array(W), joint: new Float32Array(W), idx: new Uint32Array(0) };
+	const put = (i: number, at: number, right: boolean) => {
+		const m = right ? -1 : 1, j = d.getUint8(8 + V * 11 + i), n = (k: number) => d.getInt8(8 + V * (6 + k) + i) / 127;
+		r.pos.set([P[i * 3] * m, P[i * 3 + 1], P[i * 3 + 2]], at * 3); r.nor.set([n(0) * m, n(1), n(2)], at * 3);
+		r.ao[at] = n(3); r.sid[at] = boneSid(src(i), right ? 'R' : 'L'); r.joint[at] = right && JOINTS[j].name.endsWith('.L') ? j + SIDE : j;
+	};
+	for (let i = 0; i < V; i++) { put(i, i, false); if (one[i]) put(i, map[i], true); }
+	const more: number[] = [];
+	for (let i = 0; i < T; i += 3) if (one[I[i]]) more.push(map[I[i]], map[I[i + 2]], map[I[i + 1]]);
+	r.idx = new Uint32Array(T + more.length); r.idx.set(I); r.idx.set(more, T);
+	return r;
+}
+const SIDE = JOINTS.findIndex((j) => j.name === 'clavicle.R') - JOINTS.findIndex((j) => j.name === 'clavicle.L');
+
+export class Viewer {
+	readonly renderer: THREE.WebGLRenderer;
+	readonly scene = new THREE.Scene();
+	readonly camera = new THREE.PerspectiveCamera(26, 1, 0.1, 30);
+	readonly controls: OrbitControls;
+	readonly skel: Skel = buildBones();
+	/** Xương và cơ, hai lưới dùng chung bộ biến màu */
+	private body = new THREE.Group();
+	private fibres?: Fibres;
+	private mats: THREE.ShaderMaterial[] = [];
+	private uni: Record<string, THREE.IUniform>;
+	private pull = new Float32Array(N);
+	private posed = true;
+	private world = JOINTS.map(() => new THREE.Matrix4());
+	private inv = JOINTS.map((j) => new THREE.Matrix4().makeTranslation(-j.at[0], -j.at[1], -j.at[2]));
+	private stateData = new Uint8Array(N * 4);
+	private state = new THREE.DataTexture(this.stateData, N, 1);
+	private base = new Float32Array(N);
+	private layers: Layers = { outer: true, deep: true, bone: true };
+	private selected = new Set<number>();
+	private props = new THREE.Group();
+	private updateProps: () => void = () => {};
+	private motion: Motion | null = null;
+	private gear: Gear = null;
+	private pose: FullPose = fullPose();
+	private stretch = false;
+	private effort = 1;
+	private pickTarget = new THREE.WebGLRenderTarget(1, 1);
+	private ro: ResizeObserver;
+	private raf = 0;
+	private last = 0;
+	private dirty = true;
+	private tween: { p0: THREE.Vector3; p1: THREE.Vector3; t0: THREE.Vector3; t1: THREE.Vector3; k: number } | null = null;
+	private view = { center: new THREE.Vector3(0, 0.87, 0), h: 1.85, w: 0.9, yaw: 18 };
+	private reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	/** Đang bị ẩn: không vẽ để đỡ tốn pin */
+	idle = false;
+	playing = true;
+	speed = 1;
+	time = 0;
+	onframe?: (effort: number, progress: number) => void;
+
+	constructor(private host: HTMLElement) {
+		this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+		this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+		this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // màu mực khai báo thẳng theo sRGB
+		host.append(this.renderer.domElement);
+		const col = (h: string) => new THREE.Color().setStyle(h, THREE.LinearSRGBColorSpace);
+		this.state.needsUpdate = true;
+		this.uni = { uState: { value: this.state }, uN: { value: N }, uPick: { value: 0 }, uPx: { value: 0.001 }, uBones: { value: this.world }, uInk: { value: col(INK) }, uPaper: { value: col(PAPER) }, uRed: { value: col('#d5301f') }, uOchre: { value: col('#e2a11b') }, uMuscle: { value: col('#b7c4b4') } };
+		this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+		this.controls.enableDamping = true;
+		this.controls.minDistance = 0.5;
+		this.controls.maxDistance = 9;
+		this.controls.addEventListener('start', () => (this.tween = null));
+		this.scene.add(this.skel.bones[0], this.body, this.props, this.floor());
+		this.ro = new ResizeObserver(() => this.resize());
+		this.ro.observe(host);
+		this.resize();
+		this.frame(true);
+		this.raf = requestAnimationFrame(this.loop);
+	}
+
+	async load(url: string, onprogress?: (f: number) => void) {
+		const res = await fetch(url);
+		if (!res.ok || !res.body) throw new Error('Không tải được bộ xương');
+		const total = +(res.headers.get('content-length') ?? 0); let got = 0;
+		const count = new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({ transform: (c, t) => { got += c.length; if (total) onprogress?.(Math.min(1, got / total)); t.enqueue(c); } });
+		let buf = await new Response(res.body.pipeThrough(count)).arrayBuffer();
+		// Có máy chủ tự giải nén .bin, có máy chủ không: nhìn hai byte đầu của gzip
+		const h = new Uint8Array(buf, 0, 2);
+		if (h[0] === 0x1f && h[1] === 0x8b) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+		const b = unpack(buf), g = new THREE.BufferGeometry();
+		g.setAttribute('position', new THREE.BufferAttribute(b.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(b.nor, 3)); g.setAttribute('aAo', new THREE.BufferAttribute(b.ao, 1)); g.setAttribute('_sid', new THREE.BufferAttribute(b.sid, 1)); g.setAttribute('aJoint', new THREE.BufferAttribute(b.joint, 1));
+		g.setIndex(new THREE.BufferAttribute(b.idx, 1));
+		const list = STRUCTURES.flatMap((s, sid) => (s.def && s.s !== 'M' ? [{ def: s.def, sid, side: s.s }] : []));
+		this.fibres = new Fibres(list, (n) => JOINTS.findIndex((j) => j.name === n), JOINTS.map(() => new THREE.Matrix4()));
+		const mat = (o: THREE.ShaderMaterialParameters, u = {}) => { const m = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, side: THREE.DoubleSide, uniforms: { ...this.uni, ...u }, ...o }); this.mats.push(m); return m; };
+		const bones = new THREE.Mesh(g, mat({ defines: { JOINTS: JOINTS.length } })), flesh = new THREE.Mesh(this.fibres.geo, mat({ defines: { FLESH: 1, ALONG: `${ALONG}.` } }, { uLine: { value: this.fibres.tex } }));
+		bones.frustumCulled = flesh.frustumCulled = false;
+		this.body.add(bones, flesh);
+		this.posed = this.dirty = true;
+	}
+
+	// ── Trạng thái cơ ──
+	/** Mức kích hoạt nền 0–1 theo mã cấu trúc. `stretch` = in mực vàng (đang giãn) thay vì đỏ. */
+	setActivation(map: Map<number, number>, stretch = false) {
+		this.posed = true;
+		this.base.fill(0);
+		for (const [k, v] of map) this.base[k] = v;
+		this.stretch = stretch;
+		this.dirty = true;
+	}
+	setLayers(l: Layers) { this.layers = l; this.dirty = true; }
+	select(ids: Iterable<number>) { this.selected = new Set(ids); this.dirty = true; }
+	private writeState() {
+		const { outer, deep, bone } = this.layers, sel = this.selected;
+		for (let i = 0; i < N; i++) {
+			const l = STRUCTURES[i].l, on = this.base[i] > 0.01 || sel.has(i);
+			let vis = l === 0 ? bone : l === 1 ? deep : outer;
+			if (on) vis = true;
+			// Cơ sâu đang hoạt động hoặc đang chọn: làm mờ lớp nông che bên trên
+			const ghost = vis && l === 2 && !on && this.needGhost;
+			const o = i * 4;
+			this.stateData[o] = Math.round(255 * Math.min(1, this.base[i] * this.effort));
+			this.stateData[o + 1] = vis ? (ghost ? 128 : 255) : 0;
+			this.stateData[o + 2] = sel.has(i) ? 255 : 0;
+			this.stateData[o + 3] = this.stretch ? 255 : 0;
+		}
+		this.state.needsUpdate = true;
+	}
+	private get needGhost() {
+		for (const i of this.selected) if (STRUCTURES[i].l < 2) return true;
+		return false;
+	}
+
+	// ── Chuyển động ──
+	setMotion(m: Motion | null, gear: Gear = null, refit = true) {
+		this.motion = m;
+		this.gear = gear;
+		this.time = 0;
+		this.effort = m ? 0 : 1;
+		if (!m) this.pose = fullPose();
+		this.buildProps(m, gear);
+		if (refit) this.fit(m ? m.cam : 18);
+		this.tick(0);
+	}
+	/** Đặt tư thế tĩnh (trang khớp) */
+	setPose(p: FullPose, anchor: Anchor = 'ground', y = 0) {
+		this.motion = null;
+		this.effort = 1;
+		this.pose = p;
+		this.place(p, anchor, y);
+		this.updateProps();
+		this.dirty = true;
+	}
+	seek(progress: number) { if (this.motion) { this.time = progress * duration(this.motion); this.tick(0); } }
+
+	private place(p: FullPose, anchor: Anchor, y: number) {
+		const s = this.skel, root = s.get('pelvis');
+		if (anchor === 'handsfeet') {
+			let lo = p.pitch - 22, hi = p.pitch + 22;
+			const gap = (pitch: number) => { applyPose(s, { ...p, pitch }); return palm(s, 'L').y - Math.min(...solePoints(s, 'L').slice(0, 3).map((v) => v.y)); };
+			for (let i = 0; i < 9; i++) { const mid = (lo + hi) / 2; if (gap(mid) > 0.015) lo = mid; else hi = mid; }
+		} else applyPose(s, p);
+		const off = new THREE.Vector3();
+		const L = solePoints(s, 'L'), R = solePoints(s, 'R'), low = Math.min(...[...L, ...R].map((v) => v.y));
+		const mid = (a: THREE.Vector3, b: THREE.Vector3) => a.clone().add(b).multiplyScalar(0.5);
+		if (anchor === 'feet') { const c = mid(L[1], R[1]); off.set(-c.x, y - low, 0.1 - c.z); }
+		else if (anchor === 'footL') off.set(0.085 - L[1].x, y - Math.min(...L.map((v) => v.y)), 0.1 - L[1].z);
+		else if (anchor === 'ground') off.set(0, y - low, 0);
+		else if (anchor === 'pelvis') off.set(0, y - root.position.y, p.shift);
+		else { const c = mid(palm(s, 'L'), palm(s, 'R')); off.set(-c.x, (anchor === 'hands' ? y : 0.015) - c.y, (anchor === 'hands' ? 0 : 0.62) - c.z); }
+		root.position.add(off);
+		root.position.y += p.lift;
+		root.updateMatrixWorld(true);
+		this.posed = true;
+	}
+
+	private tick(dt: number) {
+		const m = this.motion;
+		if (!m) return;
+		this.time += dt * this.speed;
+		const r = sample(m, this.time);
+		this.pose = r.pose;
+		this.effort = r.effort;
+		this.place(r.pose, m.anchor, m.y);
+		this.updateProps();
+		const T = duration(m);
+		this.onframe?.(r.effort, (((this.time % T) + T) % T) / T);
+		this.dirty = true;
+	}
+
+	// ── Máy quay ──
+	/** Căn khung hình để thấy trọn biên độ chuyển động */
+	fit(yaw = this.view.yaw, instant = false) {
+		const box = new THREE.Box3(), m = this.motion, v = new THREE.Vector3();
+		const eat = () => {
+			for (const b of this.skel.bones) box.expandByPoint(b.getWorldPosition(v));
+			box.expandByPoint(worldPoint(this.skel, 'head', [0, 1.72, 0]));
+			for (const s of ['L', 'R'] as const) { const h = palm(this.skel, s); box.expandByPoint(h); if (this.gear === 'barbell') { box.expandByPoint(h.clone().add(v.set(s === 'L' ? 0.5 : -0.5, 0.16, 0))); box.expandByPoint(h.add(v.set(0, -0.16, 0))); } for (const p of solePoints(this.skel, s)) box.expandByPoint(p); }
+		};
+		if (m) { const T = duration(m); for (let i = 0; i < 10; i++) { this.place(sample(m, (i / 10) * T).pose, m.anchor, m.y); eat(); } }
+		else { this.place(this.pose, 'ground', 0); eat(); }
+		const size = box.getSize(v.clone());
+		const a = THREE.MathUtils.degToRad(yaw);
+		box.getCenter(this.view.center);
+		this.view.h = size.y + 0.22;
+		this.view.w = Math.abs(size.x * Math.cos(a)) + Math.abs(size.z * Math.sin(a)) + 0.28;
+		this.view.yaw = yaw;
+		this.frame(instant);
+	}
+	/** Đưa máy quay tới một cấu trúc */
+	focus(ids: number[]) {
+		if (!ids.length) return;
+		const c = new THREE.Vector3(), p = new THREE.Vector3();
+		let r = 0.12;
+		for (const i of ids) { const s = STRUCTURES[i]; worldPoint(this.skel, JOINTS[s.j].name, s.c, p); c.add(p); r = Math.max(r, s.r); }
+		c.divideScalar(ids.length);
+		for (const i of ids) { const s = STRUCTURES[i]; r = Math.max(r, worldPoint(this.skel, JOINTS[s.j].name, s.c, p).distanceTo(c) + s.r * 0.8); }
+		const s0 = STRUCTURES[ids[0]];
+		// Cơ nằm sau trục thân thì nhìn từ sau
+		const back = s0.c[2] < -0.012;
+		this.view.center.copy(c);
+		this.view.h = Math.max(0.75, r * 2.6);
+		this.view.w = Math.max(0.55, r * 2);
+		this.view.yaw = back ? 158 : 22;
+		this.frame();
+	}
+	private frame(instant = false) {
+		const f = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)), a = THREE.MathUtils.degToRad(this.view.yaw);
+		const d = Math.max(this.view.h / 2 / f, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * (this.host.clientHeight < 560 ? 1.22 : 1.06) + 0.25;
+		// Chừa chỗ cho thanh điều khiển ở mép dưới
+		const t1 = this.view.center.clone().add(new THREE.Vector3(0, -d * f * (this.host.clientHeight < 560 ? 0.13 : 0.06), 0)), p1 = t1.clone().add(new THREE.Vector3(Math.sin(a) * d, d * 0.1, Math.cos(a) * d));
+		if (instant || this.reduced) { this.camera.position.copy(p1); this.controls.target.copy(t1); this.controls.update(); this.dirty = true; }
+		else this.tween = { p0: this.camera.position.clone(), p1, t0: this.controls.target.clone(), t1, k: 0 };
+	}
+	zoom(k: number) { this.tween = null; const t = this.controls.target, d = this.camera.position.clone().sub(t); this.tween = { p0: this.camera.position.clone(), p1: t.clone().add(d.setLength(THREE.MathUtils.clamp(d.length() * k, this.controls.minDistance, this.controls.maxDistance))), t0: t.clone(), t1: t.clone(), k: 0 }; }
+	turn(deg: number) { this.view.yaw += deg; this.frame(); }
+
+	// ── Chọn cơ bằng cách vẽ mã cấu trúc ra 1 điểm ảnh ──
+	pick(clientX: number, clientY: number): number {
+		if (!this.fibres) return -1;
+		const r = this.renderer.domElement.getBoundingClientRect();
+		const w = Math.round(r.width), h = Math.round(r.height);
+		this.camera.setViewOffset(w, h, Math.floor(clientX - r.left), Math.floor(clientY - r.top), 1, 1);
+		this.uni.uPick.value = 1;
+		this.props.visible = false;
+		const buf = new Uint8Array(4);
+		this.renderer.setRenderTarget(this.pickTarget);
+		this.renderer.setClearColor(0, 0);
+		this.renderer.clear();
+		this.renderer.render(this.body, this.camera);
+		this.renderer.readRenderTargetPixels(this.pickTarget, 0, 0, 1, 1, buf);
+		this.renderer.setRenderTarget(null);
+		this.uni.uPick.value = 0;
+		this.props.visible = true;
+		this.camera.clearViewOffset();
+		this.dirty = true;
+		return buf[2] < 128 ? -1 : buf[0] * 256 + buf[1];
+	}
+
+	// ── Dụng cụ ──
+	private flat(c: string) { return new THREE.MeshBasicMaterial({ color: new THREE.Color().setStyle(c, THREE.LinearSRGBColorSpace) }); }
+	private piece(geo: THREE.BufferGeometry, fill = PAPER) {
+		const g = new THREE.Group();
+		g.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: new THREE.Color().setStyle(fill, THREE.LinearSRGBColorSpace), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })));
+		g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), new THREE.LineBasicMaterial({ color: new THREE.Color().setStyle(INK, THREE.LinearSRGBColorSpace) })));
+		return g;
+	}
+	private buildProps(m: Motion | null, gear: Gear) {
+		this.props.traverse((o) => { const x = o as THREE.Mesh; x.geometry?.dispose(); (x.material as THREE.Material | undefined)?.dispose(); });
+		this.props.clear();
+		this.updateProps = () => {};
+		if (!m) return;
+		const s = this.skel, P = this.props;
+		const box = (w: number, h: number, d: number, x: number, y: number, z: number, rx = 0, fill?: string) => { const b = this.piece(new THREE.BoxGeometry(w, h, d), fill); b.position.set(x, y, z); b.rotation.x = rx; P.add(b); return b; };
+		const cyl = (r: number, len: number, fill = INK) => { const b = this.piece(new THREE.CylinderGeometry(r, r, len, 28), fill); b.children[0].rotation.z = b.children[1].rotation.z = Math.PI / 2; return b; };
+		this.place(m.frames[0].p, m.anchor, m.y);
+		const pel = s.get('pelvis').position.clone();
+		const stock = '#d9c27a';
+		if (m.support === 'bench') { const prone = m.frames[0].p.pitch > 0; const top = pel.y - (prone ? 0.13 : 0.105); box(0.3, 0.07, 1.2, 0, top - 0.035, pel.z - (prone ? -0.28 : 0.4), 0, stock); for (const z of [-0.85, 0]) box(0.24, top - 0.07, 0.05, 0, (top - 0.07) / 2, pel.z + z + (prone ? 0.7 : 0)); }
+		if (m.support === 'incline') { const a = THREE.MathUtils.degToRad(m.frames[0].p.pitch), d = new THREE.Vector3(0, Math.cos(a), Math.sin(a)), b = new THREE.Vector3(0, Math.sin(a), -Math.cos(a)); const c = pel.clone().addScaledVector(d, 0.28).addScaledVector(b, 0.145); box(0.3, 0.92, 0.07, 0, c.y, c.z, a, stock); box(0.3, 0.07, 0.32, 0, pel.y - 0.145, pel.z + 0.06, 0, stock); box(0.2, pel.y - 0.18, 0.06, 0, (pel.y - 0.18) / 2, pel.z); }
+		if (m.support === 'seat') { box(0.34, 0.07, 0.34, 0, pel.y - 0.15, pel.z - 0.01, 0, stock); if (pel.y > 0.4) box(0.1, pel.y - 0.185, 0.1, 0, (pel.y - 0.185) / 2, pel.z - 0.01); if (m.id === 'leg_press') { const a = THREE.MathUtils.degToRad(m.frames[0].p.pitch), b = pel.clone().add(new THREE.Vector3(0, Math.cos(a) * 0.3 + Math.sin(a) * 0.14, Math.sin(a) * 0.3 - Math.cos(a) * 0.14)); box(0.36, 0.8, 0.07, 0, b.y, b.z, a, stock); } }
+		if (m.support === 'pad') { box(0.36, 0.16, 0.26, 0, pel.y - 0.17, pel.z + 0.1, -0.7, stock); box(0.08, pel.y - 0.22, 0.08, 0, (pel.y - 0.22) / 2, pel.z + 0.1); }
+		if (m.support === 'box') box(0.52, m.y, 0.4, 0.05, m.y / 2, 0.06, 0, stock);
+		if (m.support === 'roller') { const r = cyl(0.09, 0.6, stock); r.position.set(0, 0.09, pel.z - 0.02); P.add(r); }
+		if (m.support === 'bar') { const b = cyl(0.016, 1.5); b.position.set(0, m.y, 0); P.add(b); for (const x of [-0.75, 0.75]) box(0.05, m.y + 0.05, 0.05, x, (m.y + 0.05) / 2, 0); }
+		if (m.support === 'dipbars') for (const x of [-1, 1]) { const px = palm(s, x > 0 ? 'L' : 'R').x; box(0.035, 0.035, 0.7, px, m.y, 0, 0, INK); box(0.04, m.y, 0.04, px, m.y / 2, -0.32); box(0.04, m.y, 0.04, px, m.y / 2, 0.32); }
+
+		const L = new THREE.Vector3(), R = new THREE.Vector3();
+		if (gear === 'barbell' && !['bar', 'dipbars'].includes(m.support)) {
+			const bar = new THREE.Group(); const rod = cyl(0.013, 1.7); bar.add(rod);
+			for (const x of [-1, 1]) { const a = cyl(0.2, 0.045, '#c9d0bd'), b = cyl(0.045, 0.05); a.position.x = x * 0.7; b.position.x = x * 0.75; bar.add(a, b); }
+			P.add(bar);
+			this.updateProps = () => { if (m.backbar) worldPoint(s, 'thorax', [0, 1.43, -0.115], bar.position); else { bar.position.copy(palm(s, 'L')).add(palm(s, 'R')).multiplyScalar(0.5); } };
+		} else if (gear === 'dumbbell' || gear === 'kettlebell') {
+			const mk = () => { const g = new THREE.Group(); if (gear === 'dumbbell') { const r = cyl(0.014, 0.2); g.add(r); for (const x of [-1, 1]) { const a = cyl(0.055, 0.07, '#c9d0bd'); a.position.x = x * 0.1; g.add(a); } } else { const b = this.piece(new THREE.SphereGeometry(0.095, 20, 14), '#c9d0bd'); b.position.y = -0.14; g.add(b); const h = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.012, 8, 20), this.flat(INK)); h.position.y = -0.035; g.add(h); } P.add(g); return g; };
+			const one = m.id === 'kb_swing', a = mk(), b = one ? null : mk();
+			this.updateProps = () => { for (const [g, sd] of [[a, 'L'], [b, 'R']] as const) { if (!g) continue; const h = s.get(`hand.${sd}`); h.getWorldQuaternion(g.quaternion); if (one) g.position.copy(palm(s, 'L')).add(palm(s, 'R')).multiplyScalar(0.5); else g.position.copy(palm(s, sd)); } };
+		} else if ((gear === 'cable' || gear === 'band') && m.cable) {
+			const anchor = palm(s, 'L').add(palm(s, 'R')).multiplyScalar(0.5);
+			const dir = new THREE.Vector3(...m.cable).normalize();
+			const both = Math.abs(m.cable[0]) > 0.5 && m.cable[0] > 0;
+			const pts = [0, 1].map((i) => anchor.clone().add(new THREE.Vector3((i ? -1 : 1) * dir.x, dir.y, dir.z).multiplyScalar(both ? 1.25 : 0.95)).setY(Math.max(0.03, anchor.y + dir.y * 0.95)));
+			const geo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
+			P.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: new THREE.Color().setStyle(INK, THREE.LinearSRGBColorSpace) })));
+			for (const p of both ? pts : [pts[0]]) box(0.09, 0.09, 0.09, p.x, p.y, p.z);
+			this.updateProps = () => { L.copy(palm(s, 'L')); R.copy(palm(s, 'R')); const a = geo.getAttribute('position') as THREE.BufferAttribute; pts[0].toArray(a.array, 0); L.toArray(a.array, 3); pts[both ? 1 : 0].toArray(a.array, 6); R.toArray(a.array, 9); a.needsUpdate = true; geo.computeBoundingSphere(); };
+		} else if (gear === 'ball') {
+			const b = this.piece(new THREE.SphereGeometry(0.13, 24, 16), stock); P.add(b);
+			this.updateProps = () => { b.position.copy(palm(s, 'L')).add(palm(s, 'R')).multiplyScalar(0.5); };
+		}
+	}
+
+	private floor() {
+		const m = new THREE.Mesh(new THREE.CircleGeometry(1.15, 64), new THREE.ShaderMaterial({
+			transparent: true, depthWrite: false,
+			uniforms: { uInk: { value: new THREE.Color().setStyle(INK, THREE.LinearSRGBColorSpace) } },
+			vertexShader: 'varying vec2 p; void main(){ p = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+			fragmentShader: 'uniform vec3 uInk; varying vec2 p; void main(){ float r = length(p) / 1.15; float c = p.y * 34.; float f = fwidth(c); float w = .62 * (1. - smoothstep(.1, 1., r)); float d = abs(fract(c) - .5) * 2.; float a = smoothstep(w + f, w - f, d); a = mix(a, w, smoothstep(.4, .9, f)); gl_FragColor = vec4(uInk, a * .6); }'
+		}));
+		m.rotation.x = -Math.PI / 2;
+		m.position.y = -0.002;
+		m.renderOrder = -1;
+		return m;
+	}
+
+	private resize() {
+		const w = this.host.clientWidth, h = this.host.clientHeight;
+		if (!w || !h) return;
+		this.renderer.setSize(w, h);
+		this.uni.uPx.value = (2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))) / (h * this.renderer.getPixelRatio());
+		this.camera.aspect = w / h;
+		this.camera.updateProjectionMatrix();
+		this.frame(true);
+	}
+	private loop = (now: number) => {
+		this.raf = requestAnimationFrame(this.loop);
+		if (this.idle) return;
+		const dt = Math.min(0.05, (now - this.last) / 1000);
+		this.last = now;
+		if (this.playing && this.motion) this.tick(dt);
+		if (this.tween) {
+			const w = this.tween;
+			w.k = Math.min(1, w.k + dt / 0.7);
+			const e = 1 - (1 - w.k) ** 3;
+			// Xoay quanh mục tiêu thay vì cắt thẳng qua thân người
+			const a = new THREE.Spherical().setFromVector3(w.p0.clone().sub(w.t0)), b = new THREE.Spherical().setFromVector3(w.p1.clone().sub(w.t1));
+			let dth = b.theta - a.theta;
+			dth = Math.atan2(Math.sin(dth), Math.cos(dth));
+			this.controls.target.lerpVectors(w.t0, w.t1, e);
+			this.camera.position.setFromSpherical(new THREE.Spherical(a.radius + (b.radius - a.radius) * e, a.phi + (b.phi - a.phi) * e, a.theta + dth * e)).add(this.controls.target);
+			this.dirty = true;
+			if (w.k >= 1) this.tween = null;
+		}
+		if (this.controls.update()) this.dirty = true;
+		if (this.dirty) this.render();
+	};
+	render() {
+		this.dirty = false;
+		this.writeState();
+		if (this.posed && this.fibres) {
+			this.posed = false;
+			this.world.forEach((m, i) => m.multiplyMatrices(this.skel.bones[i].matrixWorld, this.inv[i]));
+			for (let i = 0; i < N; i++) this.pull[i] = this.stretch ? 0 : this.base[i] * this.effort;
+			this.fibres.update(this.world, this.pull);
+		}
+		this.renderer.render(this.scene, this.camera);
+	}
+	dispose() {
+		cancelAnimationFrame(this.raf);
+		this.ro.disconnect();
+		this.controls.dispose();
+		this.buildProps(null, null);
+		this.fibres?.dispose();
+		for (const o of this.body.children) (o as THREE.Mesh).geometry.dispose();
+		for (const m of this.mats) m.dispose();
+		this.state.dispose();
+		this.pickTarget.dispose();
+		this.renderer.dispose();
+		this.renderer.domElement.remove();
+	}
+}

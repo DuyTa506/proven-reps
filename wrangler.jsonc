@@ -1,0 +1,6 @@
+{
+	// Web tĩnh trên Cloudflare Workers, không có mã chạy trên máy chủ
+	"name": "proven-reps",
+	"compatibility_date": "2026-12-01",
+	"assets": { "directory": "./build", "not_found_handling": "404-page" }
+}

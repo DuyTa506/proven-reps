@@ -1,0 +1,7 @@
+{
+	"appId": "app.provenreps.ios",
+	"appName": "Proven Reps",
+	"webDir": "build",
+	"backgroundColor": "#eef0dc",
+	"ios": { "contentInset": "never" }
+}

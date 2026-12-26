@@ -1,0 +1,48 @@
+/// <reference no-default-lib="true"/>
+/// <reference lib="esnext" />
+/// <reference lib="webworker" />
+import { self } from '$app/service-worker';
+import { version } from '$app/env';
+import { assets, immutable } from '$app/manifest';
+import { resolve } from '$app/paths';
+
+const CACHE = `pr-${version}`;
+/** Bộ chạy AI nặng, tên file có mã băm: giữ qua các bản cập nhật, chỉ tải khi chụp ảnh lần đầu */
+const HEAVY = 'pr-heavy';
+const link = resolve as (p: string) => string;
+const all = [...immutable, ...assets].map((a) => link(a.path)).filter((p) => !p.endsWith('/_headers')); // Cloudflare đọc file này chứ không phát ra
+const lazy = (p: string) => p.endsWith('.wasm') || p.includes('/ai/');
+const FILES = new Set(all), CORE = all.filter((p) => !lazy(p));
+const PAGES = ['/tuan', '/tien-bo', '/buoi-tap', '/an-ngu', '/bai-tap', '/', '/khop', '/ho-so', '/bat-dau', '/nguon', '/cai-dat', '/rieng-tu'].map((p) => link(p));
+
+self.addEventListener('install', (e) => e.waitUntil((async () => {
+	const c = await caches.open(CACHE);
+	await c.addAll(CORE);
+	await Promise.allSettled(PAGES.map((p) => c.add(p)));
+})()));
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+	for (const k of await caches.keys()) if (k.startsWith('pr-') && k !== CACHE && k !== HEAVY) await caches.delete(k);
+	const heavy = await caches.open(HEAVY);
+	for (const r of await heavy.keys()) if (!FILES.has(new URL(r.url).pathname)) await heavy.delete(r);
+	// Nhận trang đang mở ngay, để lần chụp ảnh đầu tiên cũng được lưu cho lúc mất mạng
+	await self.clients.claim();
+})()));
+self.addEventListener('fetch', (e) => {
+	const url = new URL(e.request.url);
+	if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
+	const file = FILES.has(url.pathname);
+	if (!file && e.request.mode !== 'navigate') return;
+	e.respondWith((async () => {
+		const c = await caches.open(url.pathname.endsWith('.wasm') ? HEAVY : CACHE);
+		if (file) { const hit = await c.match(url.pathname); if (hit) return hit; }
+		try {
+			const r = await fetch(e.request);
+			if (r.status === 200 && !r.redirected) e.waitUntil(c.put(url.pathname, r.clone()));
+			return r;
+		} catch (err) {
+			const hit = await c.match(url.pathname);
+			if (hit) return hit;
+			throw err;
+		}
+	})());
+});

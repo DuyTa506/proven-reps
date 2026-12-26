@@ -1,0 +1,97 @@
+<script lang="ts">
+	import { ALLERGENS, okFor, type Dish } from '#lib/data/foods.ts';
+	import { fromPhoto, guess, KNOWN, type Guess } from '#lib/data/guess.ts';
+	import { mealName, plus, ZERO, type Eaten, type Macro, type MealId, type Prefs } from '#lib/data/nutrition.ts';
+	import { look } from '#lib/vision.ts';
+
+	let { meal, prefs, onsave }: { meal: MealId; prefs: Prefs; onsave: (e: Eaten) => void } = $props();
+	const SIZES = [{ vi: 'Nhỏ', k: 0.75 }, { vi: 'Vừa', k: 1 }, { vi: 'Lớn', k: 1.3 }];
+	const n0 = (x: number) => Math.round(x).toLocaleString('vi-VN');
+	/** Ước lượng thì làm tròn chục cho khỏi ra vẻ chính xác */
+	const near = (x: number) => (Math.round(x / 10) * 10).toLocaleString('vi-VN');
+
+	let url = $state('');
+	let step = $state<'idle' | 'busy' | 'done' | 'error'>('idle');
+	let result = $state.raw<Guess>({ kind: 'none' });
+	let fixed = $state.raw<Dish | null>(null);
+	let size = $state(1);
+	let turn = 0;
+
+	const hits = $derived(result.kind === 'none' ? [] : result.hits);
+	const dish = $derived(fixed ?? hits[0]?.dish);
+	const sure = $derived(!!fixed || result.kind === 'sure');
+	const base: Macro = $derived(fixed ? fixed.n : result.kind === 'none' ? ZERO : result.n);
+	const now: Macro = $derived(plus(ZERO, base, size));
+	const others = $derived(hits.map((h) => h.dish).filter((d) => d !== dish).slice(0, 4));
+	const clash = $derived(dish && !okFor(dish, prefs) ? dish.allergens.filter((a) => prefs.avoid.includes(a)).map((a) => ALLERGENS[a].toLowerCase()) : []);
+
+	const clear = () => { turn++; if (url) URL.revokeObjectURL(url); url = ''; step = 'idle'; fixed = null; size = 1; };
+	$effect(() => () => { if (url) URL.revokeObjectURL(url); });
+	async function take(f: File | undefined) {
+		if (!f) return;
+		clear();
+		const mine = turn;
+		url = URL.createObjectURL(f); step = 'busy';
+		try { const r = await look(f); if (mine === turn) { result = guess(r.vec, r.bank); step = 'done'; } }
+		catch { if (mine === turn) step = 'error'; }
+	}
+	const pick = (e: Event & { currentTarget: HTMLInputElement }) => { const f = e.currentTarget.files?.[0]; take(f); e.currentTarget.value = ''; };
+	const save = () => { if (dish) { onsave(fromPhoto(dish, base, meal, size)); clear(); } };
+</script>
+
+<div class="snap">
+	<div class="from">
+		<label class="button solid cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 4h8v3h6v13H2V7h6zM12 9a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM12 11.3a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4z" /></svg>Chụp món ăn<input type="file" accept="image/*" capture="environment" onchange={pick} /></label>
+		<label class="button pic">Chọn ảnh có sẵn<input type="file" accept="image/*" onchange={pick} /></label>
+	</div>
+	<details class="known"><summary>App nhận được {KNOWN.length} món</summary><p>{KNOWN.join(', ')}.</p><p>Món khác sẽ bị nhận nhầm thành món giống nhất. Hãy tìm theo tên ở dưới.</p></details>
+	{#if step !== 'idle'}
+		<div class="out" aria-live="polite">
+			<img src={url} alt="Món bạn vừa chụp" />
+			{#if step === 'busy'}
+				<p>Đang nhận món. Lần đầu phải tải bộ nhận diện nên lâu hơn.</p>
+			{:else if step === 'error'}
+				<div class="say"><p>Không đọc được ảnh này. Thử ảnh JPG khác, hoặc kiểm tra mạng rồi chụp lại.</p><button onclick={clear}>Đóng</button></div>
+			{:else if !dish}
+				<div class="say"><p>Chưa nhận ra món này. Chụp gần hơn, thấy rõ cả món, hoặc tìm theo tên ở dưới.</p><button onclick={clear}>Đóng</button></div>
+			{:else}
+				<div class="say">
+					<h3>{sure ? dish.vi : `Có thể là ${dish.vi.charAt(0).toLowerCase()}${dish.vi.slice(1)}`}</h3>
+					{#if !prefs.hideKcal}<p class="big">Khoảng <span>{near(now[0])} kcal</span></p>{/if}
+					<p><span>Đạm {n0(now[1])} g,</span> <span>tinh bột {n0(now[2])} g,</span> <span>béo {n0(now[3])} g</span></p>
+					{#if !sure}<p class="note">Chưa chắc là món nào nên số này là trung bình của vài món giống nhất.</p>{/if}
+					{#if clash.length}<p class="warn">Món này thường có {clash.join(', ')}, thứ bạn không ăn được.</p>{/if}
+				</div>
+				<div class="wide">
+					<div class="picks" role="group" aria-label="Cỡ phần">{#each SIZES as s (s.k)}<button aria-pressed={size === s.k} onclick={() => (size = s.k)}>{s.vi}</button>{/each}</div>
+					<div class="picks"><button class="solid" onclick={save}>Lưu vào {mealName(meal)}</button><button onclick={clear}>Bỏ</button></div>
+					{#if others.length}<details><summary>Không phải món này?</summary><div class="picks">{#each others as d (d.id)}<button onclick={() => (fixed = d)}>{d.vi}</button>{/each}</div></details>{/if}
+				</div>
+			{/if}
+		</div>
+	{/if}
+</div>
+
+<style>
+	.snap { margin: .7rem 0; }
+	button, .button { min-height: 2.75rem; }
+	.from { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+	.button { position: relative; gap: .5rem; overflow: hidden; }
+	.from .button { min-height: 3.25rem; }
+	.button svg { width: 1.5rem; height: 1.5rem; fill: currentColor; flex: none; }
+	/* Máy tính không có camera sau: chỉ cần nút chọn ảnh */
+	@media not (pointer: coarse) { .cam { display: none; } .from { justify-content: start; grid-template-columns: max-content; } }
+	.button:focus-within { outline: 3px solid var(--red); outline-offset: 2px; }
+	input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 0; }
+	.out { background: var(--stock); padding: .9rem; margin-top: .7rem; display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .8rem; align-items: start; }
+	img { width: 7rem; height: 7rem; object-fit: cover; display: block; }
+	.say { display: grid; gap: .3rem; justify-items: start; }
+	.big { font: 400 1.35rem/1.2 var(--slab); }
+	.say span { white-space: nowrap; }
+	.warn { color: var(--red-ink); font-weight: 600; }
+	.known p { max-width: 62ch; padding-bottom: .4rem; }
+	.wide { grid-column: 1 / -1; display: grid; gap: .6rem; }
+	.picks { display: flex; flex-wrap: wrap; gap: .4rem; }
+	button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+	summary { cursor: pointer; padding: .6rem 0; font-weight: 600; }
+</style>

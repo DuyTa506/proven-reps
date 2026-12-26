@@ -1,0 +1,65 @@
+{
+	"name": "proven-reps",
+	"productName": "Proven Reps",
+	"version": "0.2.0",
+	"private": true,
+	"description": "Lịch tập, bữa ăn Việt và giấc ngủ theo khoa học thể thao",
+	"homepage": "https://provenreps.invalid",
+	"author": "Proven Reps <noreply@provenreps.invalid>",
+	"main": "main.cjs",
+	"scripts": {
+		"web": "npm --prefix .. run build",
+		"start": "electron .",
+		"linux": "electron-builder --linux --x64 --publish never",
+		"windows": "electron-builder --win --x64 --publish never"
+	},
+	"build": {
+		"appId": "app.provenreps.desktop",
+		"directories": {
+			"output": "dist",
+			"buildResources": "assets"
+		},
+		"files": [
+			"main.cjs",
+			{
+				"from": "../build",
+				"to": "web",
+				"filter": [
+					"**/*"
+				]
+			}
+		],
+		"electronLanguages": [
+			"vi",
+			"en-US"
+		],
+		"linux": {
+			"target": [
+				"AppImage",
+				"deb"
+			],
+			"category": "Education",
+			"icon": "assets/icon.png",
+			"artifactName": "proven-reps-${version}-linux-${arch}.${ext}"
+		},
+		"win": {
+			"target": [
+				"nsis",
+				"zip"
+			],
+			"icon": "assets/icon.png",
+			"artifactName": "proven-reps-${version}-windows-${arch}.${ext}"
+		},
+		"nsis": {
+			"oneClick": false,
+			"perMachine": false,
+			"allowToChangeInstallationDirectory": true,
+			"deleteAppDataOnUninstall": false,
+			"artifactName": "proven-reps-${version}-windows-setup.${ext}"
+		}
+	},
+	"devDependencies": {
+		"electron": "^45.8.2",
+		"electron-builder": "^26.18.0"
+	}
+}

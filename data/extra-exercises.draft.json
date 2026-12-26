@@ -1,0 +1,1486 @@
+[
+  {
+    "id": "Reverse_Nordic_Curl",
+    "name": "Reverse Nordic Curl",
+    "vi": "Quỳ ngả người Nordic",
+    "motion": "leg_extension",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [],
+    "equipment": "body only",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Nhấn mạnh cơ tứ đầu đùi, đặc biệt là cơ thẳng đùi (rectus femoris) nhờ giữ hông duỗi.",
+    "instructions": [
+      "Kneel on a mat with your knees hip-width apart and your shins flat on the floor, keeping your hips extended and torso upright.",
+      "Brace your core and squeeze your glutes so your body forms a straight line from your knees to your head, with your arms across your chest.",
+      "Slowly lean your torso backward by allowing your knees to bend, keeping your hips, thighs and torso aligned, until you feel a strong stretch in the front of your thighs.",
+      "Reverse the movement by extending your knees and using your quadriceps to return upright, then repeat."
+    ],
+    "instructions_vi": [
+      "Quỳ trên thảm, hai gối cách nhau bằng hông, cẳng chân áp sát sàn, giữ hông duỗi và thân người thẳng đứng.",
+      "Siết cơ bụng và cơ mông để thân người tạo thành một đường thẳng từ gối đến đầu, hai tay khoanh trước ngực.",
+      "Từ từ ngả thân ra sau bằng cách gập gối thêm, giữ hông, đùi và thân thẳng hàng, cho đến khi cảm thấy căng rõ ở mặt trước đùi.",
+      "Đảo chiều động tác bằng cách duỗi gối, dùng cơ tứ đầu đùi đưa người trở lại tư thế thẳng đứng, rồi lặp lại."
+    ]
+  },
+  {
+    "id": "Banded_Terminal_Knee_Extension",
+    "name": "Banded Terminal Knee Extension",
+    "vi": "Duỗi gối cuối biên độ với dây kháng lực",
+    "motion": "leg_extension",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [],
+    "equipment": "bands",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "",
+    "instructions": [
+      "Attach a loop band to a low anchor behind you and place it around the back of one knee, with the other foot forward for balance.",
+      "Step back until the band is taut, keep the working foot flat on the floor, and start with the knee slightly bent.",
+      "Contract your quadriceps to straighten the knee fully, pushing the back of the knee against the band, and pause briefly at full extension.",
+      "Return slowly to the slightly bent starting position and repeat; switch legs after finishing your reps."
+    ],
+    "instructions_vi": [
+      "Buộc dây kháng lực vòng vào điểm cố định thấp phía sau và lồng dây qua khe phía sau một đầu gối, chân còn lại đặt trước để giữ thăng bằng.",
+      "Bước ra sau cho đến khi dây căng, giữ bàn chân đang tập áp phẳng xuống sàn và bắt đầu với đầu gối hơi gập.",
+      "Siết cơ tứ đầu đùi để duỗi thẳng gối hết mức, ấn mặt sau gối vào dây và dừng ngắn ở tư thế duỗi hoàn toàn.",
+      "Từ từ trở về tư thế đầu gối hơi gập ban đầu và lặp lại; đổi chân sau khi xong số lần."
+    ]
+  },
+  {
+    "id": "Cable_Leg_Extension",
+    "name": "Cable Leg Extension",
+    "vi": "Duỗi gối với cáp",
+    "motion": "leg_extension",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [],
+    "equipment": "cable",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "",
+    "instructions": [
+      "Attach an ankle cuff to a low pulley and secure it around one ankle.",
+      "Sit on a bench with your back supported and the working knee bent over the edge; place the pulley behind you so the cable is taut.",
+      "Extend your knee forward and upward against the cable until the leg is nearly straight, keeping your thigh still on the bench.",
+      "Squeeze your quadriceps briefly, lower your foot back to the bent-knee position with control, and repeat; switch legs after your set."
+    ],
+    "instructions_vi": [
+      "Gắn đai cổ chân vào ròng rọc cáp thấp và cố định đai quanh một cổ chân.",
+      "Ngồi trên ghế, lưng tựa chắc, đầu gối chân tập gập qua mép ghế; đặt ròng rọc phía sau sao cho dây cáp đã hơi căng.",
+      "Duỗi đầu gối đưa cẳng chân ra trước và lên trên để thắng lực cáp cho đến khi chân gần thẳng, giữ đùi cố định trên ghế.",
+      "Siết cơ tứ đầu đùi ngắn, hạ bàn chân về tư thế gối gập có kiểm soát và lặp lại; đổi chân sau khi xong hiệp."
+    ]
+  },
+  {
+    "id": "Spanish_Squat",
+    "name": "Spanish Squat",
+    "vi": "Squat Tây Ban Nha",
+    "motion": "squat",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "calves"
+    ],
+    "equipment": "bands",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Tập trung vào cơ tứ đầu đùi nhờ thân đứng thẳng và đầu gối đưa ra trước.",
+    "instructions": [
+      "Anchor a heavy loop band behind you at about knee height and step into it so the band sits across the back of both knees.",
+      "Stand tall with feet shoulder-width apart and step forward until the band is tight; keep your chest up and core braced.",
+      "Squat down with an upright torso, leaning back slightly against the band as your knees travel forward over your toes.",
+      "Lower as deep as you can control with your heels flat, then push through your feet to return to standing and repeat."
+    ],
+    "instructions_vi": [
+      "Cố định một dây kháng lực vòng chắc chắn phía sau ở độ cao khoảng đầu gối và bước vào trong sao cho dây áp vào mặt sau hai đầu gối.",
+      "Đứng thẳng, hai chân rộng bằng vai và bước ra trước cho đến khi dây căng; giữ ngực cao và siết cơ bụng.",
+      "Hạ người kiểu squat với thân thẳng, hơi ngả lưng tựa vào lực dây khi hai đầu gối đưa ra trước qua mũi chân.",
+      "Xuống sâu đến mức kiểm soát được với gót chân áp sàn, rồi đạp qua bàn chân để đứng dậy và lặp lại."
+    ]
+  },
+  {
+    "id": "Pendulum_Squat",
+    "name": "Pendulum Squat",
+    "vi": "Squat con lắc",
+    "motion": "squat",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "hamstrings",
+      "calves"
+    ],
+    "equipment": "machine",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Nhấn mạnh cơ tứ đầu đùi nhờ quỹ đạo gập gối sâu.",
+    "instructions": [
+      "Adjust the machine so the shoulder pads fit comfortably and your feet are centered on the platform at about shoulder width.",
+      "Stand with your back and hips against the pad, shoulders under the pads, and core braced; release the safety handles.",
+      "Lower your body along the machine's arc by bending your knees and hips until your thighs are at least parallel to the platform, keeping your heels down.",
+      "Drive through your whole foot to extend your knees and hips back to the start without locking out hard; complete your reps."
+    ],
+    "instructions_vi": [
+      "Điều chỉnh máy sao cho đệm vai vừa vặn và đặt hai bàn chân giữa bàn đạp, cách nhau khoảng bằng vai.",
+      "Đứng dựa lưng và hông vào đệm, đặt vai dưới đệm tựa, siết cơ bụng rồi nhả tay khóa an toàn.",
+      "Hạ người theo quỹ đạo cong của máy bằng cách gập gối và hông cho đến khi đùi ít nhất song song với bàn đạp, giữ gót chân áp sát.",
+      "Đạp bằng toàn bộ bàn chân để duỗi gối và hông trở về tư thế đầu, không khóa gối quá mạnh; hoàn thành số lần."
+    ]
+  },
+  {
+    "id": "Belt_Squat",
+    "name": "Belt Squat",
+    "vi": "Squat đeo đai",
+    "motion": "squat",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "hamstrings",
+      "calves"
+    ],
+    "equipment": "machine",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Nhấn mạnh cơ tứ đầu đùi và cơ mông, giảm tải trực tiếp lên cột sống.",
+    "instructions": [
+      "Step into the belt squat machine and position the belt around your hips, then set your feet about shoulder-width apart on the platform.",
+      "Brace your core, keep your chest tall, and stand up to take the weight off the safety stops.",
+      "Squat down by bending your knees and hips until your thighs are around parallel to the platform, keeping your heels flat and torso upright.",
+      "Push through your feet to stand back up, squeeze your glutes at the top, and repeat for the desired reps."
+    ],
+    "instructions_vi": [
+      "Bước vào máy belt squat, đặt đai quanh hông và đặt hai bàn chân rộng khoảng bằng vai trên bàn đạp.",
+      "Siết cơ bụng, giữ ngực cao và đứng lên để nhấc tạ khỏi chốt an toàn.",
+      "Hạ người bằng cách gập gối và hông cho đến khi đùi gần song song với bàn đạp, giữ gót chân phẳng và thân thẳng.",
+      "Đạp qua bàn chân để đứng lên, siết cơ mông ở trên cùng và lặp lại đủ số lần."
+    ]
+  },
+  {
+    "id": "Peterson_Step-Up",
+    "name": "Peterson Step-Up",
+    "vi": "Bước lên Peterson",
+    "motion": "step_up",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "calves"
+    ],
+    "equipment": "body only",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Giữ đầu gối đưa ra trước qua mũi chân để dồn tải vào cơ tứ đầu đùi.",
+    "instructions": [
+      "Place a low step or slant board in front of you and put the ball of one foot on top with your heel hanging off the edge; keep the other foot on the floor behind.",
+      "Hold a wall or rack for balance if needed and keep your torso tall with your core braced.",
+      "Drive through the ball of the front foot and extend the knee to lift your body, bringing the knee forward over the toes while the back leg gives light assistance.",
+      "Lower slowly until the front heel sinks below the step, then repeat and switch legs after finishing your reps."
+    ],
+    "instructions_vi": [
+      "Đặt một bậc thấp hoặc ván dốc trước mặt, đặt phần mũi bàn chân trước lên trên sao cho gót chân nhô ra ngoài mép; chân còn lại để trên sàn phía sau.",
+      "Giữ tường hoặc khung để cân bằng nếu cần, giữ thân người thẳng và siết cơ bụng.",
+      "Đạp qua mũi chân trước và duỗi gối để nâng người lên, đưa đầu gối ra trước qua mũi chân trong khi chân sau chỉ hỗ trợ nhẹ.",
+      "Hạ người thật chậm cho đến khi gót chân trước hạ thấp hơn bậc, rồi lặp lại và đổi chân sau khi xong."
+    ]
+  },
+  {
+    "id": "Single-Leg_Seated_Leg_Curl",
+    "name": "Single-Leg Seated Leg Curl",
+    "vi": "Gập đùi sau ngồi một chân",
+    "motion": "leg_curl",
+    "primaryMuscles": [
+      "hamstrings"
+    ],
+    "secondaryMuscles": [],
+    "equipment": "machine",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Nhấn mạnh cơ đùi sau ở tư thế hông gập.",
+    "instructions": [
+      "Sit on the seated leg curl machine with your back supported and your knees lined up with the machine's pivot point.",
+      "Place the back of one ankle or lower calf against the roller pad, secure the thigh pad, and grip the handles.",
+      "Press the working leg down and back by bending your knee, keeping your hips and thigh pressed against the seat.",
+      "Pause briefly at the bottom, return to the start with control, and repeat before switching legs."
+    ],
+    "instructions_vi": [
+      "Ngồi vào máy gập đùi sau kiểu ngồi, lưng tựa chắc và căn đầu gối thẳng hàng với trục quay của máy.",
+      "Đặt mặt sau cổ chân hoặc bắp chân dưới của một chân lên con lăn, cố định đệm đùi và nắm tay cầm.",
+      "Ấn chân đang tập xuống dưới và ra sau bằng cách gập gối, giữ hông và đùi ép sát ghế.",
+      "Dừng ngắn ở điểm cuối, trở về tư thế đầu có kiểm soát, rồi lặp lại trước khi đổi chân."
+    ]
+  },
+  {
+    "id": "Single-Leg_Stability_Ball_Hamstring_Curl",
+    "name": "Single-Leg Stability Ball Hamstring Curl",
+    "vi": "Gập đùi sau một chân trên bóng ổn định",
+    "motion": "leg_curl",
+    "primaryMuscles": [
+      "hamstrings"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "calves"
+    ],
+    "equipment": "exercise ball",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Tập trung vào cơ đùi sau của riêng chân tập, giữ hông duỗi.",
+    "instructions": [
+      "Lie on your back on a mat with one heel resting on top of a stability ball and the other leg extended straight up or hovering off the floor.",
+      "Press your heel into the ball to lift your hips until your body forms a straight line from shoulders to the working knee.",
+      "Bend the working knee and roll the ball toward your hips, keeping your hips lifted and the free leg steady.",
+      "Roll the ball away to straighten the working leg, lower your hips with control, and repeat before switching legs."
+    ],
+    "instructions_vi": [
+      "Nằm ngửa trên thảm, đặt gót một bàn chân lên trên quả bóng ổn định, chân còn lại duỗi thẳng lên hoặc lơ lửng khỏi sàn.",
+      "Ấn gót chân vào bóng để nâng hông lên đến khi thân người tạo thành một đường thẳng từ vai đến đầu gối chân tập.",
+      "Gập đầu gối chân tập và lăn bóng về phía hông, giữ hông luôn nâng và chân còn lại ổn định.",
+      "Lăn bóng ra xa để duỗi thẳng chân tập, hạ hông có kiểm soát và lặp lại trước khi đổi chân."
+    ]
+  },
+  {
+    "id": "Single-Leg_Lying_Leg_Curl",
+    "name": "Single-Leg Lying Leg Curl",
+    "vi": "Gập đùi sau nằm sấp một chân",
+    "motion": "leg_curl",
+    "primaryMuscles": [
+      "hamstrings"
+    ],
+    "secondaryMuscles": [],
+    "equipment": "machine",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "",
+    "instructions": [
+      "Adjust the lying leg curl machine so your knees line up with the pivot and lie face down with your hips flat on the bench.",
+      "Hook the back of one ankle or lower calf under the roller pad and hold the handles, keeping the other leg relaxed.",
+      "Curl the working leg up toward your glutes by flexing the knee, without lifting your hips or rotating your thigh.",
+      "Pause briefly at the top, lower the pad slowly to the start, and repeat; switch legs after your set."
+    ],
+    "instructions_vi": [
+      "Điều chỉnh máy gập đùi sau nằm sấp để đầu gối thẳng hàng với trục quay, rồi nằm sấp với hông áp phẳng trên ghế.",
+      "Móc mặt sau cổ chân hoặc bắp chân dưới của một chân vào con lăn, nắm tay cầm và thả lỏng chân kia.",
+      "Gập đầu gối chân tập để kéo chân lên về phía mông, không nhấc hông hoặc xoay đùi.",
+      "Dừng ngắn ở trên cùng, hạ con lăn thật chậm về tư thế đầu và lặp lại; đổi chân sau khi xong hiệp."
+    ]
+  },
+  {
+    "id": "Single-Leg_Cable_Leg_Curl",
+    "name": "Single-Leg Cable Leg Curl",
+    "vi": "Gập đùi sau một chân với cáp",
+    "motion": "leg_curl",
+    "primaryMuscles": [
+      "hamstrings"
+    ],
+    "secondaryMuscles": [
+      "calves"
+    ],
+    "equipment": "cable",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Tập trung vào cơ đùi sau của riêng chân tập.",
+    "instructions": [
+      "Attach an ankle cuff to a low pulley and fasten it around one ankle.",
+      "Stand facing the machine and hold the frame for support, with the working leg slightly forward and the knee nearly straight.",
+      "Keep your thigh still and curl the working heel up toward your glute by bending your knee against the cable, without leaning or arching your back.",
+      "Squeeze the hamstring at the top, lower the foot slowly to the start, and repeat before switching legs."
+    ],
+    "instructions_vi": [
+      "Gắn đai cổ chân vào ròng rọc cáp thấp và buộc đai quanh một cổ chân.",
+      "Đứng quay mặt về phía máy, nắm khung để hỗ trợ, đặt chân tập hơi ra trước với đầu gối gần như thẳng.",
+      "Giữ đùi cố định và cuộn gót chân tập lên về phía mông bằng cách gập gối để thắng lực cáp, không ngả người hay ưỡn lưng.",
+      "Siết cơ đùi sau ở trên cùng, hạ bàn chân thật chậm về tư thế đầu và lặp lại trước khi đổi chân."
+    ]
+  },
+  {
+    "id": "Single-Leg_Dumbbell_Romanian_Deadlift",
+    "name": "Single-Leg Dumbbell Romanian Deadlift",
+    "vi": "Deadlift Romania một chân với tạ đơn",
+    "motion": "rdl",
+    "primaryMuscles": [
+      "hamstrings"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "lower back",
+      "calves"
+    ],
+    "equipment": "dumbbell",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Nhấn vào cơ đùi sau và cơ mông của chân trụ.",
+    "instructions": [
+      "Stand tall holding one dumbbell in the hand opposite the working leg, with feet hip-width apart and a soft bend in both knees.",
+      "Shift your weight onto one foot and lift the other foot just off the floor, keeping your hips square.",
+      "Hinge at the hips to push your hips back and lower the dumbbell down the front of the standing leg, while extending the free leg straight back behind you.",
+      "Stop when you feel a strong stretch in the back of the standing thigh, then squeeze the glute to return to standing; repeat and switch sides."
+    ],
+    "instructions_vi": [
+      "Đứng thẳng, tay đối diện chân trụ cầm một quả tạ, hai chân cách nhau bằng hông và hơi gập gối.",
+      "Dồn trọng lượng lên một chân và nhấc bàn chân còn lại lên khỏi sàn, giữ hông vuông góc với hướng trước.",
+      "Gập hông đẩy mông ra sau và hạ tạ dọc theo mặt trước chân trụ, đồng thời duỗi thẳng chân còn lại ra sau.",
+      "Dừng lại khi cảm thấy căng rõ ở mặt sau đùi chân trụ, rồi siết cơ mông để đứng trở lại; lặp lại và đổi bên."
+    ]
+  },
+  {
+    "id": "B-Stance_Romanian_Deadlift",
+    "name": "B-Stance Romanian Deadlift",
+    "vi": "Deadlift Romania tư thế B",
+    "motion": "rdl",
+    "primaryMuscles": [
+      "hamstrings"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "lower back",
+      "calves"
+    ],
+    "equipment": "dumbbell",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Chân trước nhận phần lớn tải, tập trung vào cơ đùi sau và cơ mông.",
+    "instructions": [
+      "Stand with a dumbbell in each hand in a staggered stance: front foot flat, rear foot about one foot back with the heel raised and only the ball of the foot on the floor.",
+      "Place about 70 to 80 percent of your weight on the front leg and keep the hips square, ribs down and core braced.",
+      "Hinge at the hips by pushing the hips back and lowering the dumbbells along the front leg, keeping the front shin nearly vertical and the rear leg lightly touching for balance.",
+      "Lower until you feel a strong hamstring stretch, then drive the hips forward to stand tall; repeat for reps and switch legs."
+    ],
+    "instructions_vi": [
+      "Đứng hai tay cầm tạ ở tư thế chân lệch: chân trước áp phẳng, chân sau đặt cách ra sau khoảng một bàn chân với gót nhấc cao và chỉ mũi chân chạm sàn.",
+      "Dồn khoảng 70-80% trọng lượng lên chân trước, giữ hông vuông, xương sườn hạ và siết cơ bụng.",
+      "Gập hông bằng cách đẩy mông ra sau và hạ tạ dọc theo chân trước, giữ cẳng chân trước gần như thẳng đứng, chân sau chỉ chạm nhẹ để giữ thăng bằng.",
+      "Hạ đến khi cảm thấy căng rõ cơ đùi sau, rồi đẩy hông ra trước để đứng thẳng; lặp lại đủ số lần và đổi chân."
+    ]
+  },
+  {
+    "id": "Single-Leg_Hip_Thrust",
+    "name": "Single-Leg Hip Thrust",
+    "vi": "Đẩy hông một chân",
+    "motion": "hip_thrust",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "abdominals"
+    ],
+    "equipment": "body only",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Nhấn mạnh cơ mông lớn (gluteus maximus) của chân trụ.",
+    "instructions": [
+      "Sit on the floor with your upper back against a sturdy bench, knees bent, and feet flat about hip-width apart.",
+      "Extend one leg out in front, keep the other foot flat, and brace your core with your ribs down.",
+      "Press through the heel of the supporting foot to drive your hips up until your torso and thighs form a straight line, squeezing the glute of the supporting leg.",
+      "Pause at the top, lower your hips with control until they hover above the floor, and repeat before switching legs."
+    ],
+    "instructions_vi": [
+      "Ngồi trên sàn với phần lưng trên tựa vào một ghế băng chắc chắn, gập gối và đặt hai bàn chân áp phẳng cách nhau bằng hông.",
+      "Duỗi một chân ra trước, giữ bàn chân kia áp phẳng và siết cơ bụng với xương sườn hạ xuống.",
+      "Ấn qua gót chân trụ để đẩy hông lên đến khi thân và đùi tạo thành đường thẳng, siết cơ mông chân trụ.",
+      "Dừng ở trên cùng, hạ hông có kiểm soát đến khi hông lơ lửng trên sàn, rồi lặp lại trước khi đổi chân."
+    ]
+  },
+  {
+    "id": "Frog_Pump",
+    "name": "Frog Pump",
+    "vi": "Đẩy hông kiểu ếch",
+    "motion": "hip_thrust",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "abductors"
+    ],
+    "equipment": "body only",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Nhấn mạnh cơ mông lớn (gluteus maximus).",
+    "instructions": [
+      "Lie on your back on a mat with the soles of your feet pressed together and your knees dropped open to the sides.",
+      "Bring your heels close to your hips, rest your arms by your sides, and brace your core.",
+      "Press your feet together and squeeze your glutes to lift your hips until your thighs and torso form a straight line.",
+      "Pause at the top, lower your hips with control until they hover just above the floor, and repeat."
+    ],
+    "instructions_vi": [
+      "Nằm ngửa trên thảm, áp hai lòng bàn chân vào nhau và để hai đầu gối mở rộng sang hai bên.",
+      "Kéo gót chân lại gần hông, đặt hai tay dọc thân và siết cơ bụng.",
+      "Ấn hai bàn chân vào nhau, siết cơ mông để nâng hông lên đến khi đùi và thân người tạo thành một đường thẳng.",
+      "Dừng ở trên cùng, hạ hông có kiểm soát đến khi hông chỉ còn cách sàn một chút, rồi lặp lại."
+    ]
+  },
+  {
+    "id": "Glute_Bridge_March",
+    "name": "Glute Bridge March",
+    "vi": "Cầu mông bước chân luân phiên",
+    "motion": "hip_thrust",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "abdominals",
+      "quadriceps"
+    ],
+    "equipment": "body only",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ mông lớn và cơ mông nhỡ giữ hông ổn định khi đổi chân.",
+    "instructions": [
+      "Lie on your back on a mat with knees bent, feet flat about hip-width apart, and arms by your sides.",
+      "Drive through your heels to lift your hips until your torso and thighs form a straight line, keeping your ribs down.",
+      "Keeping your hips level, lift one foot a few inches off the floor by bringing the knee toward your chest, without letting the opposite hip drop.",
+      "Place the foot back down, lift the other foot, and alternate slowly for your reps; lower your hips after finishing."
+    ],
+    "instructions_vi": [
+      "Nằm ngửa trên thảm, gập gối, hai bàn chân áp phẳng cách nhau bằng hông và hai tay đặt dọc thân.",
+      "Đạp qua gót chân để nâng hông lên đến khi thân và đùi tạo thành một đường thẳng, giữ xương sườn hạ xuống.",
+      "Giữ hông cân bằng, nhấc một bàn chân lên khỏi sàn vài inch bằng cách đưa đầu gối về phía ngực, không để hông bên kia hạ xuống.",
+      "Đặt bàn chân trở lại, nhấc bàn chân kia và luân phiên chậm rãi đủ số lần; hạ hông sau khi xong."
+    ]
+  },
+  {
+    "id": "Smith_Machine_Hip_Thrust",
+    "name": "Smith Machine Hip Thrust",
+    "vi": "Đẩy hông trên máy Smith",
+    "motion": "hip_thrust",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "calves"
+    ],
+    "equipment": "machine",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Nhấn mạnh cơ mông lớn (gluteus maximus), đặc biệt ở đoạn duỗi hông cuối.",
+    "instructions": [
+      "Set the Smith machine bar at hip height with a pad, then sit on the floor with your upper back against a bench in front of the bar and your feet flat, shoulder-width apart.",
+      "Roll the bar over your hips, grip it with both hands, and brace your core with your chin tucked.",
+      "Drive through your heels to extend your hips and lift the bar until your torso and thighs form a straight line, squeezing your glutes at the top.",
+      "Lower the bar with control until your hips are just above the floor, then repeat without bouncing."
+    ],
+    "instructions_vi": [
+      "Đặt thanh đòn máy Smith ở độ cao ngang hông có lót đệm, rồi ngồi xuống sàn với phần lưng trên tựa vào ghế băng đặt phía trước thanh đòn, hai bàn chân áp phẳng cách nhau bằng vai.",
+      "Lăn thanh đòn lên hông, hai tay nắm chắc thanh, siết cơ bụng và giữ cằm hơi thu.",
+      "Đạp qua gót chân để duỗi hông và nâng thanh đòn cho đến khi thân và đùi tạo thành đường thẳng, siết cơ mông ở trên cùng.",
+      "Hạ thanh đòn có kiểm soát đến khi hông chỉ còn cách sàn một chút, rồi lặp lại mà không nảy người."
+    ]
+  },
+  {
+    "id": "Bent-Knee_Cable_Glute_Kickback",
+    "name": "Bent-Knee Cable Glute Kickback",
+    "vi": "Đá mông cáp gập gối",
+    "motion": "glute_kickback",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "calves"
+    ],
+    "equipment": "cable",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Gối gập khoảng 90 độ giúp giảm gánh cho cơ đùi sau, nhấn mạnh cơ mông lớn.",
+    "instructions": [
+      "Attach an ankle cuff to a low pulley and fasten it around one ankle.",
+      "Face the machine and hold the frame for balance, keeping your torso upright and your core braced.",
+      "Bend the working knee to about 90 degrees and drive the thigh backward by extending your hip, keeping your torso still.",
+      "Pause at the top, return the thigh slowly to the start, and repeat before switching legs."
+    ],
+    "instructions_vi": [
+      "Gắn đai cổ chân vào ròng rọc cáp thấp và buộc đai quanh một cổ chân.",
+      "Quay mặt về phía máy và nắm khung để giữ thăng bằng, giữ thân thẳng và siết cơ bụng.",
+      "Giữ đầu gối chân tập gập khoảng 90 độ, siết cơ mông và đẩy đùi ra sau cho đến khi hông duỗi, giữ thân người không đổi tư thế.",
+      "Dừng ở trên cùng, từ từ đưa đùi về tư thế đầu và lặp lại trước khi đổi chân."
+    ]
+  },
+  {
+    "id": "Diagonal_Cable_Glute_Kickback",
+    "name": "Diagonal Cable Glute Kickback",
+    "vi": "Đá mông cáp chéo",
+    "motion": "glute_kickback",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "abductors",
+      "hamstrings"
+    ],
+    "equipment": "cable",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Nhấn vào cơ mông lớn và cơ mông nhỡ nhờ hướng đá chéo ra ngoài.",
+    "instructions": [
+      "Attach an ankle cuff to a low pulley and fasten it around one ankle, then face the machine with both hands on the frame.",
+      "Keep the working knee slightly bent and turn the toes out about 30 degrees.",
+      "Squeeze the glute and drive the leg diagonally back and out to the side, keeping the foot low and the torso still.",
+      "Stop at your comfortable end range, return the leg along the same diagonal path with control, and repeat before switching legs."
+    ],
+    "instructions_vi": [
+      "Gắn đai cổ chân vào ròng rọc cáp thấp và buộc quanh một cổ chân, quay mặt về phía máy, hai tay nắm khung.",
+      "Giữ đầu gối chân tập hơi gập và xoay mũi chân ra ngoài khoảng 30 độ.",
+      "Siết cơ mông và đưa chân ra sau chếch sang một bên theo đường chéo, giữ bàn chân thấp và thân người đứng yên.",
+      "Dừng ở cuối tầm thoải mái, đưa chân về theo đúng đường chéo với kiểm soát và lặp lại trước khi đổi chân."
+    ]
+  },
+  {
+    "id": "Quadruped_Cable_Glute_Kickback",
+    "name": "Quadruped Cable Glute Kickback",
+    "vi": "Đá mông cáp tư thế bốn điểm tựa",
+    "motion": "glute_kickback",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "abdominals"
+    ],
+    "equipment": "cable",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Gối gập 90 độ giúp giảm sự tham gia của cơ đùi sau, nhấn mạnh cơ mông lớn.",
+    "instructions": [
+      "Attach an ankle cuff to a low pulley and fasten it around one ankle.",
+      "Kneel on the floor on hands and knees facing the machine, with the cable running underneath your torso to the cuffed ankle.",
+      "Keeping the knee bent at about 90 degrees, squeeze your glute and press the sole of the foot toward the ceiling until the thigh is in line with your torso.",
+      "Pause at the top, lower the knee back toward the floor with control, and repeat before switching legs."
+    ],
+    "instructions_vi": [
+      "Gắn đai cổ chân vào ròng rọc cáp thấp và buộc đai quanh một cổ chân.",
+      "Quỳ bốn điểm tựa trên sàn, quay mặt về phía máy sao cho dây cáp chạy dưới thân tới cổ chân có đai.",
+      "Giữ đầu gối chân tập gập khoảng 90 độ, siết cơ mông và ấn lòng bàn chân hướng lên trần cho đến khi đùi thẳng hàng với thân người.",
+      "Dừng ở trên cùng, hạ đầu gối về phía sàn có kiểm soát và lặp lại trước khi đổi chân."
+    ]
+  },
+  {
+    "id": "Reverse_Plank",
+    "name": "Reverse Plank",
+    "vi": "Plank ngửa",
+    "motion": "plank",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "lower back",
+      "shoulders",
+      "abdominals"
+    ],
+    "equipment": "body only",
+    "level": "beginner",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Nhấn vào cơ mông lớn và cơ đùi sau để giữ hông nâng.",
+    "instructions": [
+      "Sit on a mat with your legs extended straight in front of you and your hands on the floor beside your hips, fingers pointing forward or slightly out.",
+      "Press through your palms and lift your hips off the floor until your body forms a straight line from your shoulders to your heels.",
+      "Keep your shoulders down away from your ears, squeeze your glutes, and point your toes or keep your feet flexed.",
+      "Hold the position while breathing steadily, then lower your hips with control and repeat."
+    ],
+    "instructions_vi": [
+      "Ngồi trên thảm, hai chân duỗi thẳng ra trước và hai tay đặt trên sàn bên cạnh hông, các ngón tay hướng ra trước hoặc hơi chếch ra ngoài.",
+      "Ấn qua lòng bàn tay và nâng hông khỏi sàn cho đến khi thân người tạo thành đường thẳng từ vai đến gót chân.",
+      "Giữ vai hạ xa tai, siết cơ mông và có thể duỗi mũi chân hoặc gập cổ chân.",
+      "Giữ tư thế trong khi thở đều, rồi hạ hông có kiểm soát và lặp lại."
+    ]
+  },
+  {
+    "id": "Seated_Hip_Abduction_Leaning_Forward",
+    "name": "Seated Hip Abduction Leaning Forward",
+    "vi": "Dạng hông ngồi nghiêng trước",
+    "motion": "hip_abduction",
+    "primaryMuscles": [
+      "abductors"
+    ],
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "machine",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Nghiêng thân ra trước giúp cơ mông lớn tham gia nhiều hơn, bên cạnh cơ mông nhỡ.",
+    "instructions": [
+      "Sit on the hip abduction machine with the pads against the outside of your thighs and your feet on the footrests.",
+      "Hold the handles, hinge forward from the hips until your chest is angled toward your knees, and keep your back flat.",
+      "Press your thighs outward against the pads by squeezing your glutes and abductors, keeping your feet on the rests.",
+      "Pause briefly at the widest comfortable position, return the knees inward with control, and repeat."
+    ],
+    "instructions_vi": [
+      "Ngồi vào máy dạng hông với đệm đặt vào mặt ngoài hai đùi và hai bàn chân đặt trên bệ đỡ.",
+      "Nắm tay cầm, gập hông nghiêng thân ra trước sao cho ngực hướng về phía đầu gối và giữ lưng thẳng.",
+      "Ấn hai đùi ra ngoài vào đệm bằng cách siết cơ mông và cơ dạng hông, giữ bàn chân trên bệ.",
+      "Dừng ngắn ở vị trí mở rộng nhất mà vẫn thoải mái, đưa đầu gối vào lại có kiểm soát và lặp lại."
+    ]
+  },
+  {
+    "id": "Cable_Hip_Abduction",
+    "name": "Cable Hip Abduction",
+    "vi": "Dạng hông với cáp",
+    "motion": "hip_abduction",
+    "primaryMuscles": [
+      "abductors"
+    ],
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "cable",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ mông nhỡ và cơ mông nhỏ (gluteus medius/minimus) ở mặt ngoài hông.",
+    "instructions": [
+      "Attach an ankle cuff to a low pulley and secure it around the ankle of the leg farthest from the machine.",
+      "Stand side-on to the machine and hold the frame for support, keeping your torso upright and core braced.",
+      "Lift the cuffed leg out to the side against the cable, keeping the knee nearly straight and the foot pointing forward or slightly in.",
+      "Pause briefly at hip height or the end of your comfortable range, lower the leg with control, and repeat before switching sides."
+    ],
+    "instructions_vi": [
+      "Gắn đai cổ chân vào ròng rọc cáp thấp và cố định đai quanh cổ chân của chân ở xa máy hơn.",
+      "Đứng nghiêng sang một bên so với máy, nắm khung để hỗ trợ, giữ thân thẳng và siết cơ bụng.",
+      "Nâng chân có đai ra ngoài theo lực cản của cáp, giữ đầu gối gần như thẳng và mũi chân hướng ra trước hoặc hơi hướng vào trong.",
+      "Dừng ngắn khi chân ngang hông hoặc hết tầm thoải mái, hạ chân có kiểm soát và lặp lại trước khi đổi bên."
+    ]
+  },
+  {
+    "id": "Clamshell",
+    "name": "Clamshell",
+    "vi": "Mở hông Clamshell",
+    "motion": "hip_abduction",
+    "primaryMuscles": [
+      "abductors"
+    ],
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "body only",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ mông nhỡ (gluteus medius) và cơ mông nhỏ.",
+    "instructions": [
+      "Lie on one side with your head supported by your lower arm, hips stacked, and knees bent about 90 degrees with your feet together in line with your hips.",
+      "Rest your top hand on your top hip and keep your pelvis from rolling backward.",
+      "Keeping your feet together, lift the top knee toward the ceiling by rotating and abducting the top hip as far as you can without rotating your trunk.",
+      "Pause briefly, lower the knee slowly to the starting position, and repeat before switching sides."
+    ],
+    "instructions_vi": [
+      "Nằm nghiêng trên thảm, đầu tựa lên cánh tay dưới, hông xếp chồng và hai đầu gối gập khoảng 90 độ, hai bàn chân áp sát nhau thẳng hàng với hông.",
+      "Đặt tay trên lên hông cùng bên và giữ cho xương chậu không xoay ra sau.",
+      "Giữ hai bàn chân áp sát, nâng đầu gối trên lên trần bằng cách xoay ngoài và dạng hông trên hết mức có thể mà không xoay thân.",
+      "Dừng ngắn, hạ đầu gối thật chậm về tư thế đầu và lặp lại trước khi đổi bên."
+    ]
+  },
+  {
+    "id": "Fire_Hydrant",
+    "name": "Fire Hydrant",
+    "vi": "Dạng hông bốn điểm tựa",
+    "motion": "hip_abduction",
+    "primaryMuscles": [
+      "abductors"
+    ],
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "body only",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ mông nhỡ và cơ mông nhỏ.",
+    "instructions": [
+      "Start on your hands and knees on a mat with your wrists under your shoulders and knees under your hips.",
+      "Brace your core and keep your back flat and pelvis level.",
+      "Keeping the knee bent at 90 degrees, lift one knee out to the side until your thigh is about parallel to the floor, without tipping your torso.",
+      "Pause briefly, lower the knee back under control, and repeat before switching sides."
+    ],
+    "instructions_vi": [
+      "Bắt đầu ở tư thế chống tay và gối trên thảm, cổ tay dưới vai và đầu gối dưới hông.",
+      "Siết cơ bụng, giữ lưng phẳng và xương chậu cân bằng.",
+      "Giữ đầu gối gập 90 độ, nâng một đầu gối ra ngang sang bên cho đến khi đùi gần song song với sàn, không nghiêng thân.",
+      "Dừng ngắn, hạ đầu gối có kiểm soát và lặp lại trước khi đổi bên."
+    ]
+  },
+  {
+    "id": "Side-Lying_Hip_Abduction",
+    "name": "Side-Lying Hip Abduction",
+    "vi": "Dạng hông nằm nghiêng",
+    "motion": "hip_abduction",
+    "primaryMuscles": [
+      "abductors"
+    ],
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "body only",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ mông nhỡ (gluteus medius) của chân trên.",
+    "instructions": [
+      "Lie on your side on a mat with your legs straight and stacked, your body in a straight line from head to feet.",
+      "Rest your head on your lower arm and place your top hand on your hip or in front of your chest for stability.",
+      "Keep your top foot slightly flexed or neutral and lift the top leg up toward the ceiling, leading with the heel and avoiding any rolling backward.",
+      "Pause near the top, lower the leg slowly to just above the bottom leg, and repeat before switching sides."
+    ],
+    "instructions_vi": [
+      "Nằm nghiêng trên thảm, hai chân duỗi thẳng chồng lên nhau, thân người tạo thành đường thẳng từ đầu đến chân.",
+      "Đầu tựa lên cánh tay dưới, tay trên đặt lên hông hoặc trước ngực để giữ ổn định.",
+      "Giữ bàn chân trên hơi gập hoặc trung tính, nâng chân trên hướng lên trần, dẫn bằng gót chân và tránh xoay người ra sau.",
+      "Dừng gần điểm cao nhất, hạ chân thật chậm đến khi chỉ còn cách chân dưới một chút và lặp lại trước khi đổi bên."
+    ]
+  },
+  {
+    "id": "Side_Plank_with_Top_Leg_Raise",
+    "name": "Side Plank with Top Leg Raise",
+    "vi": "Plank nghiêng nâng chân trên",
+    "motion": "hip_abduction",
+    "primaryMuscles": [
+      "abductors"
+    ],
+    "secondaryMuscles": [
+      "abdominals",
+      "glutes"
+    ],
+    "equipment": "body only",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ mông nhỡ của chân trên cùng cơ bụng nghiêng giữ thân.",
+    "instructions": [
+      "Lie on one side with your forearm on the floor under your shoulder and your legs stacked, keeping your elbow below the shoulder.",
+      "Press through your forearm and the side of your bottom foot to lift your hips until your body forms a straight line, then brace your core.",
+      "Keeping your hips lifted and square, raise the top leg toward the ceiling by squeezing the outer hip, without letting your torso roll backward.",
+      "Hold for a moment, lower the top leg, and then lower your hips to rest; repeat on the other side."
+    ],
+    "instructions_vi": [
+      "Nằm nghiêng, đặt cẳng tay xuống sàn dưới vai và xếp hai chân chồng lên nhau, giữ khuỷu tay dưới vai.",
+      "Ấn qua cẳng tay và cạnh bàn chân dưới để nâng hông lên đến khi thân tạo thành đường thẳng, rồi siết cơ bụng.",
+      "Giữ hông nâng cao và vuông góc, nâng chân trên lên phía trần bằng cách siết cơ mặt ngoài hông, không để thân xoay ra sau.",
+      "Giữ một lúc, hạ chân trên rồi hạ hông xuống nghỉ; lặp lại ở bên còn lại."
+    ]
+  },
+  {
+    "id": "Copenhagen_Plank",
+    "name": "Copenhagen Plank",
+    "vi": "Plank Copenhagen",
+    "motion": "plank",
+    "primaryMuscles": [
+      "adductors"
+    ],
+    "secondaryMuscles": [
+      "abdominals",
+      "shoulders"
+    ],
+    "equipment": "body only",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ khép đùi (adductors) của chân trên, đặc biệt khi giữ thân thẳng.",
+    "instructions": [
+      "Place a bench beside you and lie on your side with your elbow under your shoulder and your top knee or ankle supported on the bench.",
+      "Stack your shoulders over the elbow and lift your hips off the floor until your body forms a straight line from head to supporting knee or ankle.",
+      "Squeeze the inner thigh of the top leg to press it down into the bench and hold the hips square without sagging.",
+      "Hold for the prescribed time, lower your hips with control, and repeat before switching sides; bend the bottom knee to make the hold easier or keep it straight to make it harder."
+    ],
+    "instructions_vi": [
+      "Đặt một ghế băng bên cạnh, nằm nghiêng với khuỷu tay dưới vai và đặt đầu gối hoặc cổ chân chân trên lên ghế.",
+      "Giữ vai xếp trên khuỷu tay và nâng hông khỏi sàn đến khi thân tạo thành đường thẳng từ đầu đến đầu gối hoặc cổ chân đang tựa.",
+      "Siết mặt trong đùi chân trên để ấn chân xuống ghế và giữ hông vuông, không để hông võng xuống.",
+      "Giữ trong thời gian quy định, hạ hông có kiểm soát và lặp lại trước khi đổi bên; gập gối dưới để dễ hơn hoặc duỗi thẳng để khó hơn."
+    ]
+  },
+  {
+    "id": "Side-Lying_Hip_Adduction",
+    "name": "Side-Lying Hip Adduction",
+    "vi": "Khép đùi nằm nghiêng",
+    "motion": "hip_adduction",
+    "primaryMuscles": [
+      "adductors"
+    ],
+    "secondaryMuscles": [],
+    "equipment": "body only",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ khép đùi (adductor) của chân dưới.",
+    "instructions": [
+      "Lie on your side on a mat with your body in a straight line and your top leg bent, with the foot resting on the floor in front of you.",
+      "Keep your bottom leg straight and point the toes forward or slightly up; rest your head on your lower arm.",
+      "Lift the bottom leg up toward the ceiling by squeezing the inner thigh, keeping the knee straight and the pelvis still.",
+      "Pause at the top, lower the leg slowly without letting it rest completely, and repeat before switching sides."
+    ],
+    "instructions_vi": [
+      "Nằm nghiêng trên thảm, thân người thẳng; gập chân trên và đặt bàn chân trên lên sàn phía trước.",
+      "Giữ chân dưới duỗi thẳng, mũi chân hướng ra trước hoặc hơi lên; đầu tựa lên cánh tay dưới.",
+      "Nâng chân dưới lên phía trần bằng cách siết mặt trong đùi, giữ đầu gối thẳng và xương chậu đứng yên.",
+      "Dừng ở trên cùng, hạ chân thật chậm mà không để chân nghỉ hoàn toàn và lặp lại trước khi đổi bên."
+    ]
+  },
+  {
+    "id": "Ball_Adductor_Squeeze",
+    "name": "Ball Adductor Squeeze",
+    "vi": "Ép bóng khép đùi",
+    "motion": "hip_adduction",
+    "primaryMuscles": [
+      "adductors"
+    ],
+    "secondaryMuscles": [],
+    "equipment": "exercise ball",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ khép đùi (adductors) ở mặt trong đùi.",
+    "instructions": [
+      "Sit on a mat or chair with your knees bent and place a medium exercise ball between your knees.",
+      "Keep your back tall, feet flat on the floor, and hands on your hips or thighs.",
+      "Squeeze your knees firmly into the ball to activate the inner thighs, keeping your hips still.",
+      "Hold the squeeze for a few seconds, release slowly, and repeat for the desired reps."
+    ],
+    "instructions_vi": [
+      "Ngồi trên thảm hoặc ghế, gập đầu gối và đặt một quả bóng tập cỡ vừa giữa hai đầu gối.",
+      "Giữ lưng thẳng, hai bàn chân áp phẳng trên sàn, hai tay đặt trên hông hoặc đùi.",
+      "Ép hai đầu gối chắc vào bóng để siết mặt trong đùi, giữ hông không di chuyển.",
+      "Giữ lực ép vài giây, thả lỏng chậm và lặp lại đủ số lần."
+    ]
+  },
+  {
+    "id": "Machine_Pullover",
+    "name": "Machine Pullover",
+    "vi": "Kéo qua đầu bằng máy",
+    "motion": "pullover",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "secondaryMuscles": [
+      "chest",
+      "shoulders",
+      "triceps"
+    ],
+    "equipment": "machine",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ lưng rộng (latissimus dorsi), đặc biệt ở pha ép tay xuống.",
+    "instructions": [
+      "Adjust the seat and pads so your shoulders line up with the machine's pivot and your feet are planted on the footrest.",
+      "Place your upper arms or elbows on the pads and grip the handle with your arms extended overhead.",
+      "Keep your torso still and pull the handle down in an arc toward your thighs by extending your shoulders, keeping your elbows at a fixed slight bend.",
+      "Squeeze your lats at the bottom, return the handle overhead with control, and repeat."
+    ],
+    "instructions_vi": [
+      "Điều chỉnh ghế và đệm sao cho vai thẳng hàng với trục quay của máy và hai bàn chân đặt chắc trên bệ.",
+      "Đặt phần trên cánh tay hoặc khuỷu tay lên đệm và nắm tay cầm với hai tay duỗi qua đầu.",
+      "Giữ thân người đứng yên và kéo tay cầm xuống theo quỹ đạo vòng cung về phía đùi bằng cách duỗi khớp vai, giữ khuỷu tay hơi gập cố định.",
+      "Siết cơ lưng rộng ở dưới cùng, đưa tay cầm lên qua đầu có kiểm soát và lặp lại."
+    ]
+  },
+  {
+    "id": "Kneeling_Cable_Lat_Prayer",
+    "name": "Kneeling Cable Lat Prayer",
+    "vi": "Lat prayer quỳ cáp",
+    "motion": "pullover",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "secondaryMuscles": [
+      "middle back",
+      "abdominals"
+    ],
+    "equipment": "cable",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ lưng rộng (latissimus dorsi), rõ nhất khi kéo dây về phía đầu.",
+    "instructions": [
+      "Attach a rope to a high pulley and kneel a step or two back from the machine with your hips hinged so your torso leans forward, back flat.",
+      "Grip the rope with both hands, soften your elbows slightly, and reach your arms forward and up so your torso and arms form a straight line.",
+      "Keep your hips and torso still and pull the rope down and back toward the top of your head by driving your elbows toward the floor and squeezing your lats.",
+      "Pause when the rope reaches your head and your lats are fully shortened, then slowly return your arms forward and up to the start and repeat."
+    ],
+    "instructions_vi": [
+      "Gắn dây thừng vào ròng rọc cáp cao và quỳ cách máy một đến hai bước, gập hông để thân ngả về trước, lưng phẳng.",
+      "Nắm dây thừng bằng hai tay, hơi chùng khuỷu và đưa hai tay ra trước lên cao sao cho thân và tay tạo thành một đường thẳng.",
+      "Giữ hông và thân người đứng yên, kéo dây xuống và ra sau về phía đỉnh đầu bằng cách đưa khuỷu tay hướng xuống sàn và siết cơ lưng rộng.",
+      "Dừng lại khi dây chạm gần đầu và cơ lưng rộng co tối đa, rồi từ từ đưa tay ra trước lên cao về tư thế đầu và lặp lại."
+    ]
+  },
+  {
+    "id": "Band_Straight-Arm_Pulldown",
+    "name": "Band Straight-Arm Pulldown",
+    "vi": "Kéo thẳng tay với dây kháng lực",
+    "motion": "pullover",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "secondaryMuscles": [
+      "abdominals"
+    ],
+    "equipment": "bands",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ lưng rộng (latissimus dorsi) ở pha kéo cuối.",
+    "instructions": [
+      "Anchor a band high above you and grip it with both hands using an overhand, shoulder-width grip.",
+      "Step back until the band is taut, hinge slightly at the hips with a flat back, and extend your arms forward at shoulder height with a slight bend in the elbows.",
+      "Keep your elbows nearly straight and pull the band down in an arc toward your thighs by squeezing your lats and extending your shoulders.",
+      "Squeeze at the bottom, then let the band return your arms forward and up under control to the starting position and repeat."
+    ],
+    "instructions_vi": [
+      "Cố định một dây kháng lực ở trên cao và nắm dây bằng hai tay với lòng bàn tay úp, rộng bằng vai.",
+      "Bước ra sau cho đến khi dây căng, hơi gập hông với lưng phẳng và duỗi hai tay ra trước ngang vai, khuỷu hơi gập.",
+      "Giữ khuỷu tay gần như thẳng và kéo dây xuống theo vòng cung về phía đùi bằng cách siết cơ lưng rộng và duỗi khớp vai.",
+      "Siết ở dưới cùng, rồi để dây đưa hai tay ra trước lên cao có kiểm soát về tư thế đầu và lặp lại."
+    ]
+  },
+  {
+    "id": "Single-Arm_Cable_Pullover",
+    "name": "Single-Arm Cable Pullover",
+    "vi": "Kéo qua đầu một tay với cáp",
+    "motion": "pullover",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "secondaryMuscles": [
+      "abdominals",
+      "triceps"
+    ],
+    "equipment": "cable",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ lưng rộng một bên; siết bụng để thân không xoay.",
+    "instructions": [
+      "Attach a single handle to a high pulley and stand facing the machine a step back with one foot forward for balance.",
+      "Grip the handle with one hand, soften the elbow, and extend the arm forward and up toward the pulley so the cable is taut.",
+      "Keep your torso still and pull the handle down in an arc toward your thigh by extending your shoulder and squeezing your lat.",
+      "Pause at the bottom, let the handle return forward and up under control, and repeat before switching arms."
+    ],
+    "instructions_vi": [
+      "Gắn tay cầm đơn vào ròng rọc cáp cao và đứng quay mặt về máy cách một bước, một chân đặt trước để giữ thăng bằng.",
+      "Nắm tay cầm bằng một tay, hơi chùng khuỷu và duỗi cánh tay ra trước, hướng lên trên về phía ròng rọc sao cho dây cáp căng.",
+      "Giữ thân người đứng yên và kéo tay cầm xuống theo vòng cung về phía đùi bằng cách duỗi khớp vai và siết cơ lưng rộng.",
+      "Dừng ở dưới cùng, để tay cầm trở lại ra trước và lên trên có kiểm soát, rồi lặp lại trước khi đổi tay."
+    ]
+  },
+  {
+    "id": "Band_Lat_Pulldown",
+    "name": "Band Lat Pulldown",
+    "vi": "Kéo xô với dây kháng lực",
+    "motion": "pulldown",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "secondaryMuscles": [
+      "middle back",
+      "biceps",
+      "forearms"
+    ],
+    "equipment": "bands",
+    "level": "beginner",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Cơ lưng rộng (latissimus dorsi), nhất là khi kéo khuỷu sát thân.",
+    "instructions": [
+      "Anchor a band securely above you, such as over a high pull-up bar, and hold the ends with both hands in a wide overhand grip.",
+      "Kneel or sit on the floor a step or two back so the band is taut and your arms are extended overhead.",
+      "Keep your chest up and torso upright as you pull your elbows down and back toward your ribs, bringing your hands to shoulder height.",
+      "Squeeze your lats at the bottom, return the band slowly to the arms-overhead start, and repeat."
+    ],
+    "instructions_vi": [
+      "Cố định dây kháng lực chắc chắn ở trên cao, chẳng hạn qua xà kéo xà, và nắm hai đầu dây bằng hai tay với lòng bàn tay úp, tay rộng hơn vai.",
+      "Quỳ hoặc ngồi trên sàn cách điểm neo một đến hai bước sao cho dây căng và hai tay duỗi qua đầu.",
+      "Giữ ngực cao và thân thẳng, kéo khuỷu tay xuống và ra sau về phía hai bên sườn, đưa hai bàn tay đến ngang vai.",
+      "Siết cơ lưng rộng ở dưới cùng, từ từ trở về tư thế hai tay qua đầu và lặp lại."
+    ]
+  },
+  {
+    "id": "Band_Bent-Over_Row",
+    "name": "Band Bent-Over Row",
+    "vi": "Gập người kéo dây kháng lực",
+    "motion": "bent_row",
+    "primaryMuscles": [
+      "middle back"
+    ],
+    "secondaryMuscles": [
+      "lats",
+      "biceps",
+      "forearms",
+      "lower back"
+    ],
+    "equipment": "bands",
+    "level": "beginner",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Tập trung vào cơ lưng giữa và cơ lưng rộng.",
+    "instructions": [
+      "Stand on the middle of a band with both feet shoulder-width apart and hold one end in each hand with an overhand grip.",
+      "Hinge at the hips with a flat back until your torso is about 45 degrees from the floor, arms hanging down and band taut.",
+      "Pull your elbows back and up toward your ribs to bring the handles to your sides, squeezing your shoulder blades together.",
+      "Pause at the top, lower your hands with control until your arms are straight, and repeat."
+    ],
+    "instructions_vi": [
+      "Đứng lên giữa một dây kháng lực với hai bàn chân cách nhau bằng vai và nắm mỗi đầu dây bằng một tay, lòng bàn tay úp.",
+      "Gập hông với lưng phẳng cho đến khi thân người tạo với sàn một góc khoảng 45 độ, hai tay duỗi xuống và dây căng.",
+      "Kéo khuỷu tay ra sau và lên về phía hai bên sườn để đưa hai tay cầm về sát thân, siết hai xương bả vai lại.",
+      "Dừng ở trên cùng, hạ hai tay có kiểm soát đến khi cánh tay duỗi thẳng và lặp lại."
+    ]
+  },
+  {
+    "id": "Band_Seated_Row",
+    "name": "Band Seated Row",
+    "vi": "Kéo dây kháng lực kiểu ngồi",
+    "motion": "seated_row",
+    "primaryMuscles": [
+      "middle back"
+    ],
+    "secondaryMuscles": [
+      "lats",
+      "biceps",
+      "forearms"
+    ],
+    "equipment": "bands",
+    "level": "beginner",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Cơ lưng giữa (rhomboids, middle traps) và cơ lưng rộng.",
+    "instructions": [
+      "Sit on the floor with your legs extended forward and loop a band around the soles of both feet, holding one end in each hand.",
+      "Sit tall with a slight bend in your knees, arms extended forward, and the band taut before starting.",
+      "Pull the handles toward your lower ribs by driving your elbows straight back and squeezing your shoulder blades together, keeping your torso upright.",
+      "Pause when your hands reach your sides, return the handles forward slowly, and repeat."
+    ],
+    "instructions_vi": [
+      "Ngồi trên sàn, hai chân duỗi ra trước và vòng dây kháng lực quanh lòng hai bàn chân, mỗi tay nắm một đầu dây.",
+      "Ngồi thẳng lưng, đầu gối hơi gập, hai tay duỗi ra trước và điều chỉnh dây căng trước khi bắt đầu.",
+      "Kéo tay cầm về phía hai bên sườn dưới bằng cách đưa khuỷu tay thẳng ra sau và siết hai xương bả vai lại, giữ thân người thẳng.",
+      "Dừng lại khi hai tay chạm hai bên thân, từ từ đưa tay cầm ra trước và lặp lại."
+    ]
+  },
+  {
+    "id": "Seal_Row",
+    "name": "Seal Row",
+    "vi": "Kéo tạ đòn nằm sấp ghế cao",
+    "motion": "bent_row",
+    "primaryMuscles": [
+      "middle back"
+    ],
+    "secondaryMuscles": [
+      "lats",
+      "biceps",
+      "forearms",
+      "shoulders"
+    ],
+    "equipment": "barbell",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Cơ lưng giữa và cơ lưng rộng; ngực tựa ghế giúp giảm tải lưng dưới.",
+    "instructions": [
+      "Set a barbell on low pins or blocks under a high flat bench, then lie face down on the bench with your chest supported and your arms hanging straight down.",
+      "Grip the bar slightly wider than shoulder width with an overhand grip and let your arms hang straight down, keeping your chest in contact with the bench.",
+      "Pull the bar toward the underside of the bench by driving your elbows back and squeezing your shoulder blades together, keeping your chest on the bench.",
+      "Pause at the top, lower the bar until your arms are straight, and repeat without bouncing."
+    ],
+    "instructions_vi": [
+      "Đặt thanh đòn lên giá thấp hoặc bục dưới một ghế băng cao, rồi nằm sấp trên ghế với ngực được đỡ và hai tay buông thẳng xuống.",
+      "Nắm thanh đòn rộng hơn vai một chút với lòng bàn tay úp và để hai tay duỗi thẳng xuống, giữ ngực áp vào ghế.",
+      "Kéo thanh đòn lên về phía mặt dưới ghế bằng cách đưa khuỷu tay ra sau và siết hai xương bả vai lại, không nhấc ngực khỏi ghế.",
+      "Dừng ở trên cùng, hạ thanh đòn đến khi hai tay duỗi thẳng và lặp lại mà không nảy tạ."
+    ]
+  },
+  {
+    "id": "Band_Single-Arm_Row",
+    "name": "Band Single-Arm Row",
+    "vi": "Kéo một tay với dây kháng lực",
+    "motion": "bent_row",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "secondaryMuscles": [
+      "middle back",
+      "biceps",
+      "forearms",
+      "abdominals"
+    ],
+    "equipment": "bands",
+    "level": "beginner",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Cơ lưng rộng một bên; giữ thân không xoay.",
+    "instructions": [
+      "Stand on one end of a band with the foot on the same side as the working arm, and hold the other end in that hand.",
+      "Hinge forward at the hips with a flat back and place your free hand on a bench or your thigh for support.",
+      "Start with the working arm extended toward the floor, then pull your elbow up and back along your side toward your hip, keeping your torso still.",
+      "Squeeze your back at the top, lower the hand slowly to the start, and repeat before switching arms."
+    ],
+    "instructions_vi": [
+      "Đứng lên một đầu dây kháng lực bằng bàn chân cùng bên với tay tập, tay đó nắm đầu dây còn lại.",
+      "Gập hông ra trước với lưng phẳng và đặt tay còn lại lên ghế hoặc đùi để hỗ trợ.",
+      "Bắt đầu với tay tập duỗi xuống sàn, rồi kéo khuỷu tay lên và ra sau dọc theo thân về phía hông, giữ thân người không xoay.",
+      "Siết cơ lưng ở trên cùng, hạ tay thật chậm về tư thế đầu và lặp lại trước khi đổi tay."
+    ]
+  },
+  {
+    "id": "Sliding_Floor_Row",
+    "name": "Sliding Floor Row",
+    "vi": "Kéo người trượt trên sàn",
+    "motion": "bent_row",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "secondaryMuscles": [
+      "middle back",
+      "biceps",
+      "forearms",
+      "abdominals"
+    ],
+    "equipment": "body only",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Cơ lưng rộng và cơ lưng giữa; siết bụng giữ thân thẳng.",
+    "instructions": [
+      "Place a towel on a smooth floor and lie face down with the towel under your chest and your arms extended forward.",
+      "Grip the towel with both hands, keep your body in a straight line from head to heels, and brace your core.",
+      "Pull your chest toward your hands by bending your elbows and drawing them back past your ribs, letting your body slide forward over the floor.",
+      "Squeeze your shoulder blades at the top, extend your arms slowly to slide back to the start, and repeat."
+    ],
+    "instructions_vi": [
+      "Đặt một chiếc khăn trên sàn nhẵn và nằm sấp với khăn dưới ngực, hai tay duỗi ra trước.",
+      "Nắm khăn bằng hai tay, giữ thân người thẳng từ đầu đến gót chân và siết cơ bụng.",
+      "Kéo ngực về phía hai bàn tay bằng cách gập khuỷu tay và kéo khuỷu ra sau qua hai bên sườn, để thân người trượt ra trước trên sàn.",
+      "Siết hai xương bả vai ở trên cùng, từ từ duỗi hai tay để trượt về tư thế đầu và lặp lại."
+    ]
+  },
+  {
+    "id": "Cable_Lateral_Raise_Behind_Back",
+    "name": "Cable Lateral Raise Behind Back",
+    "vi": "Dâng vai ngang cáp sau lưng",
+    "motion": "lateral_raise",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "traps"
+    ],
+    "equipment": "cable",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Bó giữa cơ delta (lateral deltoid) ở mặt ngoài vai.",
+    "instructions": [
+      "Set a cable pulley at about hip height with a single handle and stand side-on with the machine behind you.",
+      "Reach the hand farthest from the machine across your body and grasp the handle behind your back, keeping your feet shoulder-width and elbow slightly bent.",
+      "Raise the arm out to the side against the cable until the hand reaches shoulder height, keeping your torso upright and elbow fixed at a slight bend.",
+      "Pause at the top, lower the arm slowly back across your body behind you, and repeat before switching sides."
+    ],
+    "instructions_vi": [
+      "Đặt ròng rọc cáp ngang hông với một tay cầm đơn và đứng nghiêng sao cho máy ở phía sau.",
+      "Đưa tay ở xa máy hơn vòng ngang thân ra sau lưng để nắm tay cầm, hai chân rộng bằng vai và khuỷu tay hơi gập.",
+      "Nâng cánh tay ra ngang sang bên để thắng lực cáp cho đến khi bàn tay ngang vai, giữ thân thẳng và khuỷu tay cố định ở góc hơi gập.",
+      "Dừng ở trên cùng, hạ cánh tay thật chậm trở lại chéo sau lưng và lặp lại trước khi đổi bên."
+    ]
+  },
+  {
+    "id": "Machine_Lateral_Raise",
+    "name": "Machine Lateral Raise",
+    "vi": "Dâng vai ngang bằng máy",
+    "motion": "lateral_raise",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "traps"
+    ],
+    "equipment": "machine",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Bó giữa cơ delta (lateral deltoid).",
+    "instructions": [
+      "Adjust the seat so the pads rest comfortably against the outside of your upper arms and your shoulders line up with the machine's pivot.",
+      "Sit tall with your back against the pad, feet flat on the floor, and grip the handles if provided.",
+      "Press your upper arms outward and up against the pads until they reach shoulder height, keeping your torso still and elbows slightly bent.",
+      "Pause at the top, lower the pads slowly back to the start, and repeat."
+    ],
+    "instructions_vi": [
+      "Điều chỉnh ghế sao cho đệm tựa vào mặt ngoài phần trên hai cánh tay và vai thẳng hàng với trục quay của máy.",
+      "Ngồi thẳng, lưng tựa vào đệm, bàn chân áp sàn và nắm tay cầm nếu có.",
+      "Ấn phần trên hai cánh tay ra ngoài và lên trên vào đệm cho đến khi ngang vai, giữ thân không đổi tư thế và khuỷu tay hơi gập.",
+      "Dừng ở trên cùng, hạ đệm thật chậm về tư thế đầu và lặp lại."
+    ]
+  },
+  {
+    "id": "Cable_Y_Raise",
+    "name": "Cable Y Raise",
+    "vi": "Nâng tay chữ Y với cáp",
+    "motion": "lateral_raise",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "middle back"
+    ],
+    "equipment": "cable",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ delta giữa và cơ thang dưới (lower traps).",
+    "instructions": [
+      "Attach a single handle to a low pulley and stand facing the machine a step back, holding the handle with one hand in front of your opposite hip.",
+      "Keep your elbows nearly straight, chest tall, and core braced.",
+      "Raise the arm up and out at about 45 degrees from your body in the scapular plane, leading with the thumb, until your hand is high overhead forming a Y.",
+      "Pause at the top, lower the arm slowly back to the starting position, and repeat before switching arms."
+    ],
+    "instructions_vi": [
+      "Gắn tay cầm đơn vào ròng rọc cáp thấp, đứng quay mặt về máy cách một bước và nắm tay cầm bằng một tay trước hông đối diện.",
+      "Giữ khuỷu tay gần như thẳng, ngực cao và siết cơ bụng.",
+      "Nâng cánh tay lên và ra ngoài theo góc khoảng 45 độ so với thân trong mặt phẳng vai, dẫn bằng ngón cái, cho đến khi bàn tay cao qua đầu tạo hình chữ Y.",
+      "Dừng ở trên cùng, hạ cánh tay thật chậm về tư thế đầu và lặp lại trước khi đổi tay."
+    ]
+  },
+  {
+    "id": "Lean-Away_Dumbbell_Lateral_Raise",
+    "name": "Lean-Away Dumbbell Lateral Raise",
+    "vi": "Dâng vai ngang nghiêng người với tạ đơn",
+    "motion": "lateral_raise",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "traps"
+    ],
+    "equipment": "dumbbell",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Bó giữa cơ delta, đặc biệt ở đoạn đầu khi tay duỗi dài.",
+    "instructions": [
+      "Stand side-on beside a sturdy rack or post and hold a dumbbell in the hand farthest from it, with the other hand gripping the support.",
+      "Step and lean your body away from the support at about 15 to 20 degrees, keeping your arm hanging straight down with a slight bend in the elbow.",
+      "Raise the dumbbell out to the side until your arm is level with your shoulder, keeping your torso fixed.",
+      "Pause briefly, lower the dumbbell slowly to the start, and repeat before switching sides."
+    ],
+    "instructions_vi": [
+      "Đứng nghiêng bên cạnh một khung hoặc cột chắc chắn, tay xa khung cầm một quả tạ, tay còn lại nắm điểm tựa.",
+      "Bước chân và nghiêng thân ra xa điểm tựa khoảng 15-20 độ, giữ cánh tay buông thẳng xuống với khuỷu hơi gập.",
+      "Nâng tạ ra ngang sang bên cho đến khi cánh tay ngang vai, giữ thân người cố định.",
+      "Dừng ngắn, hạ tạ thật chậm về tư thế đầu và lặp lại trước khi đổi bên."
+    ]
+  },
+  {
+    "id": "Band_Face_Pull",
+    "name": "Band Face Pull",
+    "vi": "Face pull dây kháng lực",
+    "motion": "rear_fly",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "middle back",
+      "traps"
+    ],
+    "equipment": "bands",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Bó sau cơ delta (posterior deltoid) và cơ lưng trên.",
+    "instructions": [
+      "Anchor a band at face or upper-chest height and hold an end in each hand with an overhand grip, stepping back until the band is taut.",
+      "Stand tall with feet shoulder-width and arms extended forward at shoulder height, hands slightly wider than shoulders.",
+      "Pull the band toward your face by splitting your hands apart and driving your elbows back, finishing with your knuckles facing behind you and thumbs pointing back.",
+      "Pause briefly with your hands beside your head, then straighten your arms slowly to return to the start and repeat."
+    ],
+    "instructions_vi": [
+      "Cố định dây kháng lực ở độ cao ngang mặt hoặc ngực trên, mỗi tay nắm một đầu với lòng bàn tay úp và bước ra sau cho đến khi dây căng.",
+      "Đứng thẳng, hai chân rộng bằng vai, hai tay duỗi ra trước ngang vai, hai bàn tay rộng hơn vai một chút.",
+      "Kéo dây về phía mặt bằng cách tách hai tay ra và đưa khuỷu tay ra sau, kết thúc với mu bàn tay hướng ra sau và ngón cái chỉ về phía sau.",
+      "Dừng ngắn khi hai tay ở cạnh đầu, rồi từ từ duỗi tay trở về tư thế đầu và lặp lại."
+    ]
+  },
+  {
+    "id": "Prone_Dumbbell_Y_Raise",
+    "name": "Prone Dumbbell Y Raise",
+    "vi": "Nằm sấp nâng tạ chữ Y",
+    "motion": "lateral_raise",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "middle back"
+    ],
+    "equipment": "dumbbell",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ thang dưới (lower traps) và bó giữa cơ delta.",
+    "instructions": [
+      "Lie face down on an incline bench or on the floor with a light dumbbell in each hand and your arms extended overhead in a Y shape, thumbs pointing up.",
+      "Rest your forehead lightly on the bench or keep your neck neutral, brace your core, and keep your shoulders away from your ears.",
+      "Raise both arms up and slightly out toward the ceiling by squeezing your lower shoulder blades and mid-back, keeping your elbows straight and thumbs up.",
+      "Pause at the top, lower the dumbbells slowly to just above the bench or floor, and repeat."
+    ],
+    "instructions_vi": [
+      "Nằm sấp trên ghế dốc hoặc trên sàn với một quả tạ nhẹ mỗi tay, hai tay duỗi qua đầu tạo hình chữ Y, ngón cái hướng lên.",
+      "Tựa trán nhẹ lên ghế hoặc giữ cổ trung tính, siết cơ bụng và giữ vai tránh nhún lên tai.",
+      "Nâng hai tay lên và hơi chếch ra ngoài về phía trần bằng cách siết phần dưới hai xương bả vai và cơ lưng giữa, giữ khuỷu tay thẳng và ngón cái hướng lên.",
+      "Dừng ở trên cùng, hạ tạ thật chậm đến khi chỉ còn cách ghế hoặc sàn một chút và lặp lại."
+    ]
+  },
+  {
+    "id": "Tibialis_Raise",
+    "name": "Tibialis Raise",
+    "vi": "Nâng mũi chân",
+    "motion": "calf_raise",
+    "primaryMuscles": [
+      "calves"
+    ],
+    "secondaryMuscles": [],
+    "equipment": "body only",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Tập trung vào cơ chày trước (tibialis anterior) ở mặt trước cẳng chân.",
+    "instructions": [
+      "Stand with your back against a wall and your heels about a foot away from it, then lean back so your head, upper back and hips rest against the wall.",
+      "Keep your legs straight and your heels flat on the floor, with your feet hip-width apart.",
+      "Lift the fronts of both feet and your toes up toward your shins as high as you can, pushing through your heels without letting them slide.",
+      "Pause at the top, lower your toes slowly back to the floor, and repeat."
+    ],
+    "instructions_vi": [
+      "Đứng áp lưng vào tường với gót chân cách tường khoảng một bàn chân, rồi ngả người tựa sao cho đầu, lưng trên và hông chạm tường.",
+      "Giữ hai chân thẳng, hai gót chân áp phẳng xuống sàn và hai bàn chân cách nhau bằng hông.",
+      "Nâng phần trước hai bàn chân và mũi chân lên về phía cẳng chân cao hết mức, trụ qua gót chân và không để gót chân trượt.",
+      "Dừng ở trên cùng, hạ mũi chân thật chậm về sàn và lặp lại."
+    ]
+  },
+  {
+    "id": "Bayesian_Cable_Curl",
+    "name": "Bayesian Cable Curl",
+    "vi": "Cuộn tay Bayesian",
+    "motion": "curl",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "equipment": "cable",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Bó dài cơ nhị đầu (long head) nhờ cánh tay duỗi ra sau thân.",
+    "instructions": [
+      "Set a cable pulley at about hip height with a single handle and stand one step in front of the machine facing away from it.",
+      "Reach behind your body, grip the handle with one hand, and straighten the elbow with your arm angled back behind your torso and palm facing forward.",
+      "Keep your upper arm fixed behind your body and curl the handle up by bending your elbow until the biceps contracts fully.",
+      "Squeeze at the top, lower the handle slowly to the stretched position behind you, and repeat before switching arms."
+    ],
+    "instructions_vi": [
+      "Đặt ròng rọc cáp ngang hông với một tay cầm đơn và đứng cách máy một bước, quay lưng về phía máy.",
+      "Vươn tay ra sau thân để nắm tay cầm, duỗi thẳng khuỷu và đưa cánh tay chếch ra sau thân với lòng bàn tay hướng ra trước.",
+      "Giữ phần trên cánh tay cố định sau thân và cuộn tay cầm lên bằng cách gập khuỷu tay cho đến khi cơ nhị đầu co hoàn toàn.",
+      "Siết ở trên cùng, hạ tay cầm thật chậm về vị trí căng sau thân và lặp lại trước khi đổi tay."
+    ]
+  },
+  {
+    "id": "Bird_Dog",
+    "name": "Bird Dog",
+    "vi": "Duỗi chéo tay chân",
+    "motion": "plank",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "lower back",
+      "shoulders"
+    ],
+    "equipment": "body only",
+    "level": "beginner",
+    "mechanic": "compound",
+    "category": "strength",
+    "emphasis": "Cơ bụng sâu và cơ dựng sống giữ ổn định khi duỗi tay chân đối diện.",
+    "instructions": [
+      "Start on your hands and knees on a mat with your wrists under your shoulders and knees under your hips.",
+      "Brace your core and keep your spine neutral, with your gaze toward the floor.",
+      "Slowly reach one arm forward and extend the opposite leg straight back behind you until both are in line with your torso, keeping your hips square to the floor.",
+      "Pause briefly without letting your back arch or hips tilt, return to the start with control, and repeat before switching sides."
+    ],
+    "instructions_vi": [
+      "Bắt đầu ở tư thế chống tay và gối trên thảm, cổ tay dưới vai và đầu gối dưới hông.",
+      "Siết cơ bụng và giữ cột sống trung tính, mắt nhìn xuống sàn.",
+      "Từ từ đưa một tay ra trước và duỗi thẳng chân đối diện ra sau cho đến khi cả tay và chân thẳng hàng với thân, giữ hông vuông góc với sàn.",
+      "Dừng ngắn mà không để lưng ưỡn hay hông nghiêng, trở về tư thế đầu có kiểm soát và lặp lại trước khi đổi bên."
+    ]
+  },
+  {
+    "id": "Hollow_Hold",
+    "name": "Hollow Hold",
+    "vi": "Giữ tư thế thân cong",
+    "motion": "plank",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [
+      "quadriceps",
+      "lower back"
+    ],
+    "equipment": "body only",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "category": "strength",
+    "emphasis": "Cơ bụng thẳng (rectus abdominis) co đẳng trường cùng cơ gập hông giữ chân nâng.",
+    "instructions": [
+      "Lie on your back on a mat with your arms extended overhead and your legs straight.",
+      "Press your lower back into the floor and lift your shoulder blades and legs a few inches off the mat.",
+      "Keep your arms by your ears and your legs together, forming a shallow banana shape with your body, and breathe steadily.",
+      "Hold the position while keeping your lower back flat; rest by lowering your legs and torso, then repeat for the desired hold time."
+    ],
+    "instructions_vi": [
+      "Nằm ngửa trên thảm, hai tay duỗi qua đầu và hai chân duỗi thẳng.",
+      "Ép lưng dưới xuống sàn, nâng hai xương bả vai và hai chân lên khỏi thảm vài inch.",
+      "Giữ hai tay sát tai và hai chân khép lại, tạo dáng cong nhẹ như quả chuối và thở đều.",
+      "Giữ tư thế với lưng dưới áp phẳng; hạ chân và thân để nghỉ, rồi lặp lại trong thời gian giữ mong muốn."
+    ]
+  }
+]

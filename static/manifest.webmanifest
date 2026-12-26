@@ -1,0 +1,18 @@
+{
+	"id": "/tuan",
+	"name": "Proven Reps",
+	"short_name": "Proven Reps",
+	"description": "Lịch tập, bữa ăn Việt và giấc ngủ theo khoa học thể thao.",
+	"lang": "vi",
+	"start_url": "/tuan",
+	"scope": "/",
+	"display": "standalone",
+	"orientation": "portrait",
+	"background_color": "#eef0dc",
+	"theme_color": "#1d2b3a",
+	"icons": [
+		{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+		{ "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}
