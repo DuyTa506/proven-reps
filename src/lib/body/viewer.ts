@@ -10,7 +10,7 @@ import { place } from './place.ts';
 import type { Kit } from './kit.ts';
 import { boneSid, STRUCTURES } from './structures.ts';
 
-export type Layers = { outer: boolean; deep: boolean; bone: boolean };
+export type Layers = { outer: boolean; deep: boolean; joint: boolean; bone: boolean };
 type Gear = 'barbell' | 'dumbbell' | 'kettlebell' | 'cable' | 'band' | 'ball' | null;
 
 const INK = '#1d2b3a', PAPER = '#eef0dc';
@@ -116,6 +116,7 @@ export class Viewer {
 	/** Xương và cơ, hai lưới dùng chung bộ biến màu */
 	private body = new THREE.Group();
 	private fibres?: Fibres;
+	private ground!: THREE.Object3D;
 	private mats: THREE.ShaderMaterial[] = [];
 	private uni: Record<string, THREE.IUniform>;
 	private pull = new Float32Array(N);
@@ -125,7 +126,7 @@ export class Viewer {
 	private stateData = new Uint8Array(N * 4);
 	private state = new THREE.DataTexture(this.stateData, N, 1);
 	private base = new Float32Array(N);
-	private layers: Layers = { outer: true, deep: true, bone: true };
+	private layers: Layers = { outer: true, deep: true, joint: true, bone: true };
 	private selected = new Set<number>();
 	private props = new THREE.Group();
 	private updateProps: () => void = () => {};
@@ -159,10 +160,10 @@ export class Viewer {
 		this.uni = { uState: { value: this.state }, uN: { value: N }, uPick: { value: 0 }, uPx: { value: 0.001 }, uBones: { value: this.world }, uInk: { value: col(INK) }, uPaper: { value: col(PAPER) }, uRed: { value: col('#d5301f') }, uOchre: { value: col('#e2a11b') }, uMuscle: { value: col('#b7c4b4') } };
 		this.controls = new OrbitControls(this.camera, this.renderer.domElement);
 		this.controls.enableDamping = true;
-		this.controls.minDistance = 0.5;
+		this.controls.minDistance = 0.25;
 		this.controls.maxDistance = 9;
 		this.controls.addEventListener('start', () => (this.tween = null));
-		this.scene.add(this.skel.bones[0], this.body, this.props, this.floor());
+		this.scene.add(this.skel.bones[0], this.body, this.props, (this.ground = this.floor()));
 		this.ro = new ResizeObserver(() => this.resize());
 		this.ro.observe(host);
 		this.resize();
@@ -182,6 +183,10 @@ export class Viewer {
 		const b = unpack(buf), g = new THREE.BufferGeometry();
 		g.setAttribute('position', new THREE.BufferAttribute(b.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(b.nor, 3)); g.setAttribute('aAo', new THREE.BufferAttribute(b.ao, 1)); g.setAttribute('_sid', new THREE.BufferAttribute(b.sid, 1)); g.setAttribute('aJoint', new THREE.BufferAttribute(b.joint, 1));
 		g.setIndex(new THREE.BufferAttribute(b.idx, 1));
+		// Tâm và cỡ của từng xương, để đưa máy quay tới khi tìm theo tên
+		const span = new Map<number, THREE.Box3>(), at = new THREE.Vector3();
+		for (let i = 0; i < b.sid.length; i++) { let s = span.get(b.sid[i]); if (!s) { span.set(b.sid[i], (s = new THREE.Box3())); STRUCTURES[b.sid[i]].j = b.joint[i]; } s.expandByPoint(at.fromArray(b.pos, i * 3)); }
+		for (const [i, s] of span) { STRUCTURES[i].c = s.getCenter(at).toArray(); STRUCTURES[i].r = s.getSize(at).length() / 2; }
 		const list = STRUCTURES.flatMap((s, sid) => (s.def && s.s !== 'M' ? [{ def: s.def, sid, side: s.s }] : []));
 		this.fibres = new Fibres(list, (n) => JOINTS.findIndex((j) => j.name === n), JOINTS.map(() => new THREE.Matrix4()));
 		const mat = (o: THREE.ShaderMaterialParameters, u = {}) => { const m = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, side: THREE.DoubleSide, uniforms: { ...this.uni, ...u }, ...o }); this.mats.push(m); return m; };
@@ -201,26 +206,28 @@ export class Viewer {
 		this.dirty = true;
 	}
 	setLayers(l: Layers) { this.layers = l; this.dirty = true; }
+	/** Chỉ giữ phần đang chọn và bộ xương */
+	set only(v: boolean) { this.alone = v; this.dirty = true; }
+	private alone = false;
 	select(ids: Iterable<number>) { this.selected = new Set(ids); this.dirty = true; }
 	private writeState() {
-		const { outer, deep, bone } = this.layers, sel = this.selected;
+		const { outer, deep, joint, bone } = this.layers, sel = this.selected, only = this.alone && sel.size > 0;
+		let inner = false, under = false;
+		for (const i of sel) { if (STRUCTURES[i].def?.inner) inner = true; if (STRUCTURES[i].l !== 2) under = true; }
 		for (let i = 0; i < N; i++) {
 			const l = STRUCTURES[i].l, on = this.base[i] > 0.01 || sel.has(i);
-			let vis = l === 0 ? bone : l === 1 ? deep : outer;
-			if (on) vis = true;
-			// Cơ sâu đang hoạt động hoặc đang chọn: làm mờ lớp nông che bên trên
-			const ghost = vis && l === 2 && !on && this.needGhost;
-			const o = i * 4;
-			this.stateData[o] = Math.round(255 * Math.min(1, this.base[i] * this.effort));
+			let vis = l === 0 ? bone : only ? false : l === 1 ? deep : l === 2 ? outer : joint;
+			if (sel.has(i) || (on && !only)) vis = true;
+			// Đang chọn phần nằm sâu: in mờ lớp nông che bên trên; nằm trong xương thì xương cũng mờ
+			const ghost = vis && !sel.has(i) && (inner || (l === 2 && !on && under));
+			// Xương đang chọn in mực vàng; viền trắng như ở cơ thì không nổi trên nền xương
+			const o = i * 4, dig = l === 0 && sel.has(i);
+			this.stateData[o] = dig ? 200 : Math.round(255 * Math.min(1, this.base[i] * this.effort));
 			this.stateData[o + 1] = vis ? (ghost ? 128 : 255) : 0;
 			this.stateData[o + 2] = sel.has(i) ? 255 : 0;
-			this.stateData[o + 3] = this.stretch ? 255 : 0;
+			this.stateData[o + 3] = this.stretch || dig ? 255 : 0;
 		}
 		this.state.needsUpdate = true;
-	}
-	private get needGhost() {
-		for (const i of this.selected) if (STRUCTURES[i].l < 2) return true;
-		return false;
 	}
 
 	// ── Chuyển động ──
@@ -302,19 +309,22 @@ export class Viewer {
 	/** Đưa máy quay tới một cấu trúc */
 	focus(ids: number[]) {
 		if (!ids.length) return;
+		// Dây chằng, sụn nhỏ xíu: chỉ nhìn một bên cho gần
+		const tiny = ids.every((i) => STRUCTURES[i].l === 3);
+		if (tiny && ids.some((i) => STRUCTURES[i].s === 'L')) ids = ids.filter((i) => STRUCTURES[i].s === 'L');
 		const c = new THREE.Vector3(), p = new THREE.Vector3();
-		let r = 0.12;
+		let r = tiny ? 0.02 : 0.12;
 		for (const i of ids) { const s = STRUCTURES[i]; worldPoint(this.skel, JOINTS[s.j].name, s.c, p); c.add(p); r = Math.max(r, s.r); }
 		c.divideScalar(ids.length);
 		for (const i of ids) { const s = STRUCTURES[i]; r = Math.max(r, worldPoint(this.skel, JOINTS[s.j].name, s.c, p).distanceTo(c) + s.r * 0.8); }
 		const s0 = STRUCTURES[ids[0]];
 		// Cơ nằm sau trục thân thì nhìn từ sau
-		const back = s0.c[2] < -0.012;
+		const cam = s0.def?.cam, back = s0.c[2] < -0.012;
 		this.view.center.copy(c);
-		this.view.h = Math.max(0.75, r * 2.6);
-		this.view.w = Math.max(0.55, r * 2);
-		this.view.yaw = back ? 158 : 22;
-		this.view.top = false;
+		this.view.h = Math.max(tiny ? 0.2 : 0.75, r * 2.6);
+		this.view.w = Math.max(tiny ? 0.16 : 0.55, r * 2);
+		this.view.yaw = typeof cam === 'number' ? cam : back && !cam ? 158 : 22;
+		this.view.top = cam === 'top';
 		this.frame();
 	}
 	private _inset: [number, number] | null = null;
@@ -323,7 +333,9 @@ export class Viewer {
 	private frame(instant = false) {
 		const f = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)), a = THREE.MathUtils.degToRad(this.view.yaw);
 		const H = this.host.clientHeight, small = H < 560, [top, bottom] = this._inset ?? [0, 0], free = this._inset ? Math.max(0.3, (H - top - bottom) / H) : 1;
-		const d = this._inset ? Math.max(this.view.h / 2 / f / free, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * 1.02 + 0.1 : Math.max(this.view.h / 2 / f, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * (small ? 1.22 : 1.06) + 0.25;
+		const d = this._inset ? Math.max(this.view.h / 2 / f / free, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * 1.02 + 0.1 : Math.max(this.view.h / 2 / f, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * (small ? 1.22 : 1.06) + (this.view.h < 0.5 ? 0.06 : 0.25);
+		// Nhìn thẳng từ trên xuống một phần nhỏ thì vạch sàn chỉ làm rối
+		this.ground.visible = !(this.view.top && !this.motion);
 		// Chừa chỗ cho thanh điều khiển ở mép dưới
 		const t1 = this.view.center.clone(), drop = d * f * (this._inset ? (bottom - top) / H : small ? 0.13 : 0.06);
 		if (this.view.top) t1.add(new THREE.Vector3(Math.sin(a) * drop, 0, Math.cos(a) * drop)); else t1.y -= drop;

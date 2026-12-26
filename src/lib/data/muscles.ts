@@ -20,8 +20,12 @@ export type Muscle = {
 	id: string; vi: string; en: string; la: string; group: Group | null;
 	/** Bám từ, bám tới, tác dụng */
 	o: string; i: string; act: string;
+	/** Không phải cơ: dây chằng, sụn, gân. Không tự co, nên không có bài tập riêng. */
+	tie?: true;
 };
 const m = (id: string, vi: string, en: string, la: string, group: Group | null, o: string, i: string, act: string): Muscle => ({ id, vi, en, la, group, o, i, act });
+
+const tie = (...a: [string, string, string, string, string, string, string]): Muscle => ({ ...m(a[0], a[1], a[2], a[3], null, a[4], a[5], a[6]), tie: true });
 
 export const MUSCLES: Muscle[] = [
 	m('nguc-lon', 'Cơ ngực lớn', 'Pectoralis major', 'Pectoralis major', 'chest', 'Xương đòn, xương ức, sụn sườn 1–6', 'Mào củ lớn xương cánh tay', 'Khép và đưa cánh tay ngang ra trước, xoay trong. Cơ chính của mọi động tác đẩy ngang.'),
@@ -60,6 +64,8 @@ export const MUSCLES: Muscle[] = [
 	m('bac-thang', 'Nhóm cơ bậc thang', 'Scalenes', 'Scaleni', 'neck', 'Mỏm ngang đốt sống cổ', 'Xương sườn 1–2', 'Nghiêng cổ, nâng sườn khi hít sâu.'),
 	m('duoi-mong', 'Nhóm cơ dưới móng', 'Infrahyoid muscles', 'Musculi infrahyoidei', null, 'Xương ức, xương bả vai', 'Xương móng, sụn giáp', 'Hạ xương móng và thanh quản khi nuốt, khi nói.'),
 	m('goi', 'Cơ gối đầu và cổ', 'Splenius', 'Splenius', 'neck', 'Mỏm gai C7–T6', 'Mỏm chũm, xương chẩm, C1–C3', 'Ngửa và xoay đầu.'),
+	m('gap-co-sau', 'Nhóm gập cổ sâu', 'Deep neck flexors', 'Longus colli et longus capitis', 'neck', 'Thân và mỏm ngang đốt sống C3–T3', 'Đốt C1–C4, nền xương chẩm', 'Gập cằm về cổ và giữ cổ thẳng. Tập bằng cách thu cằm nhẹ, không cần tạ.'),
+	m('duoi-cham', 'Nhóm cơ dưới chẩm', 'Suboccipital muscles', 'Musculi suboccipitales', 'neck', 'Đốt cổ C1 và C2', 'Xương chẩm, mỏm ngang C1', 'Bốn cơ nhỏ dưới gáy, chỉnh tinh đầu khi ngửa và xoay. Hay mỏi khi đưa đầu ra trước lâu.'),
 	m('mong-lon', 'Cơ mông lớn', 'Gluteus maximus', 'Gluteus maximus', 'glutes', 'Xương chậu, xương cùng, xương cụt', 'Dải chậu chày, lồi củ mông xương đùi', 'Duỗi hông mạnh nhất cơ thể: đứng dậy, leo dốc, bật nhảy.'),
 	m('mong-nho', 'Cơ mông nhỡ và mông bé', 'Gluteus medius and minimus', 'Gluteus medius et minimus', 'abductors', 'Mặt ngoài cánh chậu', 'Mấu chuyển lớn xương đùi', 'Dạng hông, giữ khung chậu ngang khi đứng một chân.'),
 	m('cang-mac-dui', 'Cơ căng mạc đùi', 'Tensor fasciae latae', 'Tensor fasciae latae', 'abductors', 'Gai chậu trước trên', 'Dải chậu chày', 'Gập, dạng hông và căng dải chậu chày.'),
@@ -82,10 +88,16 @@ export const MUSCLES: Muscle[] = [
 	m('duoi-ngon-chan', 'Nhóm duỗi và gập ngón chân', 'Toe extensors and flexors', 'Extensores et flexores digitorum pedis', null, 'Xương chày, xương mác', 'Các đốt ngón chân', 'Duỗi hoặc gập ngón chân, bám đất khi bước.'),
 	m('khoeo', 'Cơ khoeo', 'Popliteus', 'Popliteus', null, 'Lồi cầu ngoài xương đùi', 'Mặt sau đầu trên xương chày', 'Mở khoá gối khi bắt đầu gập từ tư thế thẳng.'),
 	m('lien-suon', 'Cơ gian sườn ngoài', 'External intercostals', 'Intercostales externi', null, 'Bờ dưới xương sườn trên', 'Bờ trên xương sườn dưới', 'Nâng lồng ngực khi hít vào.'),
+	m('hoanh', 'Cơ hoành', 'Diaphragm', 'Diaphragma', null, 'Mỏm mũi kiếm, sáu sườn dưới, đốt thắt lưng L1–L3', 'Mảng gân ở giữa vòm', 'Cơ chính khi hít vào: vòm hạ xuống, phổi nở ra. Lúc nâng tạ nặng, nó cùng thành bụng tạo áp lực giữ vững cột sống.'),
+	m('san-chau', 'Cơ sàn chậu (nâng hậu môn)', 'Pelvic floor (levator ani)', 'Musculus levator ani', null, 'Mặt sau xương mu, gai ngồi', 'Xương cụt', 'Nâng đỡ bàng quang, ruột, tử cung và giúp nín tiểu. Tập bằng bài Kegel: siết như nhịn tiểu rồi thả.'),
 	m('nhai', 'Nhóm cơ nhai', 'Chewing muscles', 'Musculi masticatorii', null, 'Cung gò má, hố thái dương', 'Xương hàm dưới', 'Đóng hàm, nghiền thức ăn.'),
 	m('mat', 'Nhóm cơ biểu cảm', 'Facial muscles', 'Musculi faciei', null, 'Xương mặt', 'Da mặt', 'Tạo nét mặt: nhắm mắt, cười, nhíu mày.'),
 	m('ban-tay', 'Cơ nội tại bàn tay', 'Intrinsic hand muscles', 'Musculi manus', null, 'Xương cổ tay và xương bàn', 'Các đốt ngón tay', 'Cử động tinh của ngón, đối ngón cái.'),
-	m('ban-chan', 'Cơ nội tại bàn chân', 'Intrinsic foot muscles', 'Musculi pedis', null, 'Xương gót, xương bàn chân', 'Các đốt ngón chân', 'Giữ vòm bàn chân, ổn định khi đứng.')
+	m('ban-chan', 'Cơ nội tại bàn chân', 'Intrinsic foot muscles', 'Musculi pedis', null, 'Xương gót, xương bàn chân', 'Các đốt ngón chân', 'Giữ vòm bàn chân, ổn định khi đứng.'),
+	tie('day-chang-goi', 'Dây chằng gối', 'Knee ligaments', 'Ligamenta genus', 'Xương đùi', 'Xương chày, xương mác', 'Bốn dải giữ xương đùi và xương chày không trượt khỏi nhau. Hay bị thương khi vặn gối, đổi hướng hoặc tiếp đất lệch.'),
+	tie('sun-chem', 'Sụn chêm gối', 'Menisci', 'Menisci', 'Mâm chày', 'Mâm chày', 'Hai miếng sụn hình chữ C lót giữa xương đùi và xương chày, chia đều lực và giảm chấn cho gối.'),
+	tie('gan-got', 'Gân gót (gân Achilles)', 'Achilles tendon', 'Tendo calcaneus', 'Cơ bụng chân và cơ dép', 'Mặt sau xương gót', 'Truyền lực của bắp chân xuống gót khi đi, chạy, nhảy. Khoẻ dần khi tập nhón gót chậm và nặng.'),
+	tie('day-chang-vai', 'Sụn viền và dây chằng vai', 'Shoulder labrum and ligaments', 'Labrum glenoidale et ligamenta', 'Xương bả vai', 'Bờ ổ chảo, xương đòn, mỏm cùng', 'Ổ chảo rất nông, vai giữ được nhờ vòng sụn viền và các dây chằng quanh nó, cùng chóp xoay.')
 ];
 export const MUSCLE = new Map(MUSCLES.map((x) => [x.id, x]));
 
@@ -106,7 +118,7 @@ export function nameOf(sid: number): { vi: string; en: string } {
 /** `heads`: mức của từng đầu cơ, chỉ có khi bài này ăn vào các đầu không đều */
 export type Load = { muscle: Muscle; level: number; heads?: { head: Head; level: number }[] };
 /** Cơ chỉ tính là tham gia khi khớp nó điều khiển thật sự chuyển động (chóp xoay, đầu delta, cơ nhỏ). */
-const CONDITIONAL = new Set(['nguc-be', 'rang-truoc', 'delta-truoc', 'delta-giua', 'delta-sau', 'tren-gai', 'duoi-gai', 'tron-be', 'duoi-vai', 'qua-canh-tay', 'canh-tay-quay', 'sap-ngua', 'nang-vai', 'nhieu-chan', 'vuong-that-lung', 'ngang-bung', 'bac-thang', 'xoay-hong', 'cang-mac-dui', 'may', 'chay-sau', 'mac']);
+const CONDITIONAL = new Set(['nguc-be', 'rang-truoc', 'delta-truoc', 'delta-giua', 'delta-sau', 'tren-gai', 'duoi-gai', 'tron-be', 'duoi-vai', 'qua-canh-tay', 'canh-tay-quay', 'sap-ngua', 'nang-vai', 'nhieu-chan', 'vuong-that-lung', 'ngang-bung', 'bac-thang', 'gap-co-sau', 'duoi-cham', 'xoay-hong', 'cang-mac-dui', 'may', 'chay-sau', 'mac']);
 const TRUNK = ['song-gap', 'song-duoi', 'song-nghieng', 'song-xoay'];
 const DELT = { ant: 'delta-truoc', mid: 'delta-giua', post: 'delta-sau' };
 

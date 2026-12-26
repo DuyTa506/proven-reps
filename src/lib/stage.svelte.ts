@@ -14,7 +14,11 @@ export type Scene =
 export const stage = $state({
 	scene: { kind: 'map', focus: null } as Scene,
 	picked: -1,
-	layers: { outer: true, deep: true, bone: true },
+	/** Phần cần đưa máy quay tới, khi chọn bằng tên chứ không bấm trên hình */
+	aim: -1,
+	layers: { outer: true, deep: true, joint: true, bone: true },
+	/** Giấu mọi cơ khác, chỉ để lại phần đang chọn và xương */
+	alone: false,
 	playing: true,
 	speed: 1,
 	effort: 0,
@@ -24,5 +28,6 @@ export const stage = $state({
 });
 export function show(scene: Scene) {
 	stage.scene = scene;
-	stage.picked = -1;
+	stage.picked = stage.aim = -1;
+	if (scene.kind !== 'map' || !scene.focus) stage.alone = false;
 }

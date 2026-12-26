@@ -37,7 +37,7 @@
 		const l = loadList.find((x) => x.muscle === picked?.muscle);
 		if (!picked || scene.kind === 'map') return '';
 		if (scene.kind === 'groups' && scene.rest) return !l ? 'Đã nghỉ đủ, tập được' : l.level > 0.5 ? 'Mới tập, nên nghỉ thêm' : 'Sắp hồi phục';
-		if (!l) return 'Không phải cơ chính hay phụ của động tác này';
+		if (!l) return 'Không phải cơ chính hay phụ';
 		if (scene.kind === 'motion' && scene.stretch) return l.level > 0.6 ? 'Đang được giãn' : 'Giãn nhẹ kèm theo';
 		return l.level > 0.6 ? 'Cơ chính của động tác này' : 'Cơ phụ, hỗ trợ động tác';
 	});
@@ -64,6 +64,7 @@
 	// Màn nhỏ: hình phải nằm lọt giữa hàng nút trên và cụm nút dưới. Luôn chừa sẵn chỗ cho dòng chữ hiện lúc dừng.
 	$effect(() => { if (viewer) viewer.inset = narrow && motion && barH ? [48, untrack(() => barH + (stage.playing && steps.length ? 30 : 0)) + 2] : null; });
 	$effect(() => { viewer?.setLayers({ ...stage.layers }); });
+	$effect(() => { if (viewer) viewer.only = stage.alone; });
 	$effect(() => { if (viewer) { viewer.playing = stage.playing; viewer.speed = stage.speed; } });
 	$effect(() => { viewer?.setActivation(scene.kind === 'map' ? new Map((scene.focus ? partsOf(scene.focus) : []).map((p) => [p, 1])) : activation(scene.loads.map((l) => scene.kind === 'pose' ? { ...l, heads: undefined, level: l.level * scene.effort } : l)), scene.kind === 'motion' && scene.stretch); });
 	const motionKey = $derived(scene.kind === 'motion' ? scene.exercise.id : '');
@@ -81,6 +82,7 @@
 	});
 	const focus = $derived(scene.kind === 'map' ? scene.focus : null);
 	$effect(() => { if (viewer && focus) viewer.focus(partsOf(focus)); });
+	$effect(() => { if (viewer && status === 'ready' && stage.aim >= 0) viewer.focus([stage.aim]); });
 	$effect(() => {
 		const m = stage.picked >= 0 ? muscleOf(stage.picked) : null;
 		viewer?.select(focus ? partsOf(focus) : m ? PARTS.get(m.id)! : stage.picked >= 0 ? [stage.picked] : []);
@@ -103,8 +105,10 @@
 		const { clientX: x, clientY: y } = e;
 		requestAnimationFrame(() => { queued = false; const r = host.getBoundingClientRect(); hover = { sid: viewer!.pick(x, y), x: x - r.left, y: y - r.top }; });
 	};
-	const layers = [['outer', 'Cơ nông'], ['deep', 'Cơ sâu'], ['bone', 'Xương']] as const;
+	const layers = [['outer', 'Cơ nông'], ['deep', 'Cơ sâu'], ['joint', 'Dây chằng'], ['bone', 'Xương']] as const;
 </script>
+
+{#snippet lone()}<button class="lone" aria-pressed={stage.alone} onclick={() => (stage.alone = !stage.alone)}>Tách riêng</button>{/snippet}
 
 <section class="stage" aria-label="Mô hình 3D cơ xương">
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -125,20 +129,22 @@
 		{#if motion}{#each angles as a (a.vi)}<button onclick={() => viewer?.look(a.yaw, a.top)}>{a.vi}</button>{/each}
 		{:else}<button onclick={() => viewer?.turn(90)}>Xoay 90°</button>{/if}
 		<button class="z" onclick={() => viewer?.fit()}>Toàn thân</button>
+		{#if focus}{@render lone()}{/if}
 	</div>
 
 	{#if picked}
 		<div class="picked" aria-live="polite">
 			<div><strong>{picked.vi}</strong><span lang="en">{picked.en}</span>{#if role}<span>{role}</span>{/if}</div>
 			{#if picked.muscle}<a href={resolve('/co/[id]', { id: picked.muscle.id })}>Xem cơ này</a>{/if}
-			<button onclick={() => (stage.picked = -1)} aria-label="Bỏ chọn">×</button>
+			{@render lone()}
+			<button class="x" onclick={() => { stage.picked = -1; stage.alone = false; }} aria-label="Bỏ chọn">×</button>
 		</div>
 	{/if}
 
 	<div class={["bar", { film: !!motion }]} bind:clientHeight={barH}>
 		{#if motion}
 			{#if steps.length}
-				{#if !stage.playing}<p class={["doing", { brief: !doing }]}>{doing || steps[step]?.vi}</p>{/if}
+				{#if !stage.playing}<p class={["doing", { brief: !doing }]}><span>{doing || steps[step]?.vi}</span></p>{/if}
 				<div class="steps" role="group" aria-label="Dừng ở từng bước">{#each steps as s, i (s.vi)}<button aria-pressed={i === step} aria-label="{i + 1}. {s.vi}" onclick={() => go(s.at)}><b>{i + 1}</b>{#if !s.vi.startsWith('Nhịp')}<span>{s.vi}</span>{/if}</button>{/each}</div>
 			{/if}
 			<div class="play">
@@ -169,17 +175,20 @@
 	.tip { position: absolute; translate: 14px -130%; background: var(--ink); color: var(--paper); padding: .2rem .55rem; font-weight: 600; white-space: nowrap; pointer-events: none; }
 	.tip span { display: block; font-weight: 400; font-size: .9rem; }
 	.views { position: absolute; top: .9rem; right: .9rem; display: flex; gap: .35rem; }
-	.picked { position: absolute; top: .9rem; left: .9rem; max-width: min(24rem, calc(100% - 1.8rem)); display: flex; align-items: center; gap: .9rem; background: var(--paper); border: 2px solid var(--ink); padding: .55rem .5rem .55rem .85rem; }
+	/* opacity dưới 1: Chrome bỏ vẽ phần hình nằm sau khối đục, nhưng có lúc tính ngược chiều dọc nên mất nhầm chỗ khác */
+	.picked { opacity: .999; position: absolute; top: .9rem; left: .9rem; max-width: min(24rem, calc(100% - 1.8rem)); display: flex; align-items: center; gap: .9rem; background: var(--paper); border: 2px solid var(--ink); padding: .55rem .5rem .55rem .85rem; }
 	.picked span { display: block; font-size: .92rem; }
 	.picked a { white-space: nowrap; font-weight: 600; }
-	.picked button { border: 0; font-size: 1.3rem; padding: 0 .5rem; background: none; color: var(--ink); }
+	.lone[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+	.picked .x { border: 0; font-size: 1.3rem; padding: 0 .5rem; background: none; color: var(--ink); }
 	.bar { position: absolute; left: .9rem; right: .9rem; bottom: .8rem; display: grid; gap: .55rem; pointer-events: none; }
 	.bar > * { pointer-events: auto; }
 	.steps { display: flex; gap: .35rem; max-width: 34rem; }
 	.steps button { flex: 1; min-width: 0; min-height: 2.75rem; padding: .2rem .3rem; display: flex; flex-wrap: wrap; gap: 0 .4rem; align-items: center; justify-content: center; line-height: 1.15; }
 	.steps b { font: 400 1.15rem/1 var(--slab); }
 	.steps button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
-	.doing { width: fit-content; background: var(--paper); padding: .25rem .6rem; font-weight: 600; }
+	.doing { font-weight: 600; pointer-events: none; }
+	.doing span { display: inline-block; max-width: 100%; background: var(--paper); padding: .25rem .6rem; }
 	.brief { display: none; }
 	.play { display: flex; gap: .6rem; align-items: center; max-width: 34rem; }
 	.play input { flex: 1; min-width: 0; }
@@ -197,8 +206,12 @@
 		.views.film { flex-direction: row; left: .6rem; }
 		.film .z { display: none; }
 		.views.film button { flex: 1; padding-inline: .2rem; }
-		.film ~ .picked { top: auto; bottom: 7.6rem; z-index: 1; right: .6rem; max-width: none; flex-wrap: nowrap; padding: .2rem .3rem .2rem .6rem; line-height: 1.25; }
-		.film ~ .picked > div { flex: 1; min-width: 0; }
+		.film ~ .picked { top: auto; bottom: 7.6rem; z-index: 1; right: .6rem; max-width: none; flex-wrap: wrap; gap: .1rem .5rem; padding: .3rem .3rem .4rem .6rem; line-height: 1.25; }
+		/* Hai hàng: tên và nút ở trên, vai trò và đường dẫn ở dưới */
+		.film ~ .picked > div { display: contents; }
+		.film ~ .picked strong { flex: 1; min-width: 0; }
+		.film ~ .picked span { order: 1; flex: 1 1 55%; min-width: 0; font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.film ~ .picked a { order: 2; padding-right: .5rem; }
 		.film ~ .picked [lang='en'] { display: none; }
 		.bar { gap: .35rem; bottom: .3rem; left: .6rem; right: .6rem; }
 		/* Một hàng: Chạy, các mốc, tốc độ. Thanh trượt nằm riêng hàng dưới. */
@@ -209,12 +222,16 @@
 		.film .play button:last-child { order: 3; min-width: 3rem; }
 		.film .play input { order: 4; flex: 1 0 100%; height: 1.5rem; }
 		.film .play > * { pointer-events: auto; }
+		.layers { gap: .2rem .6rem; font-size: .92rem; padding: 0 .3rem; margin-left: -.3rem; }
+		.layers label { gap: .25rem; white-space: nowrap; }
 		.film .layers { order: 5; }
-		.film .doing { order: 0; max-width: 100%; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.film .doing { order: 0; flex: 1 0 100%; min-width: 0; }
+		.film .doing span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
 		.steps span, .steps + .play ~ .layers .key { display: none; }
 		.steps button { min-height: 2.5rem; }
 		.brief { display: block; }
-		.doing { padding: .1rem .5rem; font-size: .95rem; line-height: 1.3; }
+		.doing { font-size: .95rem; line-height: 1.3; }
+		.doing span { padding: .1rem .5rem; }
 		.picked { top: .6rem; left: .6rem; max-width: calc(100% - 7.5rem); flex-wrap: wrap; gap: .2rem .8rem; }
 	}
 </style>

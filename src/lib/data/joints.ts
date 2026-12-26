@@ -43,9 +43,9 @@ export const JOINT_LIST: Joint[] = [
 		a('song-xoay', 'Xoay thân', 'Trunk rotation', [0, 45], 20, { elev: 50, plane: 0, elbow: 80 }, { elev: 50, plane: 0, elbow: 80, twist: 40, ntwist: 10 }, ['cheo-ngoai', 'cheo-trong'], ['nhieu-chan', 'ngang-bung'])
 	] },
 	{ id: 'co', vi: 'Cổ', en: 'Neck', kind: 'Bảy đốt sống cổ', actions: [
-		a('co-gap', 'Cúi đầu', 'Neck flexion', [0, 50], 60, {}, { nflex: 48 }, ['uc-don-chum'], ['bac-thang']),
-		a('co-ngua', 'Ngửa đầu', 'Neck extension', [0, 50], 140, {}, { nflex: -46 }, ['goi', 'thang-tren'], ['dung-song', 'nang-vai']),
-		a('co-xoay', 'Quay đầu', 'Neck rotation', [0, 70], 25, {}, { ntwist: 66 }, ['uc-don-chum', 'goi'], ['bac-thang'])
+		a('co-gap', 'Cúi đầu', 'Neck flexion', [0, 50], 60, {}, { nflex: 48 }, ['uc-don-chum'], ['gap-co-sau', 'bac-thang']),
+		a('co-ngua', 'Ngửa đầu', 'Neck extension', [0, 50], 140, {}, { nflex: -46 }, ['goi', 'thang-tren'], ['dung-song', 'nang-vai', 'duoi-cham']),
+		a('co-xoay', 'Quay đầu', 'Neck rotation', [0, 70], 25, {}, { ntwist: 66 }, ['uc-don-chum', 'goi'], ['duoi-cham', 'bac-thang'])
 	] },
 	{ id: 'hong', vi: 'Hông', en: 'Hip', kind: 'Khớp chỏm cầu, chịu lực lớn nhất', actions: [
 		a('hong-gap', 'Nâng đùi', 'Hip flexion', [0, 120], 58, {}, { l: { hip: 116, knee: 100, flat: 0 } }, ['that-lung-chau'], ['thang-dui', 'may', 'cang-mac-dui', 'khep']),

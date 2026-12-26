@@ -2,8 +2,8 @@ import { FLESH, type Belly } from './own/flesh.ts';
 import { BONES } from './own/skeleton.ts';
 import { JOINT_INDEX } from './rig.ts';
 
-/** Một phần bấm được trên hình. id là mã cơ hoặc mã xương; l lớp (0 xương, 1 sâu, 2 nông); c tâm, r bán kính, j khớp chính */
-export type Structure = { id: string; vi: string; en: string; l: 0 | 1 | 2; s: 'L' | 'R' | 'M'; c: [number, number, number]; r: number; j: number; def?: Belly };
+/** Một phần bấm được trên hình. id là mã cơ hoặc mã xương; l lớp (0 xương, 1 cơ sâu, 2 cơ nông, 3 dây chằng và sụn); c tâm, r bán kính, j khớp chính */
+export type Structure = { id: string; vi: string; en: string; l: 0 | 1 | 2 | 3; s: 'L' | 'R' | 'M'; c: [number, number, number]; r: number; j: number; def?: Belly };
 
 const muscle = (def: Belly, s: 'L' | 'R'): Structure => {
 	const p = def.rows.flatMap((r) => r.split(',').map((x) => x.trim().split(' '))), sx = s === 'L' ? 1 : -1, v = p.map((x) => [+x[1] * sx, +x[2], +x[3]]);

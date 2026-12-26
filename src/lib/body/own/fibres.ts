@@ -44,7 +44,7 @@ export class Fibres {
 			const a = at(0, mid), c = at(R - 1, mid), e = at(R >> 1, mid + 1), f = at(R >> 1, mid - 1), u = [0, 1, 2].map((k) => D[c + k] - D[a + k]), s = [0, 1, 2].map((k) => D[e + k] - D[f + k]);
 			const o = b.out, flip = (u[1] * s[2] - u[2] * s[1]) * o[1] + (u[2] * s[0] - u[0] * s[2]) * o[2] + (u[0] * s[1] - u[1] * s[0]) * o[3] < 0 ? -1 : 1, width = Math.hypot(...u);
 			for (let i = 0; i < ALONG; i++) {
-				const g = i / (ALONG - 1), ten = Math.max(t0 > 0 ? 1 - smooth(t0 * 0.6, t0 + 0.08, g) : 0, t1 > 0 ? 1 - smooth(t1 * 0.6, t1 + 0.08, 1 - g) : 0);
+				const g = i / (ALONG - 1), ten = Math.max(t0 > 0 ? 1 - smooth(t0 * 0.6, t0 + 0.08, g) : 0, t1 > 0 ? 1 - smooth(t1 * 0.6, t1 + 0.08, 1 - g) : 0) * (b.def.l === 3 ? 0.5 : 1);
 				for (let q = 0; q < M; q++) {
 					const th = (q / M) * Math.PI * 2, v = -Math.cos(th), top = Math.sin(th) >= -1e-6, pw = solo ? 2 : 2.8, k = Math.abs(v) ** pw, edge = Math.sqrt(Math.max(0, 1 - k)), slope = -pw * Math.abs(v) ** (pw - 1) * Math.sign(v);
 					A.push(b.row, 0.5 + v / 2, i, R); B.push((top ? 1 : -1) * (solo ? 1 : top ? 1.45 : 0.3), edge, slope, flip);

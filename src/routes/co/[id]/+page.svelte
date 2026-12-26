@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { EXERCISES } from '#lib/data/exercises.ts';
 	import { actionsOf } from '#lib/data/joints.ts';
@@ -14,7 +15,8 @@
 	const top = $derived([...all.filter((e) => e.c === 'strength' && e.l === 'beginner'), ...all].filter((e, i, a) => a.indexOf(e) === i).slice(0, 6));
 	const heads = $derived(headsOf(data.id)), family = $derived(familyOf(data.id));
 	let open = $state<string | null>(null);
-	$effect(() => { void data.id; open = null; });
+	// Tới từ ô tìm kiếm thì mở sẵn đúng phần, ví dụ /co/day-chang-goi#acl
+	$effect(() => { const h = page.url.hash.slice(1); open = headsOf(data.id).some((x) => x.id === h) ? h : null; });
 	$effect(() => show({ kind: 'map', focus: open ?? data.id }));
 </script>
 
@@ -30,7 +32,7 @@
 	<p class="act">{m.act}</p>
 	<dl><dt>Bám từ</dt><dd>{m.o}</dd><dt>Bám tới</dt><dd>{m.i}</dd></dl>
 	{#if heads.length}
-		<section><h2>{heads.length} phần của cơ này</h2>
+		<section><h2>{heads.length} phần{m.tie ? '' : ' của cơ này'}</h2>
 			<p class="note">Bấm tên để tô riêng phần đó trên hình.</p>
 			<ul class="heads">
 				{#each heads as h (h.id)}

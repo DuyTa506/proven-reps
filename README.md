@@ -6,7 +6,7 @@ App tập luyện, ăn uống và ngủ nghỉ miễn phí cho người Việt. 
 
 ![Hình 3D](docs/img/hinh-3d.png)
 
-- **Hình 3D cơ và xương** tự dựng, bấm được từng cơ, tô cơ đang làm việc theo động tác. Tên tiếng Việt và tiếng Anh.
+- **Hình 3D cơ, xương, dây chằng và sụn khớp** tự dựng, bấm được từng phần hoặc tìm theo tên, tách riêng một phần ra xem, tô cơ đang làm việc theo động tác. Tên tiếng Việt và tiếng Anh.
 - **944 bài tập**, hình 3D dừng được ở từng bước và xem từ bốn góc, lịch tuần lập từ 10 câu hỏi, gợi ý mức tạ buổi sau.
 - **Buổi tập từng hiệp**: ghi kg và số lần, đếm giờ nghỉ, tự sang bài tiếp, tổng kết.
 - **Tiến bộ**: cơ đang hồi phục, kỷ lục, mức tạ tối đa ước tính, so tuần.
