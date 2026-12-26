@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { GROUPS, GROUPS_EN, GROUP_IDS, MUSCLES } from '#lib/data/muscles.ts';
+	import { headsOf, shortName } from '#lib/data/heads.ts';
 	import { fold } from '#lib/data/exercises.ts';
 	import { show } from '#lib/stage.svelte.ts';
 	import { onMount } from 'svelte';
@@ -15,7 +16,7 @@
 		if (!draft.profile && !draft.history.length) goto(resolve('/bat-dau'), { replaceState: true });
 	});
 	let q = $state('');
-	const hits = $derived(MUSCLES.filter((m) => fold(`${m.vi} ${m.en} ${m.la} ${m.group ? `${GROUPS[m.group]} ${GROUPS_EN[m.group]}` : ''}`).includes(fold(q.trim()))));
+	const hits = $derived(MUSCLES.filter((m) => fold(`${m.vi} ${m.en} ${m.la} ${headsOf(m.id).map((h) => `${h.vi} ${h.en}`).join(' ')} ${m.group ? `${GROUPS[m.group]} ${GROUPS_EN[m.group]}` : ''}`).includes(fold(q.trim()))));
 	const sections = $derived([...GROUP_IDS.map((g) => ({ title: GROUPS[g] as string, en: GROUPS_EN[g], items: hits.filter((m) => m.group === g) })), { title: 'Nhóm khác', en: 'Other', items: hits.filter((m) => !m.group) }].filter((s) => s.items.length));
 </script>
 
@@ -28,7 +29,7 @@
 	{#each sections as s (s.title)}
 		<section>
 			<h2>{s.title}<small lang="en">{s.en}</small></h2>
-			<ul>{#each s.items as m (m.id)}<li><a href={resolve('/co/[id]', { id: m.id })}>{m.vi}<span lang="en">{m.en}</span></a></li>{/each}</ul>
+			<ul>{#each s.items as m (m.id)}<li><a href={resolve('/co/[id]', { id: m.id })}>{m.vi}<span lang="en">{m.en}</span></a>{#if headsOf(m.id).some((h) => h.act)}<span class="sub">{headsOf(m.id).map(shortName).join(', ')}</span>{/if}</li>{/each}</ul>
 		</section>
 	{:else}
 		<p>Không có cơ nào khớp “{q}”. Thử tên nhóm như “đùi” hoặc tên tiếng Anh như “chest”.</p>

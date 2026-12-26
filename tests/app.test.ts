@@ -3,7 +3,8 @@ import { applyPose, buildBones, fullPose, JOINTS, palm } from '../src/lib/body/r
 import { duration, MOTIONS, sample } from '../src/lib/body/motions.ts';
 import { BY_ID, EXERCISES, search } from '../src/lib/data/exercises.ts';
 import { ACTIONS } from '../src/lib/data/joints.ts';
-import { activation, GROUP_IDS, loads, MUSCLE, MUSCLES, PARTS } from '../src/lib/data/muscles.ts';
+import { activation, GROUP_IDS, levelOf, loads, MUSCLE, MUSCLES, PARTS } from '../src/lib/data/muscles.ts';
+import { FAMILIES, HEADS, headShare } from '../src/lib/data/heads.ts';
 import { jointMoves, weeklySets } from '../src/lib/data/analysis.ts';
 import { suggest, swap, type Options } from '../src/lib/data/plan.ts';
 
@@ -79,4 +80,36 @@ describe('lập buổi tập', () => {
 	});
 	it('không có dụng cụ phù hợp thì trả về rỗng', () => expect(suggest({ ...o, equip: ['foam roll'] }, 'a').items).toHaveLength(0));
 	it('đổi bài giữ nguyên nhóm cơ', () => { const [f] = suggest(o, 'b').items; const n = swap(f.id, o, [f.id], 'c')!; expect(n.id).not.toBe(f.id); expect(n.p[0]).toBe(BY_ID.get(f.id)!.p[0]); });
+});
+
+describe('đầu cơ', () => {
+	const share = (m: string, muscle: string) => { const x = MOTIONS[m]; return headShare(muscle, x, jointMoves(x)); };
+	it('mỗi mảnh trên hình thuộc đúng một đầu, mã không trùng', () => {
+		expect(new Set(HEADS.map((h) => h.id)).size).toBe(HEADS.length);
+		const parts = HEADS.flatMap((h) => h.parts);
+		expect(new Set(parts).size).toBe(parts.length);
+		for (const h of HEADS) { expect(h.parts.length % 2, h.id).toBe(0); expect(PARTS.has(h.muscle), h.id).toBe(true); expect(PARTS.has(h.id), h.id).toBe(false); }
+		for (const f of FAMILIES) for (const id of f.members) expect(PARTS.has(id), id).toBe(true);
+	});
+	it('mẫu động tác cho ra đúng đầu theo nghiên cứu', () => {
+		expect(share('triceps_overhead', 'tam-dau')!['tam-dau-dai']).toBe(1);
+		expect(share('bench_press', 'tam-dau')!['tam-dau-dai']).toBeLessThan(share('bench_press', 'tam-dau')!['tam-dau-ngoai']);
+		expect(share('incline_press', 'nguc-lon')!['nguc-tren']).toBe(1);
+		expect(share('bench_press', 'nguc-lon')!['nguc-giua']).toBe(1);
+		expect(share('dip', 'nguc-lon')!['nguc-duoi']).toBe(1);
+		expect(share('leg_curl', 'nhi-dau-dui')!['nhi-dau-dui-ngan']).toBe(1);
+		expect(share('rdl', 'nhi-dau-dui')!['nhi-dau-dui-ngan']).toBeLessThan(0.3);
+		expect(share('hip_abduction', 'mong-lon')!['mong-lon-tren']).toBe(1);
+	});
+	it('squat không tính cơ thẳng đùi là chính, nhón gót ngồi thì cơ dép làm chính', () => {
+		const of = (g: Parameters<typeof loads>[0], m: string, id: string) => levelOf(loads(g, [], MOTIONS[m]), id);
+		expect(of(['quadriceps'], 'squat', 'thang-dui')).toBeLessThan(0.5);
+		expect(of(['quadriceps'], 'leg_extension', 'thang-dui')).toBe(1);
+		expect(of(['calves'], 'calf_raise_seated', 'bung-chan')).toBeLessThan(of(['calves'], 'calf_raise_seated', 'dep'));
+		expect(of(['calves'], 'calf_raise', 'bung-chan')).toBe(1);
+		expect(of(['shoulders'], 'external_rotation', 'duoi-gai')).toBe(1);
+		expect(of(['forearms'], 'wrist_curl', 'gap-co-tay')).toBeGreaterThan(of(['forearms'], 'wrist_curl', 'duoi-co-tay'));
+		expect(of(['abdominals'], 'side_bend', 'cheo-ngoai')).toBe(1);
+		expect(of(['abdominals'], 'crunch', 'cheo-ngoai')).toBe(0.5);
+	});
 });

@@ -1,5 +1,6 @@
 import type { Motion } from '#lib/body/motions.ts';
 import { jointMoves } from './analysis.ts';
+import { headShare, headsOf, HEAD as HEADS_BY_ID, type Head } from './heads.ts';
 import { STRUCTURES } from '#lib/body/structures.ts';
 
 /** Nhóm cơ theo free-exercise-db */
@@ -91,6 +92,8 @@ export const MUSCLE = new Map(MUSCLES.map((x) => [x.id, x]));
 const owner: (Muscle | null)[] = STRUCTURES.map((s) => (s.def ? (MUSCLE.get(s.id) ?? null) : null));
 /** Mã các mesh thuộc một cơ */
 export const PARTS = new Map(MUSCLES.map((x) => [x.id, owner.flatMap((o, i) => (o === x ? [i] : []))]));
+/** Mesh của một cơ hoặc một đầu cơ */
+export const partsOf = (id: string) => PARTS.get(id) ?? HEADS_BY_ID.get(id)?.parts ?? [];
 export const muscleOf = (sid: number) => owner[sid] ?? null;
 export const musclesIn = (g: Group) => MUSCLES.filter((x) => x.group === g);
 
@@ -100,10 +103,26 @@ export function nameOf(sid: number): { vi: string; en: string } {
 	return s.s === 'M' ? { vi, en } : { vi: `${vi} ${s.s === 'L' ? 'trái' : 'phải'}`, en: `${s.s === 'L' ? 'Left' : 'Right'} ${en[0].toLowerCase()}${en.slice(1)}` };
 }
 
-export type Load = { muscle: Muscle; level: number };
+/** `heads`: mức của từng đầu cơ, chỉ có khi bài này ăn vào các đầu không đều */
+export type Load = { muscle: Muscle; level: number; heads?: { head: Head; level: number }[] };
 /** Cơ chỉ tính là tham gia khi khớp nó điều khiển thật sự chuyển động (chóp xoay, đầu delta, cơ nhỏ). */
 const CONDITIONAL = new Set(['nguc-be', 'rang-truoc', 'delta-truoc', 'delta-giua', 'delta-sau', 'tren-gai', 'duoi-gai', 'tron-be', 'duoi-vai', 'qua-canh-tay', 'canh-tay-quay', 'sap-ngua', 'nang-vai', 'nhieu-chan', 'vuong-that-lung', 'ngang-bung', 'bac-thang', 'xoay-hong', 'cang-mac-dui', 'may', 'chay-sau', 'mac']);
-const HEAD = { ant: 'delta-truoc', mid: 'delta-giua', post: 'delta-sau' };
+const TRUNK = ['song-gap', 'song-duoi', 'song-nghieng', 'song-xoay'];
+const DELT = { ant: 'delta-truoc', mid: 'delta-giua', post: 'delta-sau' };
+
+/** Cặp đối nhau trong cùng một nhóm: gập và duỗi cổ tay, cúi và ngửa đầu */
+const AGAINST: Record<string, string> = { 'gap-co-tay': 'duoi-co-tay', 'duoi-co-tay': 'gap-co-tay', 'uc-don-chum': 'goi', goi: 'uc-don-chum' };
+/** Cùng nhóm nhưng tư thế làm một cơ yếu đi. Nguồn: squat không làm to cơ thẳng đùi (Kubo 2019), nhón gót khi ngồi không làm to bụng chân (Kinoshita 2023). */
+function bias(id: string, prime: Set<string>, assist: Set<string>, motion?: Motion): number {
+	if (!motion || motion.stretch) return 1;
+	if (id === 'thang-dui') return prime.has('thang-dui') && prime.has('mong-lon') ? 0.45 : 1;
+	if (id === 'bung-chan') return Math.min(motion.frames[0].p.L.knee, motion.frames[0].p.R.knee) > 60 ? 0.3 : 1;
+	if (id === 'cheo-ngoai' || id === 'cheo-trong') return prime.has(id) ? 1 : 0.5;
+	const vs = AGAINST[id];
+	if (vs) return prime.has(vs) && !prime.has(id) ? 0.4 : 1;
+	if (id === 'thang-bung') return prime.has('cheo-ngoai') && !prime.has(id) ? 0.5 : 1;
+	return 1;
+}
 
 /**
  * Mức tham gia của từng cơ. free-exercise-db chỉ cho biết nhóm chính và nhóm phụ, nên đối chiếu thêm với
@@ -112,20 +131,37 @@ const HEAD = { ant: 'delta-truoc', mid: 'delta-giua', post: 'delta-sau' };
 export function loads(primary: readonly Group[], secondary: readonly Group[], motion?: Motion): Load[] {
 	const moves = motion && !motion.stretch ? jointMoves(motion) : [];
 	const prime = new Set(moves.flatMap((m) => m.action.prime)), assist = new Set(moves.flatMap((m) => m.action.assist));
+	/** Bài xoay cánh tay: chóp xoay làm chính, delta chỉ phụ */
+	const cuff = moves[0]?.action.id.startsWith('vai-xoay');
 	const inGroup = (g: Group, main: boolean): Load[] => {
 		const out: Load[] = [];
 		for (const x of musclesIn(g)) {
-			const head = g === 'shoulders' && motion?.delts ? HEAD[motion.delts] : null;
+			const head = g === 'shoulders' && motion?.delts && !cuff ? DELT[motion.delts] : null;
 			let level = main ? 1 : 0.42;
-			if (CONDITIONAL.has(x.id) && x.id !== head) {
+			// Giữ thân tĩnh như plank: cơ ngang bụng làm đai dù không khớp nào đi
+			if (x.id === 'ngang-bung' && motion && !motion.stretch && !TRUNK.some((t) => moves.some((v) => v.action.id === t))) level *= 0.5;
+			else if (CONDITIONAL.has(x.id) && x.id !== head) {
 				if (!prime.has(x.id) && !assist.has(x.id)) continue;
-				if (!prime.has(x.id) || head || g === 'chest') level = main ? 0.42 : 0.28;
+				if (!prime.has(x.id) || head || g === 'chest' || (cuff && x.id.startsWith('delta'))) level = main ? 0.42 : 0.28;
 			}
-			out.push({ muscle: x, level });
+			level *= bias(x.id, prime, assist, motion);
+			const share = level && moves.length ? headShare(x.id, motion!, moves) : null;
+			out.push({ muscle: x, level, ...(share ? { heads: headsOf(x.id).map((head) => ({ head, level: level * (share[head.id] ?? 1) })).sort((a, b) => b.level - a.level) } : {}) });
 		}
 		// Không khớp nào nói lên điều gì (giữ tĩnh, giãn cơ): dùng các cơ lớn của nhóm
 		return out.length ? out : musclesIn(g).filter((x) => g !== 'shoulders' || x.id.startsWith('delta')).map((muscle) => ({ muscle, level: main ? 1 : 0.42 }));
 	};
 	return [...primary.flatMap((g) => inGroup(g, true)), ...secondary.filter((g) => !primary.includes(g)).flatMap((g) => inGroup(g, false))].sort((a, b) => b.level - a.level);
 }
-export const activation = (list: Load[]) => new Map(list.flatMap((l) => PARTS.get(l.muscle.id)!.map((p) => [p, l.level] as [number, number])));
+export const activation = (list: Load[]) => {
+	const out = new Map(list.flatMap((l) => PARTS.get(l.muscle.id)!.map((p) => [p, l.level] as [number, number])));
+	for (const l of list) for (const h of l.heads ?? []) for (const p of h.head.parts) out.set(p, h.level);
+	return out;
+};
+/** Các cơ và đầu cơ chọn được khi lọc bài của một nhóm */
+export const pickable = (g: Group) => musclesIn(g).flatMap((m) => [{ id: m.id, vi: m.vi, sub: false }, ...headsOf(m.id).filter((h) => h.when).map((h) => ({ id: h.id, vi: h.vi, sub: true }))]);
+/** Mức của một cơ hoặc một đầu cơ trong bài, 0 nếu không tham gia */
+export function levelOf(list: Load[], id: string): number {
+	const h = HEADS_BY_ID.get(id), l = list.find((x) => x.muscle.id === (h?.muscle ?? id));
+	return l ? (h ? (l.heads?.find((x) => x.head === h)?.level ?? l.level) : l.level) : 0;
+}

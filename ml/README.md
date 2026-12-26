@@ -10,7 +10,7 @@
 
 Đo trên đúng file đã nén. Khi model báo chắc (84% số ảnh) thì đúng 93,9%; số kcal lệch trung bình 21 kcal so với món đúng trong bảng. Chọn bản nhỏ vì tải nhanh và chạy nhẹ trên điện thoại.
 
-Yếu nhất: bánh lá, cốm làm, bánh đa cua. Hay nhầm: bún riêu với bún bò Huế, bánh tét với bánh chưng. Model không từ chối được món lạ, nó sẽ chọn món gần giống. Số dinh dưỡng là của một phần thông thường, không đo từ ảnh.
+Yếu nhất: bánh lá, lươn om chuối đậu, lạp xưởng. Hay nhầm: bún riêu với bún bò Huế, bánh tét với bánh chưng. Model không từ chối được món lạ, nó sẽ chọn món gần giống. Số dinh dưỡng là của một phần thông thường, không đo từ ảnh.
 
 ## Chạy lại
 Cần tài khoản [Modal](https://modal.com): `modal run --detach train.py`, tải `vn103/` từ volume `vnfood-embed`, rồi `python pack.py <nguồn> <đích>` và `modal run eval.py --tag vn103`.

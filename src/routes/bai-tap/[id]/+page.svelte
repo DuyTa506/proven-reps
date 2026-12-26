@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { motionOf } from '#lib/body/moves.ts';
 	import { BY_ID, EQUIP, EXERCISES, LEVEL, CATEGORY } from '#lib/data/exercises.ts';
+	import { shortName } from '#lib/data/heads.ts';
 	import { GROUPS, loads } from '#lib/data/muscles.ts';
 	import { show, stage } from '#lib/stage.svelte.ts';
 	import { jointMoves } from '#lib/data/analysis.ts';
@@ -40,7 +41,8 @@
 		<h2>{stretch ? 'Cơ được giãn' : 'Cơ hoạt động'}</h2>
 		<ul class={["loads", { stretch }]}>
 			{#each list as l (l.muscle.id)}
-				<li><a href={resolve('/co/[id]', { id: l.muscle.id })}>{l.muscle.vi}</a><span class="track"><span style:transform="scaleX({l.level * live})"></span></span><span class="role">{l.level > 0.6 ? 'Chính' : 'Phụ'}</span></li>
+				<li><a href={resolve('/co/[id]', { id: l.muscle.id })}>{l.muscle.vi}</a><span class="track"><span style:transform="scaleX({l.level * live})"></span></span><span class="role">{l.level > 0.55 ? 'Chính' : 'Phụ'}</span></li>
+				{#each l.heads ?? [] as h (h.head.id)}<li class="sub"><span>{shortName(h.head)}</span><span class="track"><span style:transform="scaleX({h.level * live})"></span></span><span class="role">{h.level >= 0.9 * l.level && h.level > 0.55 ? 'Chính' : 'Phụ'}</span></li>{/each}
 			{/each}
 		</ul>
 		<p class="note">Thanh chạy theo từng pha của động tác. Mức này suy từ vai trò của cơ và khớp chuyển động, không phải số đo điện cơ.</p>
@@ -63,11 +65,19 @@
 		{#if data.steps}<button onclick={() => (english = !english)}>{english ? 'Đọc bản tiếng Việt' : 'Đọc bản gốc tiếng Anh'}</button>{/if}
 	</section>
 
-	{#if data.images.length && !broken}
+	{#if data.open}
 		<section>
 			<h2>Ảnh chụp</h2>
-			<div class="photos">{#each data.images as src, i (src)}<img src={IMG + src} alt="{e.vi}, {i ? 'cuối' : 'đầu'} động tác" loading="lazy" onerror={() => (broken = true)} />{/each}</div>
-			<p class="note">Hình 3D diễn mẫu “{motion.vi.toLowerCase()}” dùng chung cho các bài cùng kiểu. Góc tay, thế đứng riêng của bài này xem ở ảnh và phần hướng dẫn.</p>
+			<div class="photos one"><img src={`${resolve("/")}${data.open.src}`} alt={data.open.what} loading="lazy" /></div>
+			<p class="note">{data.open.what}. Ảnh: {data.open.by}, <a href={data.open.page}>Wikimedia Commons</a>, {data.open.license}.</p>
+		</section>
+	{:else if data.images.length && !broken}
+		{@const like = data.like ? BY_ID.get(data.like) : null}
+		<section>
+			<h2>{like ? 'Ảnh bài gần giống' : 'Ảnh chụp'}</h2>
+			<div class="photos">{#each data.images as src, i (src)}<img src={IMG + src} alt="{(like ?? e).vi}, {i ? 'cuối' : 'đầu'} động tác" loading="lazy" onerror={() => (broken = true)} />{/each}</div>
+			{#if like}<p class="note">Chưa có ảnh thật của bài này. Đây là <a href={resolve('/bai-tap/[id]', { id: like.id })}>{like.vi}</a>, tư thế gần giống; làm theo hình 3D và phần hướng dẫn.</p>{/if}
+			{#if !motion.own}<p class="note">Hình 3D diễn mẫu “{motion.vi.toLowerCase()}” chung cho các bài cùng kiểu.</p>{/if}
 		</section>
 	{/if}
 	{#if similar.length}<section><h2>Bài tương tự</h2>{#each similar as x (x.id)}<ExerciseRow e={x} />{/each}</section>{/if}
@@ -82,6 +92,9 @@
 	dd { font-weight: 700; }
 	.loads { display: grid; gap: .3rem; margin-bottom: .6rem; }
 	.loads li { display: grid; grid-template-columns: minmax(0, 13rem) 1fr 3.2rem; gap: .8rem; align-items: center; }
+	.sub { font-size: .95rem; }
+	.sub > span:first-child { padding-left: 1.2rem; }
+	.sub .track { height: .45rem; }
 	.track { height: .8rem; background: var(--stock); overflow: hidden; }
 	.track span { display: block; height: 100%; background: var(--red); transform-origin: left; }
 	.stretch .track span { background: var(--ochre); }
@@ -93,5 +106,6 @@
 	ol li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; }
 	ol li::before { content: counter(s); font: 400 1.25rem/1.2 var(--slab); }
 	.photos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .6rem; background: var(--stock); }
+	.one { grid-template-columns: 1fr; max-width: 32rem; }
 	img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; display: block; }
 </style>

@@ -4,7 +4,7 @@
 	import { resolve } from '$app/paths';
 	import type { Viewer } from '#lib/body/viewer.ts';
 	import { motionOf, played } from '#lib/body/moves.ts';
-	import { activation, muscleOf, nameOf, PARTS, type Load } from '#lib/data/muscles.ts';
+	import { activation, muscleOf, nameOf, PARTS, partsOf, type Load } from '#lib/data/muscles.ts';
 	import { stage } from '#lib/stage.svelte.ts';
 
 	let { asleep = false }: { asleep?: boolean } = $props();
@@ -49,7 +49,7 @@
 	$effect(() => { if (viewer) viewer.idle = asleep; });
 	$effect(() => { viewer?.setLayers({ ...stage.layers }); });
 	$effect(() => { if (viewer) { viewer.playing = stage.playing; viewer.speed = stage.speed; } });
-	$effect(() => { viewer?.setActivation(scene.kind === 'map' ? new Map((scene.focus ? PARTS.get(scene.focus)! : []).map((p) => [p, 1])) : activation(scene.loads.map((l) => scene.kind === 'pose' ? { ...l, level: l.level * scene.effort } : l)), scene.kind === 'motion' && scene.stretch); });
+	$effect(() => { viewer?.setActivation(scene.kind === 'map' ? new Map((scene.focus ? partsOf(scene.focus) : []).map((p) => [p, 1])) : activation(scene.loads.map((l) => scene.kind === 'pose' ? { ...l, heads: undefined, level: l.level * scene.effort } : l)), scene.kind === 'motion' && scene.stretch); });
 	const motionKey = $derived(scene.kind === 'motion' ? scene.exercise.id : '');
 	$effect(() => {
 		if (!viewer) return;
@@ -64,10 +64,10 @@
 		if (poseKey !== scene.key) { poseKey = scene.key; viewer.fit(scene.cam); viewer.setPose(scene.pose, scene.anchor, scene.y); }
 	});
 	const focus = $derived(scene.kind === 'map' ? scene.focus : null);
-	$effect(() => { if (viewer && focus) viewer.focus(PARTS.get(focus) ?? []); });
+	$effect(() => { if (viewer && focus) viewer.focus(partsOf(focus)); });
 	$effect(() => {
 		const m = stage.picked >= 0 ? muscleOf(stage.picked) : null;
-		viewer?.select(focus ? PARTS.get(focus)! : m ? PARTS.get(m.id)! : stage.picked >= 0 ? [stage.picked] : []);
+		viewer?.select(focus ? partsOf(focus) : m ? PARTS.get(m.id)! : stage.picked >= 0 ? [stage.picked] : []);
 	});
 
 	// Phân biệt click với kéo xoay

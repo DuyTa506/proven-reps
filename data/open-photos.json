@@ -1,0 +1,65 @@
+{
+	"Swimming_Butterfly": {
+		"src": "photos/swimming-butterfly.jpg",
+		"what": "Bơi bướm, lúc hai tay quạt lên khỏi mặt nước",
+		"by": "Isiwal",
+		"license": "CC BY-SA 4.0",
+		"page": "https://commons.wikimedia.org/wiki/File:40._Schwimmzonen-_und_Mastersmeeting_Enns_2017_100m_Butterfly-9318.jpg"
+	},
+	"Swimming_Freestyle": {
+		"src": "photos/swimming-freestyle.jpg",
+		"what": "Bơi sải trong đường bơi",
+		"by": "Staff Sgt. Desiree N. Palacios",
+		"license": "phạm vi công cộng",
+		"page": "https://commons.wikimedia.org/wiki/File:Marc_Esposito_competes_in_the_freestyle_swimming_event_during_the_inaugural_Warrior_Games_at_the_Olympic_Training_Center_in_Colorado_Springs,_Colo.,_May_12,_2010_100512-F-QE915-191.jpg"
+	},
+	"Swimming_Breaststroke": {
+		"src": "photos/swimming-breaststroke.jpg",
+		"what": "Bơi ếch, lúc ngoi lên lấy hơi",
+		"by": "Lance Cpl. Daniel Wetzel, U.S. Marine Corps",
+		"license": "phạm vi công cộng",
+		"page": "https://commons.wikimedia.org/wiki/File:Defense.gov_News_Photo_120221-M-AR635-002_-_U.S._Marine_Corps_veteran_Derek_Lui_swims_the_breaststroke_in_the_men_s_blind_and_visually_impaired_50-meter_event_during_the_2012_Marine_Corps.jpg"
+	},
+	"Bird_Dog": {
+		"src": "photos/bird-dog.jpg",
+		"what": "Chống gối, duỗi tay và chân đối bên",
+		"by": "PTPioneer",
+		"license": "CC BY 2.0",
+		"page": "https://commons.wikimedia.org/wiki/File:Girl_doing_bird_dog_yoga_pose.jpg"
+	},
+	"Swimming_Backstroke": {
+		"src": "photos/swimming-backstroke.jpg",
+		"what": "Bơi ngửa, vừa nổi lên sau cú xuất phát",
+		"by": "Carrolquadrio",
+		"license": "CC BY-SA 4.0",
+		"page": "https://commons.wikimedia.org/wiki/File:Backstroke_swimmers_coming_up_from_the_dive.jpg"
+	},
+	"Shadow_Boxing": {
+		"src": "photos/shadow-boxing.jpg",
+		"what": "Thế thủ khi tập đấm gió",
+		"by": "Gadlee",
+		"license": "CC BY-SA 4.0",
+		"page": "https://commons.wikimedia.org/wiki/File:Photos_taken_at_Zebra_Boxing_Club_on_20th_September_2025_15.jpg"
+	},
+	"Side-Lying_Hip_Abduction": {
+		"src": "photos/side-lying-hip-abduction.jpg",
+		"what": "Nằm nghiêng nâng chân",
+		"by": "Klewis425",
+		"license": "CC BY-SA 3.0",
+		"page": "https://commons.wikimedia.org/wiki/File:Side_Leg_Raise.jpg"
+	},
+	"Hiking": {
+		"src": "photos/hiking.jpg",
+		"what": "Đi bộ đường núi có đeo ba lô",
+		"by": "Hermann",
+		"license": "CC0",
+		"page": "https://commons.wikimedia.org/wiki/File:Mountaineering_Man_Trail_Path_Mountains.jpg"
+	},
+	"Burpees": {
+		"src": "photos/burpees.jpg",
+		"what": "Ba pha của burpee: hai người chống đẩy, một người bật nhảy",
+		"by": "Marine Corps photo by Sgt. Ryan Young",
+		"license": "phạm vi công cộng",
+		"page": "https://commons.wikimedia.org/wiki/File:Airborne_Burpee.jpg"
+	}
+}
