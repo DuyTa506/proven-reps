@@ -10,6 +10,7 @@
 	import { install, watchInstall } from '#lib/install.svelte.ts';
 	import { shot } from '#lib/shot.svelte.ts';
 	import { stage } from '#lib/stage.svelte.ts';
+	import Help from '#lib/ui/Help.svelte';
 	import Stage from '#lib/ui/Stage.svelte';
 	import { draft } from '#lib/workout.svelte.ts';
 	import type { LayoutProps } from './$types';
@@ -49,6 +50,7 @@
 	<a class="brand" href={resolve('/')}>Proven Reps</a>
 	<a class="me list" href={resolve('/bai-tap')} aria-current={page.route.id?.startsWith('/bai-tap') ? 'page' : undefined}>Bài tập</a>
 	<a class="me" href={resolve('/ho-so')} aria-current={page.route.id === '/ho-so' ? 'page' : undefined}>Hồ sơ</a>
+	<Help />
 	<nav aria-label="Trang chính">
 		{#each nav as n (n.href)}<a href={n.href} class={{ wide: n.icon === ICON.list }} aria-current={n.on(page.route.id ?? '') ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={n.icon} fill-rule="evenodd" /></svg>{n.label}</a>{/each}
 		<label class="cam touch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 4h8v3h6v13H2V7h6zM12 9a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM12 11.3a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4z" /></svg>Chụp món<input type="file" accept="image/*" capture="environment" onchange={snapped} /></label>
@@ -99,4 +101,5 @@
 		.fig.quiet { position: absolute; width: 100%; visibility: hidden; pointer-events: none; }
 		main { overflow: visible; padding: 1.2rem 1rem calc(5rem + env(safe-area-inset-bottom)); gap: 1.8rem; }
 	}
+	@media (max-width: 345px) { header { gap: .1rem; } .brand { font-size: 1rem; } .me { padding-left: .6rem; } }
 </style>
