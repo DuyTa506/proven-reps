@@ -10,8 +10,11 @@ type State = 'idle' | 'busy' | 'ok' | 'offline' | 'ask' | 'error';
 
 /** Tài khoản tuỳ chọn: sao lưu cả app lên một dòng dữ liệu riêng của người dùng. Không đăng nhập thì không có gì rời máy. */
 class Account {
-	/** Bản máy tính chưa có đường quay về từ Google nên chưa bật */
-	readonly on = !!URL_ && !!KEY && !isDesktop();
+	readonly on = !!URL_ && !!KEY;
+	/** Nút Google, Apple chỉ hiện khi đã cấu hình bên Supabase. Bản máy tính chưa có đường quay về từ Google. */
+	readonly social = import.meta.env.VITE_SUPABASE_GOOGLE === '1' && !isDesktop();
+	/** Lý do chưa đăng nhập được bằng email */
+	why = $state('');
 	email = $state('');
 	uid = $state('');
 	state = $state<State>('idle');
@@ -44,8 +47,23 @@ class Account {
 			await this.sync();
 		} catch { this.state = 'error'; }
 	}
+	/** Gửi mã về email; email mới thì Supabase tự tạo tài khoản */
+	async sendCode(email: string) { return this.mail(async (auth) => (await auth.signInWithOtp({ email, options: { shouldCreateUser: true } })).error); }
+	async enterCode(email: string, token: string) {
+		const ok = await this.mail(async (auth) => (await auth.verifyOtp({ email, token, type: 'email' })).error);
+		if (ok) await this.resume();
+		return ok;
+	}
+	private async mail(call: (auth: SupabaseClient['auth']) => Promise<{ code?: string; status?: number } | null>) {
+		this.state = 'busy'; this.why = '';
+		let bad: { code?: string; status?: number } | null;
+		try { bad = await call((await this.client()).auth); } catch { bad = {}; }
+		this.state = 'idle';
+		if (bad) this.why = !navigator.onLine ? 'Cần có mạng để đăng nhập.' : bad.code === 'otp_expired' || bad.status === 403 ? 'Mã sai hoặc đã hết hạn. Xem lại email mới nhất, hoặc gửi mã khác.' : bad.status === 429 ? 'Gửi quá nhiều lần. Đợi vài phút rồi thử lại.' : bad.code === 'email_address_invalid' || bad.code === 'validation_failed' ? 'Email này không dùng được. Kiểm tra lại giúp nhé.' : 'Chưa đăng nhập được. Thử lại sau ít phút.';
+		return !bad;
+	}
 	async signIn(provider: 'google' | 'apple' = 'google') {
-		this.state = 'busy';
+		this.state = 'busy'; this.why = '';
 		try {
 			const { auth } = await this.client(), app = isNative();
 			const { data, error } = await auth.signInWithOAuth({ provider, options: app ? { redirectTo: APP_LINK, skipBrowserRedirect: true } : { redirectTo: `${location.origin}/ho-so` } });
