@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { MOTIONS } from '#lib/body/motions.ts';
+	import { motionOf } from '#lib/body/moves.ts';
 	import { BY_ID } from '#lib/data/exercises.ts';
 	import { GROUPS, loads, type Group, type Load } from '#lib/data/muscles.ts';
 	import type { Item, Session } from '#lib/data/plan.ts';
@@ -102,7 +102,7 @@
 
 	const coverage: Load[] = $derived.by(() => {
 		const best = new Map<string, Load>();
-		for (const it of shownItems) { const e = BY_ID.get(it.id); if (e) for (const l of loads(e.p, e.s, MOTIONS[e.m])) if ((best.get(l.muscle.id)?.level ?? 0) < l.level) best.set(l.muscle.id, l); }
+		for (const it of shownItems) { const e = BY_ID.get(it.id); if (e) for (const l of loads(e.p, e.s, motionOf(e))) if ((best.get(l.muscle.id)?.level ?? 0) < l.level) best.set(l.muscle.id, l); }
 		return [...best.values()];
 	});
 

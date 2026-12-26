@@ -3,8 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { Viewer } from '#lib/body/viewer.ts';
-	import { kitOf } from '#lib/body/kit.ts';
-	import { MOTIONS } from '#lib/body/motions.ts';
+	import { motionOf, played } from '#lib/body/moves.ts';
 	import { activation, muscleOf, nameOf, PARTS, type Load } from '#lib/data/muscles.ts';
 	import { stage } from '#lib/stage.svelte.ts';
 
@@ -17,7 +16,7 @@
 	let coarse = false;
 
 	const scene = $derived(stage.scene);
-	const motion = $derived(scene.kind === 'motion' ? MOTIONS[scene.exercise.m] : null);
+	const motion = $derived(scene.kind === 'motion' ? motionOf(scene.exercise) : null);
 	const loadList = $derived<Load[]>(scene.kind === 'map' ? [] : scene.loads);
 	const picked = $derived(stage.picked >= 0 ? { ...nameOf(stage.picked), muscle: muscleOf(stage.picked) } : null);
 	const role = $derived.by(() => {
@@ -54,7 +53,7 @@
 	const motionKey = $derived(scene.kind === 'motion' ? scene.exercise.id : '');
 	$effect(() => {
 		if (!viewer) return;
-		if (motionKey && scene.kind === 'motion') { viewer.setMotion(MOTIONS[scene.exercise.m], scene.exercise.g, true, kitOf(scene.exercise)); }
+		if (motionKey && scene.kind === 'motion') { const { motion, gear, kit } = played(scene.exercise); viewer.setMotion(motion, gear, true, kit); }
 		else if (scene.kind === 'map' || scene.kind === 'groups') viewer.setMotion(null, null, scene.kind === 'map' ? !scene.focus : true);
 	});
 	let poseKey = '';

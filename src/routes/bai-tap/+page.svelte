@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { afterNavigate, replaceState } from '$app/navigation';
-	import { MOTIONS } from '#lib/body/motions.ts';
+	import { motionOf } from '#lib/body/moves.ts';
 	import { CATEGORY, EQUIP, EXERCISES, KIND, LEVEL, search, type Exercise } from '#lib/data/exercises.ts';
 	import { GROUPS, loads, type Group } from '#lib/data/muscles.ts';
 	import { show } from '#lib/stage.svelte.ts';
@@ -24,7 +24,7 @@
 		if (live) replaceState(`${location.pathname}${u.size ? `?${u}` : ''}`, {});
 	};
 	const reset = () => { q = group = equip = level = cat = kind = ''; sync(); };
-	const preview = (e: Exercise) => show({ kind: 'motion', exercise: e, loads: loads(e.p, e.s, MOTIONS[e.m]), stretch: !!MOTIONS[e.m].stretch || e.c === 'stretching' });
+	const preview = (e: Exercise) => show({ kind: 'motion', exercise: e, loads: loads(e.p, e.s, motionOf(e)), stretch: !!motionOf(e).stretch || e.c === 'stretching' });
 	onMount(() => show({ kind: 'groups', loads: [] }));
 	$effect(() => { if (group) show({ kind: 'groups', loads: loads([group as Group], []) }); });
 </script>

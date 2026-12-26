@@ -1,4 +1,4 @@
-import { MOTIONS } from '#lib/body/motions.ts';
+import { motionOf } from '#lib/body/moves.ts';
 import { BY_ID } from './exercises.ts';
 import { loads, type Group, type Load } from './muscles.ts';
 import type { Days } from './nutrition.ts';
@@ -57,7 +57,7 @@ export function recovery(history: Session[], now: number): Recovery {
 		for (const it of s.items) {
 			const e = BY_ID.get(it.id);
 			if (!e || e.c === 'stretching') continue;
-			for (const l of loads(e.p, e.s, MOTIONS[e.m])) { const o = sets.get(l.muscle.id); sets.set(l.muscle.id, { l, n: (o?.n ?? 0) + it.sets.length * (l.level > 0.6 ? 1 : 0.5) }); }
+			for (const l of loads(e.p, e.s, motionOf(e))) { const o = sets.get(l.muscle.id); sets.set(l.muscle.id, { l, n: (o?.n ?? 0) + it.sets.length * (l.level > 0.6 ? 1 : 0.5) }); }
 			for (const x of e.p) by.set(x, (by.get(x) ?? 0) + it.sets.length);
 			for (const x of e.s) by.set(x, (by.get(x) ?? 0) + it.sets.length / 2);
 		}

@@ -1,10 +1,23 @@
 import { fullPose, lerpPose, type FullPose, type Pose } from './rig.ts';
 
 /** Điểm tựa giữ cố định trong lúc chuyển động. */
-export type Anchor = 'feet' | 'ground' | 'pelvis' | 'hands' | 'handsfeet' | 'footL';
+export type Anchor = 'feet' | 'ground' | 'pelvis' | 'hands' | 'handsfeet' | 'footL' | 'body';
 export type Support = 'bench' | 'incline' | 'seat' | 'floor' | 'bar' | 'dipbars' | 'box' | 'pad' | 'roller' | 'none';
 /** Khung hình: tư thế, thời gian (giây) đi tới khung kế, mức gắng sức 0–1 trong đoạn đó. */
 export type Frame = { p: FullPose; d: number; e: number };
+/** Chỗ gắn dụng cụ trên người: tay, chân, gối, hông, ngực… */
+export type Spot = 'handL' | 'handR' | 'hands' | 'footL' | 'footR' | 'feet' | 'ankleL' | 'ankleR' | 'ankles' | 'kneeL' | 'kneeR' | 'knees' | 'hipL' | 'hipR' | 'pelvis' | 'elbowL' | 'elbowR' | 'elbows' | 'shoulderL' | 'shoulderR' | 'chest' | 'back' | 'neck' | 'head';
+export type V3 = [number, number, number];
+/** Điểm cố định trong phòng (mét), chỗ gắn trên người, hoặc chỗ gắn cộng độ lệch */
+export type At = V3 | Spot | [Spot, number, number, number];
+/** Dụng cụ khai báo riêng cho một bài. `still`: lấy vị trí ở khung đầu rồi đứng yên. `turn`: xoay theo xương tại chỗ gắn. */
+export type Prop = { fill?: string; still?: boolean; turn?: boolean; rot?: V3 } & (
+	| { t: 'box'; size: V3; at: At }
+	| { t: 'cyl'; r: number; len: number; axis?: 'x' | 'y' | 'z'; at: At }
+	| { t: 'ball'; r: number; at: At }
+	| { t: 'line'; from: At; to: At; w?: number }
+	| { t: 'stack'; at: [number, number]; h?: number });
+export type Bar = 'hands' | 'back' | 'front' | 'hips' | 'knees' | 'elbows' | 'handL' | 'handR';
 export type Motion = {
 	id: string;
 	vi: string;
@@ -20,6 +33,13 @@ export type Motion = {
 	delts?: 'ant' | 'mid' | 'post';
 	/** Thanh đòn nằm trên lưng thay vì trong tay */
 	backbar?: boolean;
+	/** Thanh đòn đặt ở đâu, mặc định trong hai tay */
+	bar?: Bar;
+	/** Tạ đơn, tạ ấm: chỉ một tay cầm, hoặc hai tay cầm chung một quả */
+	hold1?: 'L' | 'R' | 'both';
+	props?: Prop[];
+	/** Riêng bài này khác mẫu chung */
+	own?: boolean;
 	/** Chỉ vai/đùi một bên hoạt động */
 	hold?: boolean;
 };

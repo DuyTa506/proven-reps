@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { MOTIONS } from '#lib/body/motions.ts';
+	import { motionOf } from '#lib/body/moves.ts';
 	import { BY_ID, EQUIP, EXERCISES, LEVEL, CATEGORY } from '#lib/data/exercises.ts';
 	import { GROUPS, loads } from '#lib/data/muscles.ts';
 	import { show, stage } from '#lib/stage.svelte.ts';
@@ -9,7 +9,7 @@
 	import ExerciseRow from '#lib/ui/ExerciseRow.svelte';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
-	const e = $derived(BY_ID.get(data.id)!), motion = $derived(MOTIONS[e.m]);
+	const e = $derived(BY_ID.get(data.id)!), motion = $derived(motionOf(e));
 	const list = $derived(loads(e.p, e.s, motion));
 	const stretch = $derived(!!motion.stretch || e.c === 'stretching');
 	const moves = $derived(jointMoves(motion));

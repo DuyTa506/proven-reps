@@ -1,63 +1,67 @@
-"""Chưng cất SigLIP 2 thành model nhỏ biến ảnh món ăn thành vector 256 chiều. Chạy trên Modal: modal run train.py"""
+"""Chưng cất SigLIP 2 thành model nhỏ biến ảnh món ăn thành vector 256 chiều. Chạy trên Modal: modal run --detach train.py"""
 import modal
 
 app = modal.App("vnfood-embed")
 vol = modal.Volume.from_name("vnfood-embed", create_if_missing=True)
 image = (modal.Image.debian_slim(python_version="3.12").apt_install("curl")
-    .pip_install("torch==2.7.1", "torchvision==0.22.1", "timm==1.0.19", "huggingface_hub==0.34.4", "safetensors", "onnx==1.18.0", "onnxruntime==1.22.1", "pillow", "numpy<2.3"))
+    .pip_install("torch==2.7.1", "torchvision==0.22.1", "timm==1.0.19", "huggingface_hub==0.34.4", "safetensors", "onnx==1.18.0", "onnxruntime==1.22.1", "pillow", "numpy<2.3", "pyarrow==20.0.0"))
 SIZE, DIM = 288, 256
-HELD = ["Banh xeo", "Com tam", "Bun rieu", "Goi cuon", "Banh cuon", "Cao lau"]
+HELD = ["banh-xeo", "com-tam", "bun-rieu", "goi-cuon", "banh-cuon", "cao-lau"]
 
 
-@app.function(image=image, volumes={"/v": vol}, cpu=16, memory=24576, timeout=1500)
+SRC = "https://huggingface.co/datasets/jeandeanny/vn-food-combined-2026/resolve/main/data/"
+PARTS = {"train": 8, "validation": 2, "test": 2}
+DATA = "/v/vn103"
+SAME = {"bo-nuong-la-lot": "bo-la-lot"}  # hai thư mục cùng một món
+
+
+@app.function(image=image, volumes={"/v": vol}, cpu=16, memory=49152, timeout=1800)
 def prepare():
     """Tải ảnh, cắt vuông, thu về 288 px, lưu thành mảng để GPU đọc thẳng."""
-    import io, os, subprocess, zipfile
+    import json, os, subprocess
     from concurrent.futures import ProcessPoolExecutor
-    import numpy as np
-    if os.path.exists("/v/test.npz"):
+    import numpy as np, pyarrow.parquet as pq
+    if os.path.exists(f"{DATA}/test.npz"):
         return "có sẵn"
-    base = "https://huggingface.co/datasets/vuongnhathien/30VNFoods/resolve/main/"
-    ps = [subprocess.Popen(["curl", "-sSfL", "--retry", "5", "-o", f"/tmp/{s}.zip", base + s + ".zip"]) for s in ("train", "validation", "test")]
-    assert all(p.wait() == 0 for p in ps), "tải lỗi"
-    names, out = None, {}
-    for s in ("train", "validation", "test"):
-        z = zipfile.ZipFile(f"/tmp/{s}.zip")
-        items = [i for i in z.namelist() if i.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and "__MACOSX" not in i]
-        lab = [os.path.basename(os.path.dirname(i)) for i in items]
-        names = names or sorted(set(lab))
-        assert sorted(set(lab)) == names, (s, set(lab) ^ set(names))
-        parts = [items[k::16] for k in range(16)]
-        with ProcessPoolExecutor(16) as ex:
-            res = list(ex.map(decode, [f"/tmp/{s}.zip"] * 16, parts))
-        x = np.concatenate([r[0] for r in res]); keep = [n for r in res for n in r[1]]
-        y = np.array([names.index(os.path.basename(os.path.dirname(n))) for n in keep], dtype=np.int64)
-        np.savez(f"/v/{s}.npz", x=x, y=y, names=np.array(names)); out[s] = (len(items), len(y))
+    files = [f"{s}-{i:05d}-of-{n:05d}.parquet" for s, n in PARTS.items() for i in range(n)]
+    ps = [subprocess.Popen(["curl", "-sSfL", "--retry", "5", "-o", f"/tmp/{f}", SRC + f]) for f in files]
+    assert all([p.wait() == 0 for p in ps]), "tải lỗi"
+    raw = json.loads(pq.read_schema(f"/tmp/{files[0]}").metadata[b"huggingface"])["info"]["features"]["label"]["names"]
+    names = sorted({SAME.get(n, n) for n in raw}); to = np.array([names.index(SAME.get(n, n)) for n in raw]); out = {}
+    os.makedirs(DATA, exist_ok=True)
+    jobs = [(f, k) for f in files for k in range(4)]
+    with ProcessPoolExecutor(16) as ex: n = dict(zip(jobs, ex.map(decode, *zip(*jobs))))
+    for s in PARTS:
+        z = [np.load(f"/tmp/{f}.{k}.npz") for f, k in jobs if f.startswith(s + "-")]
+        x, y = np.concatenate([q["x"] for q in z]), to[np.concatenate([q["y"] for q in z])]
+        np.savez(f"{DATA}/{s}.npz", x=x, y=y, names=np.array(names)); out[s] = (sum(v for (f, _), v in n.items() if f.startswith(s + "-")), len(y), int(np.bincount(y, minlength=len(names)).min()))
     vol.commit()
     return out
 
 
-def decode(path, items):
-    import io, zipfile
-    import numpy as np
+def decode(f, k):
+    import io
+    import numpy as np, pyarrow.parquet as pq
     from PIL import Image, ImageOps
-    z, xs, ok = zipfile.ZipFile(path), [], []
-    for i in items:
+    t = pq.read_table(f"/tmp/{f}"); xs, ys, all_ = [], [], range(k, len(t), 4)
+    im_, lab = t["image"], t["label"]
+    for i in all_:
         try:
-            im = ImageOps.exif_transpose(Image.open(io.BytesIO(z.read(i)))).convert("RGB")
-            xs.append(np.asarray(ImageOps.fit(im, (SIZE, SIZE), Image.BICUBIC), dtype=np.uint8)); ok.append(i)
+            im = ImageOps.exif_transpose(Image.open(io.BytesIO(im_[i].as_py()["bytes"]))).convert("RGB")
+            xs.append(np.asarray(ImageOps.fit(im, (SIZE, SIZE), Image.BICUBIC), dtype=np.uint8)); ys.append(lab[i].as_py())
         except Exception as e:
-            print("bỏ", i, e)
-    return np.stack(xs), ok
+            print("bỏ", f, i, e)
+    np.savez(f"/tmp/{f}.{k}.npz", x=np.stack(xs), y=np.array(ys, dtype=np.int64))
+    return len(all_)
 
 
-@app.function(image=image, volumes={"/v": vol}, gpu="A10G", cpu=4, memory=32768, timeout=3600, max_containers=2)
-def train(tag: str = "full", held: bool = False, t_epochs: int = 6, s_epochs: int = 40):
+@app.function(image=image, volumes={"/v": vol}, gpu="A10G", cpu=4, memory=49152, timeout=7200, max_containers=2)
+def train(tag: str = "full", held: bool = False, t_epochs: int = 6, s_epochs: int = 40, arch: str = "mobilenetv4_conv_small.e2400_r224_in1k"):
     import copy, json, math, os, time
     import numpy as np, timm, torch, torch.nn as nn, torch.nn.functional as F
     torch.manual_seed(0); np.random.seed(0); torch.backends.cudnn.benchmark = True
     dev, t0 = "cuda", time.time()
-    D = {s: np.load(f"/v/{s}.npz") for s in ("train", "validation", "test")}
+    D = {s: np.load(f"{DATA}/{s}.npz") for s in ("train", "validation", "test")}
     names = [str(n) for n in D["train"]["names"]]
     X = {s: torch.from_numpy(d["x"]).permute(0, 3, 1, 2).contiguous().to(dev) for s, d in D.items()}
     Y = {s: torch.from_numpy(d["y"]).to(dev) for s, d in D.items()}
@@ -88,7 +92,7 @@ def train(tag: str = "full", held: bool = False, t_epochs: int = 6, s_epochs: in
     class Student(nn.Module):
         """Nhận ảnh RGB 0–1, trả vector đơn vị"""
         def __init__(s):
-            super().__init__(); s.net = timm.create_model("mobilenetv4_conv_small.e2400_r224_in1k", pretrained=True, num_classes=0); s.emb = nn.Linear(s.net.head_hidden_size, DIM)
+            super().__init__(); s.net = timm.create_model(arch, pretrained=True, num_classes=0); s.emb = nn.Linear(s.net.head_hidden_size, DIM)
             s.register_buffer("m", torch.tensor([.485, .456, .406]).view(1, 3, 1, 1)); s.register_buffer("d", torch.tensor([.229, .224, .225]).view(1, 3, 1, 1))
         def forward(s, x): return F.normalize(s.emb(s.net((x - s.m) / s.d)), dim=1)
 
@@ -133,7 +137,7 @@ def train(tag: str = "full", held: bool = False, t_epochs: int = 6, s_epochs: in
 
     os.makedirs(f"/v/{tag}", exist_ok=True); torch.save(ema.state_dict(), f"/v/{tag}/student.pt"); torch.save(T.state_dict(), f"/v/{tag}/teacher.pt")
     vol.commit()
-    R = {"tag": tag, "held": HELD if held else [], "n_train": len(idx), "n_test": len(Y["test"]), "params_M": round(sum(p.numel() for p in S.parameters()) / 1e6, 2)}
+    R = {"tag": tag, "arch": arch, "held": HELD if held else [], "n_train": len(idx), "n_test": len(Y["test"]), "params_M": round(sum(p.numel() for p in S.parameters()) / 1e6, 2)}
     te, m = Y["test"], remap[Y["test"]] >= 0
     tt, tr = embed(lambda x: T(x)[0], X["test"]), embed(lambda x: T(x)[0], X["train"])
     dup = (F.normalize(tt, dim=1) @ F.normalize(tr, dim=1).T).max(1).values; et, er = embed(ema, X["test"]), embed(ema, X["train"])
@@ -183,5 +187,6 @@ def main(quick: bool = False):
     print("ảnh:", prepare.remote())
     if quick:
         print(json.dumps(train.remote("quick", False, 1, 1), ensure_ascii=False)); return
-    for r in train.starmap([("full", False), ("held", True)]):
+    jobs = [("vn103", False), ("vn103m", False, 6, 40, "mobilenetv4_conv_medium.e500_r224_in1k")]
+    for r in train.starmap(jobs):
         print(json.dumps(r, ensure_ascii=False, indent=1), flush=True)

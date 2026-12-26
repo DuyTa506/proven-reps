@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { MOTIONS } from '#lib/body/motions.ts';
+	import { motionOf } from '#lib/body/moves.ts';
 	import { BY_ID, EQUIP, LEVEL } from '#lib/data/exercises.ts';
 	import { GROUPS, loads, type Group, type Load } from '#lib/data/muscles.ts';
 	import { isGentle } from '#lib/data/profile.ts';
@@ -55,7 +55,7 @@
 
 	const coverage = $derived.by(() => {
 		const best = new Map<string, Load>();
-		for (const it of draft.items) { const e = BY_ID.get(it.id); if (e) for (const l of loads(e.p, e.s, MOTIONS[e.m])) if ((best.get(l.muscle.id)?.level ?? 0) < l.level) best.set(l.muscle.id, l); }
+		for (const it of draft.items) { const e = BY_ID.get(it.id); if (e) for (const l of loads(e.p, e.s, motionOf(e))) if ((best.get(l.muscle.id)?.level ?? 0) < l.level) best.set(l.muscle.id, l); }
 		return [...best.values()];
 	});
 	$effect(() => { if (!active) show({ kind: 'groups', loads: coverage }); });
@@ -64,7 +64,7 @@
 		if (!curId) return;
 		const e = BY_ID.get(curId)!;
 		stage.playing = true;
-		show({ kind: 'motion', exercise: e, loads: loads(e.p, e.s, MOTIONS[e.m]), stretch: e.c === 'stretching' });
+		show({ kind: 'motion', exercise: e, loads: loads(e.p, e.s, motionOf(e)), stretch: e.c === 'stretching' });
 	});
 	const gentle = $derived(draft.profile ? isGentle(draft.profile) : false);
 	const target = $derived(curEx && cur ? nextTarget(curEx, cur, draft.history, gentle) : null);

@@ -35,5 +35,5 @@ Muốn thêm nút Google:
 ## 3. Trước khi mời người khác dùng
 - Thử trên iPhone thật: cài, chụp món, đăng nhập từ bản đã cài, tắt mạng.
 - App lưu dữ liệu sức khoẻ, nên cần người hiểu luật bảo vệ dữ liệu cá nhân của Việt Nam xem lại trang Quyền riêng tư và lời xin đồng ý.
-- Ảnh huấn luyện 30VNFoods có giấy phép phi thương mại. Muốn thu tiền thì phải huấn luyện lại bằng ảnh khác.
+- Ảnh huấn luyện VNFood có giấy phép phi thương mại. Muốn thu tiền thì phải huấn luyện lại bằng ảnh khác.
 - Gói miễn phí của Supabase tạm dừng project sau một tuần không ai dùng.

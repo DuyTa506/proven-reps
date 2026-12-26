@@ -214,3 +214,19 @@ export const solePoints = (s: Skel, side: 'L' | 'R') => [
 	worldPoint(s, `toes.${side}`, side3(side, [0.082, 0.007, 0.16])),
 	worldPoint(s, `tibia.${side}`, side3(side, [0.079, 0.45, 0.035]))
 ];
+
+const SURFACE: [string, number, number, number, number][] = [
+	['head', 0, 1.6, -0.09, 0.01], ['head', 0, 1.6, 0.1, 0.01], ['head', 0.075, 1.6, 0, 0.01], ['head', -0.075, 1.6, 0, 0.01], ['head', 0, 1.72, 0, 0.01],
+	['thorax', 0, 1.35, -0.125, 0.01], ['thorax', 0, 1.3, 0.11, 0.01], ['humerus.L', 0.21, 1.38, 0, 0.02], ['humerus.R', -0.21, 1.38, 0, 0.02],
+	['pelvis', 0.07, 0.9, -0.125, 0.01], ['pelvis', -0.07, 0.9, -0.125, 0.01], ['pelvis', 0, 0.95, 0.09, 0.01], ['pelvis', 0.16, 0.9, 0, 0.01], ['pelvis', -0.16, 0.9, 0, 0.01],
+	['ulna.L', 0.21, 1.089, -0.008, 0.04], ['ulna.R', -0.21, 1.089, -0.008, 0.04], ['tibia.L', 0.079, 0.487, 0, 0.055], ['tibia.R', -0.079, 0.487, 0, 0.055],
+	['foot.L', 0.075, 0.08, -0.01, 0.035], ['foot.R', -0.075, 0.08, -0.01, 0.035]
+];
+/** Điểm thấp nhất của cả thân mình, để đặt người nằm, quỳ hay chống xuống sàn */
+export function lowest(s: Skel): number {
+	const v = new Vector3();
+	let y = Math.min(palm(s, 'L').y, palm(s, 'R').y) - 0.012;
+	for (const [j, x, yy, z, r] of SURFACE) y = Math.min(y, worldPoint(s, j, [x, yy, z], v).y - r);
+	for (const sd of ['L', 'R'] as const) for (const p of solePoints(s, sd)) y = Math.min(y, p.y);
+	return y;
+}

@@ -27,7 +27,7 @@ Khi bật đăng nhập trong app iOS: thêm `app.provenreps.ios://ho-so` vào R
 
 ## Phải gỡ trước khi phát hành
 - **Hình 3D: đã xong.** Hình do dự án tự dựng nên không còn vướng CC BY-SA. Nên nhờ người có chuyên môn giải phẫu xem lại trước khi phát hành.
-- **Ảnh huấn luyện 30VNFoods là CC BY-NC-SA 4.0**, phi thương mại. App phải miễn phí và không quảng cáo; muốn thu tiền thì huấn luyện lại bằng ảnh khác.
+- **Ảnh huấn luyện VNFood là CC BY-NC-SA 4.0**, phi thương mại. App phải miễn phí và không quảng cáo; muốn thu tiền thì huấn luyện lại bằng ảnh khác.
 
 ## Chưa kiểm tra
 Phần iOS mới dựng trên Linux nên chưa biên dịch bằng Xcode và chưa chạy trên iPhone lần nào.

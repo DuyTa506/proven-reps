@@ -3,21 +3,37 @@ import { plus, ZERO, type Eaten, type Macro, type MealId } from './nutrition.ts'
 
 /** Nhãn của model → món trong bảng dinh dưỡng */
 export const LABELS: Record<string, string> = {
-	'Banh beo': 'banh_beo', 'Banh bot loc': 'banh_bot_loc', 'Banh can': 'banh_can', 'Banh canh': 'banh_canh_gio_heo', 'Banh chung': 'banh_chung', 'Banh cuon': 'banh_cuon',
-	'Banh duc': 'banh_duc_nong', 'Banh gio': 'banh_gio', 'Banh khot': 'banh_khot', 'Banh mi': 'banh_mi_thit', 'Banh pia': 'banh_pia', 'Banh tet': 'banh_tet',
-	'Banh trang nuong': 'banh_trang_nuong_mo_hanh', 'Banh xeo': 'banh_xeo', 'Bun bo Hue': 'bun_bo_hue', 'Bun dau mam tom': 'bun_dau_mam_tom', 'Bun mam': 'bun_mam', 'Bun rieu': 'bun_rieu_cua',
-	'Bun thit nuong': 'bun_thit_nuong', 'Ca kho to': 'ca_loc_kho_to', 'Canh chua': 'canh_chua_ca_loc', 'Cao lau': 'cao_lau', 'Chao long': 'chao_long', 'Com tam': 'com_tam_suon_nuong',
-	'Goi cuon': 'goi_cuon_tom', 'Hu tieu': 'hu_tieu_nam_vang', 'Mi quang': 'mi_quang_ga_tom', 'Nem chua': 'nem_chua', Pho: 'pho_bo_tai', 'Xoi xeo': 'xoi_xeo'
+	'baba-nau-chuoi-dau': 'ba_ba_nau_chuoi_dau', 'banh-bao': 'banh_bao', 'banh-beo': 'banh_beo', 'banh-bo': 'banh_bo', 'banh-bot-loc': 'banh_bot_loc',
+	'banh-can': 'banh_can', 'banh-canh': 'banh_canh_gio_heo', 'banh-chung': 'banh_chung', 'banh-cong': 'banh_cong', 'banh-cuon': 'banh_cuon',
+	'banh-da-cua': 'banh_da_cua', 'banh-da-lon': 'banh_da_lon', 'banh-duc': 'banh_duc_nong', 'banh-gai': 'banh_gai', 'banh-giay': 'banh_giay',
+	'banh-gio': 'banh_gio', 'banh-hoi': 'banh_hoi', 'banh-khot': 'banh_khot', 'banh-la': 'banh_la', 'banh-mi': 'banh_mi_thit',
+	'banh-mi-chao': 'banh_mi_chao', 'banh-pia': 'banh_pia', 'banh-tai-heo': 'banh_tai_heo', 'banh-tet': 'banh_tet', 'banh-tieu': 'banh_tieu',
+	'banh-tom-ho-tay': 'banh_tom_ho_tay', 'banh-trang-nuong': 'banh_trang_nuong_mo_hanh', 'banh-troi-nuoc': 'banh_troi_nuoc', 'banh-trung-thu': 'banh_trung_thu', 'banh-u': 'banh_u',
+	'banh-xeo': 'banh_xeo', 'bo-kho': 'bo_kho', 'bo-la-lot': 'bo_la_lot', 'bo-luc-lac': 'bo_luc_lac', 'bo-ne': 'bo_ne',
+	'bun-bo-hue': 'bun_bo_hue', 'bun-cha': 'bun_cha', 'bun-cha-ca': 'bun_cha_ca', 'bun-dau-mam-tom': 'bun_dau_mam_tom', 'bun-mam': 'bun_mam',
+	'bun-rieu': 'bun_rieu_cua', 'bun-thit-nuong': 'bun_thit_nuong', 'ca-kho-to': 'ca_loc_kho_to', 'ca-loc-nuong': 'ca_loc_nuong', 'ca-muoi-xoi': 'ca_muoi_xoi',
+	'ca-ri-ga': 'ca_ri_ga', 'ca-sot-ca-chua': 'ca_sot_ca_chua', 'canh-bi-do': 'canh_bi_do', 'canh-chua': 'canh_chua_ca_loc', 'canh-cua': 'canh_cua',
+	'canh-kho-hoa': 'canh_kho_qua_nhoi_thit', 'canh-khoai-tim': 'canh_khoai_mo', 'cao-lau': 'cao_lau', 'cha-ca-la-vong': 'cha_ca_la_vong', 'cha-com': 'cha_com',
+	'cha-lui': 'nem_lui', 'chao-long': 'chao_long', 'chao-vit': 'vit_nau_chao', 'com-chay-cha-bong': 'com_chay_cha_bong', 'com-chien': 'com_chien_duong_chau',
+	'com-ga-xoi-mo': 'com_ga_xoi_mo', 'com-lam': 'com_lam', 'com-rang-dua-bo': 'com_rang_dua_bo', 'com-tam': 'com_tam_suon_nuong', 'cua-hap-bia': 'cua_hap_bia',
+	'cut-lon-xao-me': 'cut_lon_xao_me', 'ga-chien-nuoc-mam': 'ga_chien_nuoc_mam', 'ga-hap-la-chanh': 'ga_hap_la_chanh', 'goi-ca-chich': 'goi_ca_trich', 'goi-cuon': 'goi_cuon_tom',
+	'hu-tieu': 'hu_tieu_nam_vang', 'khau-nhuc': 'khau_nhuc', 'kho-muc-nuong': 'kho_muc_nuong', 'kho-quet': 'kho_quet', 'lap-xuong': 'lap_xuong',
+	'luon-om-chuoi-dau': 'luon_om_chuoi_dau', 'luon-xao-xa-ot': 'luon_xao_sa_ot', 'mam-chung': 'mam_chung', 'mam-tep-chung-thit': 'mam_tep_chung_thit', 'mi-quang': 'mi_quang_ga_tom',
+	'mi-xao-gion': 'mi_xao_gion', 'muc-nhoi-thit': 'muc_nhoi_thit', 'nam-pia': 'nam_pia', 'nem-chua': 'nem_chua', 'nem-nuong-nha-trang': 'nem_nuong_nha_trang',
+	'nui-xao': 'nui_xao_bo', 'oc-buou-hap': 'oc_buou_hap', 'oc-huong-xao': 'oc_huong_xao', 'oc-len-xao-dua': 'oc_len_xao_dua', pho: 'pho_bo_tai',
+	'rau-muong-xao': 'rau_muong_xao_toi', 'sup-cua': 'sup_cua', 'tau-hu-nhoi-thit': 'dau_hu_nhoi_thit', 'tau-hu-non': 'tau_hu_nuoc_duong', 'thit-dong': 'thit_dong',
+	'thit-kho-tau': 'thit_kho_trung', 'thit-trau-gac-bep': 'thit_trau_gac_bep', 'tiet-canh': 'tiet_canh', 'trung-vit-lon': 'trung_vit_lon', 'xoi-gac': 'xoi_gac',
+	'xoi-nep-than': 'xoi_nep_than', 'xoi-xeo': 'xoi_xeo'
 };
 export type Bank = { names: string[]; vec: number[][] };
 export type Hit = { dish: Dish; p: number };
 export type Guess = { kind: 'none' } | { kind: 'sure' | 'maybe'; hits: Hit[]; n: Macro };
 
 /**
- * Chọn trên tập validation (proven-reps-ml/eval.py): khi p ≥ 0,7 thì 93% ảnh test đúng món.
- * floor chỉ chặn ảnh quá khác; món Việt chưa học vẫn giống ít nhất một món trên 0,8 nên KHÔNG chặn được bằng ngưỡng này.
+ * Chọn trên tập validation (proven-reps-ml/eval.py): khi p ≥ 0,7 thì 94% ảnh test đúng món.
+ * floor chỉ chặn ảnh quá khác; món Việt chưa học vẫn giống ít nhất một món trên ngưỡng nên KHÔNG chặn được bằng ngưỡng này.
  */
-export const TUNE = { scale: 24, floor: 0.8, sure: 0.7 };
+export const TUNE = { scale: 14, floor: 0.72, sure: 0.7 };
 
 /** So vector ảnh với kho vector rồi tự ước lượng dinh dưỡng một phần. Khi phân vân thì lấy trung bình các món có khả năng. */
 export function guess(vec: ArrayLike<number>, bank: Bank, tune = TUNE): Guess {

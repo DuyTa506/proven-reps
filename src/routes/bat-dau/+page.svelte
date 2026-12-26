@@ -2,7 +2,7 @@
 	import { onMount, tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { MOTIONS } from '#lib/body/motions.ts';
+	import { motionOf } from '#lib/body/moves.ts';
 	import { BY_ID, type Exercise } from '#lib/data/exercises.ts';
 	import { GROUPS, loads, muscleOf, musclesIn, type Group, type Load } from '#lib/data/muscles.ts';
 	import type { Item } from '#lib/data/plan.ts';
@@ -73,7 +73,7 @@
 			for (const d of program.days) for (const it of d.items) {
 				const e = BY_ID.get(it.id);
 				if (!e) continue;
-				for (const l of loads(e.p, e.s, MOTIONS[e.m])) if ((best.get(l.muscle.id)?.level ?? 0) < l.level) best.set(l.muscle.id, l);
+				for (const l of loads(e.p, e.s, motionOf(e))) if ((best.get(l.muscle.id)?.level ?? 0) < l.level) best.set(l.muscle.id, l);
 			}
 		}
 		return [...best.values()];
