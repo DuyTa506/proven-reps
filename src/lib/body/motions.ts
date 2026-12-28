@@ -1,7 +1,7 @@
 import { fullPose, lerpPose, type FullPose, type Pose } from './rig.ts';
 
 /** Điểm tựa giữ cố định trong lúc chuyển động. */
-export type Anchor = 'feet' | 'ground' | 'pelvis' | 'hands' | 'handsfeet' | 'footL' | 'body';
+export type Anchor = 'feet' | 'ground' | 'pelvis' | 'hands' | 'handsfeet' | 'footL' | 'body' | 'stand';
 export type Support = 'bench' | 'incline' | 'seat' | 'floor' | 'bar' | 'dipbars' | 'box' | 'pad' | 'roller' | 'none';
 /** Khung hình: tư thế, thời gian (giây) đi tới khung kế, mức gắng sức 0–1 trong đoạn đó. */
 export type Frame = {

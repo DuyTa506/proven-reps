@@ -5,7 +5,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { BONES, costal, rib, VERT, type V3 } from '../src/lib/body/own/skeleton.ts';
-import { JOINT_INDEX } from '../src/lib/body/rig.ts';
+import { JOINT_INDEX, headFit, JOINTS } from '../src/lib/body/rig.ts';
 
 type Sdf = { d: (x: number, y: number, z: number) => number; lo: V3; hi: V3 };
 const box = (ps: V3[], r: number) => ({ lo: [0, 1, 2].map((k) => Math.min(...ps.map((p) => p[k])) - r) as V3, hi: [0, 1, 2].map((k) => Math.max(...ps.map((p) => p[k])) + r) as V3 });
@@ -186,6 +186,7 @@ for (const { id, j, s, v: v0 } of parts) {
 		}
 	}
 }
+{ const h = JOINTS.findIndex((j) => j.name === 'head'); jnt.forEach((j, i) => { if (j === h) headFit([pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]]).forEach((v, k) => { pos[i * 3 + k] = v; }); }); }
 // Toạ độ 16 bit theo bước 1/32 mm, pháp tuyến và độ khuất 8 bit, chỉ số ghi hiệu số để nén tốt
 const V = pos.length / 3, T = idx.length, buf = Buffer.alloc(8 + V * 12 + T * 4);
 buf.writeUInt32LE(V, 0); buf.writeUInt32LE(T, 4);

@@ -1,37 +1,40 @@
 import { DataTexture, FloatType, NearestFilter, RGBAFormat, BufferAttribute, BufferGeometry, type Matrix4 } from 'three';
-import { BLOCK, type Belly } from './flesh.ts';
+import { headFit } from '../rig.ts';
+import { BLOCK, FLESH, type Belly } from './flesh.ts';
 
 const MID = new Set(['pelvis', 'lum1', 'lum2', 'thorax', 'neck1', 'neck2', 'head']);
 /** Số mẫu dọc theo mỗi đường thớ */
 export const ALONG = 20;
 const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-type Row = { p: Float32Array; j: Uint8Array };
-type Bundle = { def: Belly; sid: number; row: number; rows: Row[]; out: [number, number, number, number]; rest: number; prof: Float32Array; wrap: { j: number; c: number[]; r: number[] }[]; at: number };
+type Row = { p: Float32Array; o: Float32Array; j: Uint8Array };
+type Bundle = { def: Belly; sid: number; row: number; rows: Row[]; out: [number, number, number, number]; rest: number; prof: Float32Array; k: number; sx: number; wrap: { j: number; c: number[]; r: number[] }[]; at: number };
 
 /**
  * Các đường thớ cơ: mỗi khung hình tính lại đường đi từ các điểm bám, rồi gửi xuống card đồ hoạ bằng một ảnh số thực.
  * Card đồ hoạ tự dựng bề mặt quanh các đường này, nên máy yếu vẫn chạy được.
  */
+/** Chỉnh cho vừa thân nam hay nữ: mỗi bó một dãy [bề dày %, rồi dx dy dz của từng điểm bám theo 0,1 mm], bên trái */
+export type Fit = number[][];
 export class Fibres {
 	readonly geo = new BufferGeometry();
 	readonly tex: DataTexture;
 	private data: Float32Array;
 	private list: Bundle[] = [];
 	/** `list`: từng bó kèm mã cấu trúc và bên; `joint`: tên khớp ra số thứ tự */
-	constructor(list: { def: Belly; sid: number; side: 'L' | 'R' }[], joint: (n: string) => number, rest: Matrix4[]) {
+	constructor(list: { def: Belly; sid: number; side: 'L' | 'R' }[], joint: (n: string) => number, rest: Matrix4[], fit: Fit = []) {
 		let rows = 0;
 		for (const { def, sid, side } of list) {
 			const sx = side === 'L' ? 1 : -1, J = (n: string) => { const i = joint(MID.has(n) ? n : `${n}.${side}`); if (i < 0) throw new Error(`Không có khớp ${n}`); return i; };
-			const R = def.rows.map((r): Row => { const q = r.split(',').map((x) => x.trim().split(' ')); return { j: Uint8Array.from(q, (x) => J(x[0])), p: Float32Array.from(q.flatMap((x) => [+x[1] * sx, +x[2], +x[3]])) }; });
+			const R = def.rows.map((r): Row => { const q = r.split(',').map((x) => x.trim().split(' ')); return { j: Uint8Array.from(q, (x) => J(x[0])), o: Float32Array.from(q.flatMap((x) => { const p: [number, number, number] = [+x[1] * sx, +x[2], +x[3]]; return x[0] === 'head' ? headFit(p) : p; })), p: new Float32Array(q.length * 3) }; });
 			const o = def.out.split(' '), prof = new Float32Array(ALONG), [t0, t1] = def.ten;
 			for (let i = 0; i < ALONG; i++) { const f = i / (ALONG - 1), b = smooth(-0.02, Math.max(0.12, t0 + 0.18), f) * smooth(-0.02, Math.max(0.12, t1 + 0.18), 1 - f); prof[i] = i === 0 || i === ALONG - 1 ? 0.03 : 0.12 + 0.88 * (t0 >= 1 ? 1 : b); }
-			this.list.push({ def, sid, row: rows, rows: R, out: [J(o[0]), +o[1] * sx, +o[2], +o[3]], rest: 0, prof, at: 0, wrap: (def.wrap ?? []).map((w) => { const [n, c, r] = BLOCK[w]; return { j: J(n), c: [c[0] * sx, c[1], c[2]], r: [...r] }; }) });
+			this.list.push({ def, sid, row: rows, rows: R, out: [J(o[0]), +o[1] * sx, +o[2], +o[3]], rest: 0, prof, at: 0, k: 1, sx, wrap: (def.wrap ?? []).map((w) => { const [n, c, r] = BLOCK[w]; return { j: J(n), c: [c[0] * sx, c[1], c[2]], r: [...r] }; }) });
 			rows += Math.max(2, R.length);
 		}
 		this.data = new Float32Array(rows * ALONG * 4);
 		this.tex = new DataTexture(this.data, ALONG, rows, RGBAFormat, FloatType);
 		this.tex.minFilter = this.tex.magFilter = NearestFilter;
-		this.update(rest, null);
+		this.origin = rest; this.refit(fit);
 		this.mesh();
 		this.update(rest, null);
 	}
@@ -39,7 +42,6 @@ export class Fibres {
 		const A: number[] = [], B: number[] = [], C: number[] = [], S: number[] = [], idx: number[] = [], D = this.data;
 		for (const b of this.list) {
 			const R = Math.max(2, b.rows.length), solo = b.rows.length === 1, M = solo ? 14 : Math.max(16, R * 5 + (R & 1)), base = S.length, [t0, t1] = b.def.ten, mid = (ALONG >> 1) - 1, at = (r: number, i: number) => ((b.row + r) * ALONG + i) * 4;
-			b.rest = b.at;
 			// Chiều pháp tuyến: so tích có hướng của (ngang × dọc) với hướng ngoài đã khai báo
 			const a = at(0, mid), c = at(R - 1, mid), e = at(R >> 1, mid + 1), f = at(R >> 1, mid - 1), u = [0, 1, 2].map((k) => D[c + k] - D[a + k]), s = [0, 1, 2].map((k) => D[e + k] - D[f + k]);
 			const o = b.out, flip = (u[1] * s[2] - u[2] * s[1]) * o[1] + (u[2] * s[0] - u[0] * s[2]) * o[2] + (u[0] * s[1] - u[1] * s[0]) * o[3] < 0 ? -1 : 1, width = Math.hypot(...u);
@@ -57,6 +59,12 @@ export class Fibres {
 		g.setAttribute('position', new BufferAttribute(new Float32Array(n * 3), 3));
 		g.setAttribute('aA', new BufferAttribute(new Float32Array(A), 4)); g.setAttribute('aB', new BufferAttribute(new Float32Array(B), 4)); g.setAttribute('aInk', new BufferAttribute(new Float32Array(C), 3)); g.setAttribute('_sid', new BufferAttribute(new Float32Array(S), 1));
 		g.setIndex(idx);
+	}
+	private origin: Matrix4[];
+	/** Đổi sang thân nam hay nữ */
+	refit(fit: Fit) {
+		for (const b of this.list) { const f = fit[FLESH.indexOf(b.def)] ?? [100]; let at = 1; b.k = f[0] / 100; for (const r of b.rows) for (let i = 0; i < r.p.length; i += 3, at += 3) { r.p[i] = r.o[i] + (f[at] ?? 0) / 1e4 * b.sx; r.p[i + 1] = r.o[i + 1] + (f[at + 1] ?? 0) / 1e4; r.p[i + 2] = r.o[i + 2] + (f[at + 2] ?? 0) / 1e4; } b.rest = 0; }
+		this.update(this.origin, null); for (const b of this.list) b.rest = b.at;
 	}
 	private pts = new Float32Array(16 * 3); private line = new Float32Array(ALONG * 3); private old = new Float32Array(ALONG * 3); private len = new Float32Array(ALONG);
 	/** Đường đi của một thớ: qua các điểm bám, tránh vật cản, chia đều theo độ dài. Trả về độ dài. */
@@ -98,9 +106,9 @@ export class Fibres {
 			for (let r = 0; r < R; r++) { L += this.trace(b.rows[r], b, M) / R; for (let i = 0; i < ALONG; i++) { const o = ((b.row + r) * ALONG + i) * 4; D[o] = line[i * 3]; D[o + 1] = line[i * 3 + 1]; D[o + 2] = line[i * 3 + 2]; } }
 			b.at = L;
 			// Ngắn lại thì phồng lên để giữ thể tích
-			const swell = b.rest && b.def.ten[0] < 1 ? 1 + (Math.min(1.7, Math.max(0.68, b.rest / L)) - 1) * 0.75 + (act ? act[b.sid] * 0.09 : 0) : 1, t = b.def.t * swell;
+			const swell = b.rest && b.def.ten[0] < 1 ? 1 + (Math.min(1.6, Math.max(0.68, b.rest / L)) - 1) * 0.5 + (act ? act[b.sid] * 0.09 : 0) : 1, t = b.def.t * b.k * swell;
 			if (R > 1) { for (let r = 0; r < R; r++) for (let i = 0; i < ALONG; i++) D[((b.row + r) * ALONG + i) * 4 + 3] = t * b.prof[i]; continue; }
-			const e = M[b.out[0]].elements, [, x, y, z] = b.out, ox = e[0] * x + e[4] * y + e[8] * z, oy = e[1] * x + e[5] * y + e[9] * z, oz = e[2] * x + e[6] * y + e[10] * z, w = b.def.w! * swell;
+			const e = M[b.out[0]].elements, [, x, y, z] = b.out, ox = e[0] * x + e[4] * y + e[8] * z, oy = e[1] * x + e[5] * y + e[9] * z, oz = e[2] * x + e[6] * y + e[10] * z, w = b.def.w! * (0.5 + 0.5 * b.k) * swell;
 			let sx = 0, sy = 0, sz = 0;
 			for (let i = 0; i < ALONG; i++) {
 				const h = Math.min(ALONG - 1, i + 1) * 3, l = Math.max(0, i - 1) * 3, tx = line[h] - line[l], ty = line[h + 1] - line[l + 1], tz = line[h + 2] - line[l + 2], tl = Math.sqrt(tx * tx + ty * ty + tz * tz) * Math.hypot(ox, oy, oz) || 1;

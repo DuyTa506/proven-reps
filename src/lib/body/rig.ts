@@ -126,6 +126,10 @@ export function lerpPose(a: FullPose, b: FullPose, t: number): FullPose {
 	return { ...mix(a, b), L: mix(a.L, b.L), R: mix(a.R, b.R) };
 }
 
+/** Đầu thu nhỏ một chút so với bản vẽ gốc cho dáng người cao khoảng tám đầu */
+export const HEAD = 0.92, HEAD_AT: V3 = [0, 1.5, -0.008];
+export const headFit = (p: V3): V3 => [p[0] * HEAD, HEAD_AT[1] + (p[1] - HEAD_AT[1]) * HEAD, HEAD_AT[2] + (p[2] - HEAD_AT[2]) * HEAD];
+
 const X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 const rad = MathUtils.degToRad;
 const rot = (axis: Vector3, deg: number) => new Quaternion().setFromAxisAngle(axis, rad(deg));
@@ -198,6 +202,9 @@ export function applyPose(s: Skel, p: FullPose) {
 	}
 	root.updateMatrixWorld(true);
 }
+
+/** Tư thế gốc của thân ngoài, tính bằng scripts/build-body.ts --bind: dáng đứng hơi dang tay của lưới gốc */
+export const BIND: Pose = { elev: 41, plane: 90.75, arot: -7.75, elbow: 40.75, pron: 96, wrist: -5.25, grip: 0.1875, habd: 6.75, hrot: -1.5, hip: 5.75, knee: 4.5, flat: 0 };
 
 const tmp = new Matrix4();
 /** Vị trí thế giới của một điểm cho theo toạ độ tư thế gốc và gắn cứng vào khớp `joint`. */

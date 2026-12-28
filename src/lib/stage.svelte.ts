@@ -8,7 +8,9 @@ export type Scene =
 	/** `rest`: đang tô mức mệt còn lại chứ không phải cơ của một bài */
 	| { kind: 'groups'; loads: Load[]; rest?: boolean }
 	| { kind: 'motion'; exercise: Exercise; loads: Load[]; stretch: boolean }
-	| { kind: 'pose'; pose: FullPose; anchor: Anchor; y: number; cam: number; key: string; loads: Load[]; effort: number };
+	| { kind: 'pose'; pose: FullPose; anchor: Anchor; y: number; cam: number; key: string; loads: Load[]; effort: number; drag?: Drag; side?: 'L' | 'R' };
+/** Cho phép kéo cơ thể trên hình; `both`: hai bên cùng làm giống nhau */
+export type Drag = { both: boolean; start: () => void; move: (p: FullPose) => void };
 
 /** Hình 3D nằm ở layout và sống suốt phiên; mỗi trang chỉ đổi cảnh. */
 export const stage = $state({
@@ -16,7 +18,9 @@ export const stage = $state({
 	picked: -1,
 	/** Phần cần đưa máy quay tới, khi chọn bằng tên chứ không bấm trên hình */
 	aim: -1,
-	layers: { outer: true, deep: true, joint: true, bone: true },
+	/** Thân nam hay nữ; bỏ trống thì theo hồ sơ */
+	sex: null as 'm' | 'f' | null,
+	layers: { skin: false, outer: true, deep: true, joint: true, bone: true },
 	/** Giấu mọi cơ khác, chỉ để lại phần đang chọn và xương */
 	alone: false,
 	playing: true,

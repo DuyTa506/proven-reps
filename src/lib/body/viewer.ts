@@ -1,15 +1,18 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { buildBones, fullPose, JOINTS, palm, solePoints, worldPoint, type FullPose, type Skel } from './rig.ts';
+import { fullPose, buildBones, JOINTS, palm, solePoints, worldPoint, type FullPose, type Skel } from './rig.ts';
 import { duration, sample, type Anchor, type Motion } from './motions.ts';
 import { ALONG, Fibres } from './own/fibres.ts';
 import { BONES } from './own/skeleton.ts';
 import { buildGear, type Gear } from './gear.ts';
 import { place } from './place.ts';
 import type { Kit } from './kit.ts';
+import { reach } from './drag.ts';
+import { Body, type Sex } from './body.ts';
+import FIT from './own/fit.json';
 import { boneSid, STRUCTURES } from './structures.ts';
 
-export type Layers = { outer: boolean; deep: boolean; joint: boolean; bone: boolean };
+export type Layers = { skin: boolean; outer: boolean; deep: boolean; joint: boolean; bone: boolean };
 
 const INK = '#1d2b3a', PAPER = '#eef0dc';
 const N = STRUCTURES.length;
@@ -124,7 +127,7 @@ export class Viewer {
 	private stateData = new Uint8Array(N * 4);
 	private state = new THREE.DataTexture(this.stateData, N, 1);
 	private base = new Float32Array(N);
-	private layers: Layers = { outer: true, deep: true, joint: true, bone: true };
+	private layers: Layers = { skin: false, outer: true, deep: true, joint: true, bone: true };
 	private selected = new Set<number>();
 	private props = new THREE.Group();
 	private updateProps: () => void = () => {};
@@ -160,6 +163,7 @@ export class Viewer {
 		this.controls.enableDamping = true;
 		this.controls.minDistance = 0.25;
 		this.controls.maxDistance = 9;
+		this.controls.maxPolarAngle = 1.8; // đừng chui xuống dưới sàn
 		this.controls.addEventListener('start', () => (this.tween = null));
 		this.scene.add(this.skel.bones[0], this.body, this.props, (this.ground = this.floor()));
 		this.ro = new ResizeObserver(() => this.resize());
@@ -169,24 +173,48 @@ export class Viewer {
 		this.raf = requestAnimationFrame(this.loop);
 	}
 
-	async load(url: string, onprogress?: (f: number) => void) {
+	private async file(url: string, onprogress?: (f: number) => void) {
 		const res = await fetch(url);
-		if (!res.ok || !res.body) throw new Error('Không tải được bộ xương');
+		if (!res.ok || !res.body) throw new Error('Không tải được hình 3D');
 		const total = +(res.headers.get('content-length') ?? 0); let got = 0;
 		const count = new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({ transform: (c, t) => { got += c.length; if (total) onprogress?.(Math.min(1, got / total)); t.enqueue(c); } });
 		let buf = await new Response(res.body.pipeThrough(count)).arrayBuffer();
 		// Có máy chủ tự giải nén .bin, có máy chủ không: nhìn hai byte đầu của gzip
 		const h = new Uint8Array(buf, 0, 2);
 		if (h[0] === 0x1f && h[1] === 0x8b) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-		const b = unpack(buf), g = new THREE.BufferGeometry();
+		return buf;
+	}
+	private skin?: Body;
+	private wanted?: Sex;
+	private gone = false;
+	/** Thân ngoài (da, tóc, đồ tập) nam hoặc nữ, chỉ tải khi người dùng bật */
+	async loadBody(root: string, sex: Sex) {
+		if (this.wanted === sex) return;
+		this.wanted = sex;
+		try {
+			const [buf, ...tex] = await Promise.all([this.file(`${root}body-${sex}.bin?v=${FIT.v}`), ...['skin', 'hair', 'face'].map((n) => new THREE.TextureLoader().loadAsync(`${root}${n}-${sex}.webp?v=${FIT.v}`))]);
+			if (this.gone || this.wanted !== sex) return;
+			this.skin?.dispose();
+			this.skin = new Body(buf, tex as [THREE.Texture, THREE.Texture, THREE.Texture], this.inv); this.scene.add(this.skin.group);
+			this.skinPosed = false; this.dirty = true;
+		} catch (e) { if (this.wanted === sex) this.wanted = undefined; throw e; }
+	}
+	private skinPosed = false;
+	private sex: Sex = 'm';
+	/** Cơ vừa với thân nam hay nữ */
+	setSex(sex: Sex) { if (sex === this.sex) return; this.sex = sex; if (!this.fibres) return; this.fibres.refit(FIT[sex]); this.fibres.update(this.world, this.pull); this.dirty = true; }
+
+	async load(url: string, onprogress?: (f: number) => void) {
+		const b = unpack(await this.file(url, onprogress)), g = new THREE.BufferGeometry();
 		g.setAttribute('position', new THREE.BufferAttribute(b.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(b.nor, 3)); g.setAttribute('aAo', new THREE.BufferAttribute(b.ao, 1)); g.setAttribute('_sid', new THREE.BufferAttribute(b.sid, 1)); g.setAttribute('aJoint', new THREE.BufferAttribute(b.joint, 1));
 		g.setIndex(new THREE.BufferAttribute(b.idx, 1));
+		this.bones = g;
 		// Tâm và cỡ của từng xương, để đưa máy quay tới khi tìm theo tên
 		const span = new Map<number, THREE.Box3>(), at = new THREE.Vector3();
 		for (let i = 0; i < b.sid.length; i++) { let s = span.get(b.sid[i]); if (!s) { span.set(b.sid[i], (s = new THREE.Box3())); STRUCTURES[b.sid[i]].j = b.joint[i]; } s.expandByPoint(at.fromArray(b.pos, i * 3)); }
 		for (const [i, s] of span) { STRUCTURES[i].c = s.getCenter(at).toArray(); STRUCTURES[i].r = s.getSize(at).length() / 2; }
 		const list = STRUCTURES.flatMap((s, sid) => (s.def && s.s !== 'M' ? [{ def: s.def, sid, side: s.s }] : []));
-		this.fibres = new Fibres(list, (n) => JOINTS.findIndex((j) => j.name === n), JOINTS.map(() => new THREE.Matrix4()));
+		this.fibres = new Fibres(list, (n) => JOINTS.findIndex((j) => j.name === n), JOINTS.map(() => new THREE.Matrix4()), FIT[this.sex]);
 		const mat = (o: THREE.ShaderMaterialParameters, u = {}) => { const m = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, side: THREE.DoubleSide, uniforms: { ...this.uni, ...u }, ...o }); this.mats.push(m); return m; };
 		const bones = new THREE.Mesh(g, mat({ defines: { JOINTS: JOINTS.length } })), flesh = new THREE.Mesh(this.fibres.geo, mat({ defines: { FLESH: 1, ALONG: `${ALONG}.` } }, { uLine: { value: this.fibres.tex } }));
 		bones.frustumCulled = flesh.frustumCulled = false;
@@ -226,7 +254,11 @@ export class Viewer {
 			this.stateData[o + 3] = this.stretch || dig ? 255 : 0;
 		}
 		this.state.needsUpdate = true;
+		const skin = this.layers.skin && !!this.skin && !only;
+		if (this.skin) this.skin.group.visible = skin;
+		this.uni.uMuscle.value = skin ? this.tone[1] : this.tone[0];
 	}
+	private tone = ['#b7c4b4', '#a35c50'].map((h) => new THREE.Color().setStyle(h, THREE.LinearSRGBColorSpace));
 
 	// ── Chuyển động ──
 	setMotion(m: Motion | null, gear: Gear = null, refit = true, kit: Kit | null = null) {
@@ -250,6 +282,30 @@ export class Viewer {
 		this.updateProps();
 		this.dirty = true;
 	}
+	// ── Kéo thả cơ thể ──
+	private held: { joint: string; at: [number, number, number]; start: THREE.Vector3; hit: THREE.Vector3; plane: THREE.Plane } | null = null;
+	private ray = new THREE.Raycaster();
+	private aimAt(x: number, y: number) { const r = this.renderer.domElement.getBoundingClientRect(); this.ray.setFromCamera(new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, 1 - ((y - r.top) / r.height) * 2), this.camera); return this.ray.ray; }
+	/** Nắm phần cơ thể dưới con trỏ; trả về false nếu trỏ ra ngoài thân */
+	grab(x: number, y: number, touch = false): boolean {
+		const g = this.bones; if (!g) return false;
+		const on = this.pick(x, y) >= 0, ray = this.aimAt(x, y), P = g.attributes.position, J = g.attributes.aJoint, v = new THREE.Vector3(), eye = this.camera.position, mid = eye.distanceTo(this.controls.target); let best = 1, at = -1;
+		for (let i = 0; i < P.count; i += 7) { v.fromBufferAttribute(P, i).applyMatrix4(this.world[J.getX(i)]); const d = ray.distanceToPoint(v), c = d + 0.12 * (v.distanceTo(eye) - mid + 1); if (d < (on ? 0.13 : touch ? 0.075 : 0.04) && c < best) { best = c; at = i; } }
+		if (at < 0) return false;
+		v.fromBufferAttribute(P, at); const joint = JOINTS[J.getX(at)].name, p = v.toArray() as [number, number, number], start = worldPoint(this.skel, joint, p), plane = new THREE.Plane().setFromNormalAndCoplanarPoint(this.camera.getWorldDirection(new THREE.Vector3()), start), hit = ray.intersectPlane(plane, new THREE.Vector3());
+		if (!hit) return false;
+		this.held = { joint, at: p, start, hit, plane }; this.tween = null; this.controls.enabled = false;
+		return true;
+	}
+	/** Kéo tới vị trí con trỏ, trả về tư thế mới */
+	drag(x: number, y: number, both: boolean): FullPose | null {
+		const h = this.held, q = h && this.aimAt(x, y).intersectPlane(h.plane, new THREE.Vector3()); if (!h || !q) return null;
+		this.pose = reach(this.skel, this.pose, h.joint, h.at, q.sub(h.hit).add(h.start), both); this.posed = this.dirty = true;
+		return this.pose;
+	}
+	drop() { this.held = null; this.controls.enabled = true; }
+	private bones?: THREE.BufferGeometry;
+
 	private glide: { from: number; to: number; k: number; s: number; done: () => void } | null = null;
 	/** Trôi tới một mốc rồi dừng, để thấy cử động ở giữa hai mốc */
 	stepTo(progress: number, done: () => void) {
@@ -339,7 +395,7 @@ export class Viewer {
 		// Chừa chỗ cho thanh điều khiển ở mép dưới
 		const t1 = this.view.center.clone(), drop = d * f * (this._inset ? (bottom - top) / H : small ? 0.13 : 0.06);
 		if (this.view.top) t1.add(new THREE.Vector3(Math.sin(a) * drop, 0, Math.cos(a) * drop)); else t1.y -= drop;
-		const p1 = t1.clone().add(this.view.top ? new THREE.Vector3(Math.sin(a) * d * 0.09, d, Math.cos(a) * d * 0.09) : new THREE.Vector3(Math.sin(a) * d, d * 0.1, Math.cos(a) * d));
+		const p1 = t1.clone().add(this.view.top ? new THREE.Vector3(Math.sin(a) * d * 0.09, d, Math.cos(a) * d * 0.09) : new THREE.Vector3(Math.sin(a) * d, d * (this.motion ? 0.1 : 0.035), Math.cos(a) * d));
 		if (instant || this.reduced) { this.camera.position.copy(p1); this.controls.target.copy(t1); this.controls.update(); this.dirty = true; }
 		else this.tween = { p0: this.camera.position.clone(), p1, t0: this.controls.target.clone(), t1, k: 0 };
 	}
@@ -444,10 +500,14 @@ export class Viewer {
 			this.world.forEach((m, i) => m.multiplyMatrices(this.skel.bones[i].matrixWorld, this.inv[i]));
 			for (let i = 0; i < N; i++) this.pull[i] = this.stretch ? 0 : this.base[i] * this.effort;
 			this.fibres.update(this.world, this.pull);
+			this.skinPosed = false;
 		}
+		if (this.skin?.group.visible && !this.skinPosed) { this.skinPosed = true; this.skin.pose(this.world); }
 		this.renderer.render(this.scene, this.camera);
 	}
 	dispose() {
+		this.gone = true;
+		this.skin?.dispose();
 		cancelAnimationFrame(this.raf);
 		this.ro.disconnect();
 		this.controls.dispose();

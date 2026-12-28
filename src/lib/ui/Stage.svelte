@@ -7,7 +7,9 @@
 	import { anglesOf, stepAt, stepsOf } from '#lib/body/steps.ts';
 	import { jointMoves } from '#lib/data/analysis.ts';
 	import { activation, muscleOf, nameOf, PARTS, partsOf, type Load } from '#lib/data/muscles.ts';
+	import { STRUCTURES } from '#lib/body/structures.ts';
 	import { stage } from '#lib/stage.svelte.ts';
+	import { draft } from '#lib/workout.svelte.ts';
 
 	let { asleep = false, compact = false }: { asleep?: boolean; compact?: boolean } = $props();
 	let host: HTMLElement;
@@ -71,9 +73,14 @@
 	// Hình phải nằm lọt giữa hàng nút trên và cụm nút dưới. Luôn chừa sẵn chỗ cho dòng chữ hiện lúc dừng.
 	$effect(() => { if (viewer) viewer.inset = !mini && motion && barH ? [narrow ? 48 : 62, untrack(() => barH + (stage.playing && steps.length ? 30 : 0)) + 2] : null; });
 	$effect(() => { viewer?.setLayers({ ...stage.layers }); });
+	const sex = $derived(stage.sex ?? draft.profile?.sex ?? 'm');
+	$effect(() => { viewer?.setSex(sex); });
+	$effect(() => { if (viewer && status === 'ready' && stage.layers.skin) viewer.loadBody(resolve('/') + 'model/', sex).catch(() => { stage.layers.skin = false; }); });
 	$effect(() => { if (viewer) viewer.only = stage.alone; });
 	$effect(() => { if (viewer) { viewer.playing = stage.playing; viewer.speed = stage.speed; } });
-	$effect(() => { viewer?.setActivation(scene.kind === 'map' ? new Map((scene.focus ? partsOf(scene.focus) : []).map((p) => [p, 1])) : activation(scene.loads.map((l) => scene.kind === 'pose' ? { ...l, heads: undefined, level: l.level * scene.effort } : l)), scene.kind === 'motion' && scene.stretch); });
+	$effect(() => { viewer?.setActivation(oneSide(scene.kind === 'map' ? new Map((scene.focus ? partsOf(scene.focus) : []).map((p) => [p, 1])) : activation(scene.loads.map((l) => scene.kind === 'pose' ? { ...l, heads: undefined, level: l.level * scene.effort } : l))), scene.kind === 'motion' && scene.stretch); });
+	/** Chỉ một tay hay một chân làm việc thì không tô bên kia */
+	const oneSide = (m: Map<number, number>) => { const side = scene.kind === 'pose' ? scene.side : undefined; return side ? new Map([...m].filter(([p]) => STRUCTURES[p].s === 'M' || STRUCTURES[p].s === side)) : m; };
 	const motionKey = $derived(scene.kind === 'motion' ? scene.exercise.id : '');
 	$effect(() => {
 		if (!viewer) return;
@@ -83,6 +90,7 @@
 	let poseKey = '';
 	$effect(() => {
 		if (!viewer || scene.kind !== 'pose') { poseKey = ''; return; }
+		if (scene.drag && poseKey === scene.key) return; // hình tự giữ tư thế trong lúc kéo
 		if (poseKey !== scene.key) viewer.setMotion(null, null, false);
 		viewer.setPose(scene.pose, scene.anchor, scene.y);
 		if (poseKey !== scene.key) { poseKey = scene.key; viewer.fit(scene.cam); viewer.setPose(scene.pose, scene.anchor, scene.y); }
@@ -97,8 +105,19 @@
 
 	// Phân biệt click với kéo xoay
 	let down = { x: 0, y: 0, n: 0 };
+	const free = $derived(scene.kind === 'pose' && !mini ? scene.drag : undefined);
+	let hold = $state(false), next: [number, number] | null = null;
+	/** Bắt trước điều khiển xoay: trúng người thì kéo người, trúng nền thì xoay hình */
+	const seize = (e: PointerEvent) => { if (!free || !viewer || !e.isPrimary || e.button) return; if (viewer.grab(e.clientX, e.clientY, e.pointerType === 'touch')) { hold = true; free.start(); host.setPointerCapture(e.pointerId); } };
+	const pull = (e: PointerEvent) => {
+		if (Math.hypot(e.clientX - down.x, e.clientY - down.y) < 4 && !next) return;
+		const wait = !!next; next = [e.clientX, e.clientY]; if (wait) return;
+		requestAnimationFrame(() => { const n = next; next = null; const p = hold && n && viewer?.drag(n[0], n[1], !!free?.both); if (p) free?.move(p); });
+	};
+	const letGo = () => { if (hold) { hold = false; next = null; viewer?.drop(); } };
 	const press = (e: PointerEvent) => { down = { x: e.clientX, y: e.clientY, n: down.n + 1 }; hover.sid = -1; };
 	const release = (e: PointerEvent) => {
+		letGo();
 		down.n = Math.max(0, down.n - 1);
 		if (!viewer || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
 		if (mini) { stage.mini = false; return; }
@@ -108,19 +127,20 @@
 	};
 	let queued = false;
 	const move = (e: PointerEvent) => {
+		if (hold) { pull(e); return; }
 		if (!viewer || coarse || e.buttons || queued) return;
 		queued = true;
 		const { clientX: x, clientY: y } = e;
 		requestAnimationFrame(() => { queued = false; const r = host.getBoundingClientRect(); hover = { sid: viewer!.pick(x, y), x: x - r.left, y: y - r.top }; });
 	};
-	const layers = [['outer', 'Cơ nông'], ['deep', 'Cơ sâu'], ['joint', 'Dây chằng'], ['bone', 'Xương']] as const;
+	const layers = [['skin', 'Da'], ['outer', 'Cơ nông'], ['deep', 'Cơ sâu'], ['joint', 'Dây chằng'], ['bone', 'Xương']] as const;
 </script>
 
 {#snippet lone()}<button class="lone" aria-pressed={stage.alone} onclick={() => (stage.alone = !stage.alone)}>Tách riêng</button>{/snippet}
 
 <section class={["stage", { mini }]} aria-label="Mô hình 3D cơ xương">
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
-	<div class={["canvas", { hit: hover.sid >= 0 }]} bind:this={host} onpointerdown={press} onpointerup={release} onpointermove={move} onpointercancel={() => (down.n = 0)} onpointerleave={() => (hover.sid = -1)}></div>
+	<div class={["canvas", { hit: hover.sid >= 0, free, hold }]} bind:this={host} onpointerdowncapture={seize} onpointerdown={press} onpointerup={release} onpointermove={move} onpointercancel={() => { down.n = 0; letGo(); }} onpointerleave={() => (hover.sid = -1)}></div>
 
 	{#if status !== 'ready'}
 		<div class="status" role="status">
@@ -168,7 +188,7 @@
 				</div>
 			{/if}
 			<div class="layers">
-				{#each layers as [k, label] (k)}<label><input type="checkbox" bind:checked={stage.layers[k]} />{label}</label>{/each}
+				{#each layers as [k, label] (k)}<label><input type="checkbox" bind:checked={stage.layers[k]} />{label}</label>{#if k === 'skin' && stage.layers.skin}<button class="sex" onclick={() => (stage.sex = sex === 'm' ? 'f' : 'm')}>{sex === 'm' ? 'Xem nữ' : 'Xem nam'}</button>{/if}{/each}
 				{#if scene.kind !== 'map'}
 					<span class="key">{#if scene.kind === 'motion' && scene.stretch}<i class="o"></i>Đang giãn{:else if scene.kind === 'groups' && scene.rest}<i></i>Cần nghỉ <i class="s"></i>Sắp hồi phục{:else}<i></i>Cơ chính <i class="s"></i>Cơ phụ{/if}</span>
 				{/if}
@@ -183,6 +203,8 @@
 	.stage.mini .canvas { touch-action: pan-y; cursor: pointer; }
 	.fold { position: absolute; z-index: 2; top: .6rem; right: .6rem; min-height: 2.75rem; padding: .2rem .55rem; background: var(--paper); }
 	.canvas.hit { cursor: pointer; }
+	.canvas.free.hit { cursor: grab; }
+	.canvas.free.hold { cursor: grabbing; }
 	.canvas:active { cursor: grabbing; }
 	.canvas :global(canvas) { display: block; }
 	.status { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .75rem; text-align: center; padding: 2rem; pointer-events: none; }
@@ -212,6 +234,7 @@
 	.play button { min-width: 4.2rem; }
 	.layers { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; width: fit-content; background: var(--stock); padding: 0 .5rem; margin-left: -.5rem; }
 	.layers label { display: flex; gap: .4rem; align-items: center; cursor: pointer; min-height: 1.75rem; }
+	.sex { min-height: 1.75rem; padding: 0 .5rem; }
 	.key { display: flex; align-items: center; gap: .4rem; }
 	i { width: 1rem; height: 1rem; background: var(--red); display: inline-block; }
 	i.s { background: color-mix(in srgb, var(--red) 58%, #b7c4b4); margin-left: .5rem; }

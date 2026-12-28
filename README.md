@@ -35,13 +35,15 @@ Bản desktop: `cd desktop && npm install && npm run linux` hoặc `npm run wind
 
 ## Giấy phép
 
-- Mã nguồn và hình 3D: [MIT](LICENSE).
+- Mã nguồn và hình 3D: [MIT](LICENSE). Lớp da, tóc, mắt, đồ tập (`static/model/{body,skin,hair,face}-*`) nắn từ dữ liệu [MakeHuman](https://github.com/makehumancommunity/makehuman) CC0.
 - `static/ai/food.onnx`, `static/ai/vectors.json`: **CC BY-NC-SA 4.0**, không dùng thương mại, xem [ml/README.md](ml/README.md). Bản cài có kèm model nên cũng chịu giới hạn này.
 - Bài tập: free-exercise-db (Unlicense). Dinh dưỡng: USDA SR Legacy (phạm vi công cộng).
 
 ## Cách hoạt động
 
 - `scripts/build-figure.ts`: dựng 143 khối xương từ `src/lib/body/own/skeleton.ts`, ghi `static/model/bones.bin` (khoảng 1 MB). Cơ khai trong `own/flesh.ts`, tính đường thớ theo tư thế ở `own/fibres.ts`, dựng bề mặt trên card đồ hoạ.
+- `scripts/build-body.ts <thư mục MakeHuman>`: nắn thân nam, nữ của MakeHuman theo khung xương, ghi `body-m.bin`, `body-f.bin`. `scripts/body-textures.py` làm ảnh da, tóc, mắt. Sau đó chạy `scripts/fit-body.ts m --ghi` rồi `f --ghi` để ép cơ nằm trong da và ghi `own/fit.json`.
+- `src/lib/body/drag.ts`: kéo thả cơ thể ở trang Khớp, giải góc khớp trong tầm vận động bình thường.
 - `src/lib/body/rig.ts`: khung xương và góc khớp theo thuật ngữ lâm sàng. Tâm hông và vai lấy bằng khớp mặt cầu vào chỏm xương.
 - `src/lib/body/motions.ts`: các mẫu chuyển động. Thêm mẫu mới bằng `rep('ten', 'Tên', tưThếĐầu, tưThếCuối, tuỳChọn)`.
 - `src/lib/data/joints.ts`, `muscles.ts`: bảng khớp, cơ chính, cơ phụ, chỗ bám.
@@ -55,7 +57,7 @@ Hồ sơ, kế hoạch và nhật ký nằm trong localStorage (khoá `pr.db`), 
 
 ## Giấy phép dữ liệu
 
-- Hình 3D (xương, cơ) do dự án tự dựng, không dùng mô hình của bên khác.
+- Xương và cơ do dự án tự dựng, không dùng mô hình của bên khác. Lớp da ngoài nắn từ dữ liệu MakeHuman (CC0).
 - Bài tập: free-exercise-db, Unlicense. Bản tiếng Việt dịch bằng máy (DeepSeek qua opencode).
 
 ## Ăn, ngủ, hồi phục

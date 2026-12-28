@@ -7,11 +7,13 @@ import { assets, immutable } from '$app/manifest';
 import { resolve } from '$app/paths';
 
 const CACHE = `pr-${version}`;
-/** Bộ chạy AI nặng, tên file có mã băm: giữ qua các bản cập nhật, chỉ tải khi chụp ảnh lần đầu */
+/** File nặng ít người cần ngay (bộ chạy AI, thân ngoài của hình 3D): giữ qua các bản cập nhật, chỉ tải khi dùng lần đầu */
 const HEAVY = 'pr-heavy';
 const link = resolve as (p: string) => string;
 const all = [...immutable, ...assets].map((a) => link(a.path)).filter((p) => !p.endsWith('/_headers')); // Cloudflare đọc file này chứ không phát ra
-const lazy = (p: string) => p.endsWith('.wasm') || p.includes('/ai/');
+/** File có ?v= là mã băm của nội dung: đổi file thì khoá đổi theo, không dùng nhầm bản cũ */
+const hashed = (p: string) => p.includes('/ai/') || /\/model\/(body|skin|hair|face)-/.test(p);
+const lazy = (p: string) => p.endsWith('.wasm') || hashed(p);
 const FILES = new Set(all), CORE = all.filter((p) => !lazy(p));
 const PAGES = ['/tuan', '/tien-bo', '/buoi-tap', '/an-ngu', '/bai-tap', '/', '/khop', '/ho-so', '/bat-dau', '/hoi-dap', '/nguon', '/cai-dat', '/rieng-tu'].map((p) => link(p));
 
@@ -34,8 +36,7 @@ self.addEventListener('fetch', (e) => {
 	if (!file && e.request.mode !== 'navigate') return;
 	e.respondWith((async () => {
 		const c = await caches.open(lazy(url.pathname) ? HEAVY : CACHE);
-		// Model có ?v= là mã băm: đổi model thì khoá đổi theo, không dùng nhầm bản cũ
-		const ai = url.pathname.includes('/ai/'), key = ai ? url.pathname + url.search : url.pathname;
+		const ai = hashed(url.pathname), key = ai ? url.pathname + url.search : url.pathname;
 		if (file) { const hit = await c.match(key); if (hit) return hit; }
 		try {
 			const r = await fetch(e.request);
