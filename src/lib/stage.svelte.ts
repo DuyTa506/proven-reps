@@ -7,7 +7,7 @@ export type Scene =
 	| { kind: 'map'; focus: string | null }
 	/** `rest`: đang tô mức mệt còn lại chứ không phải cơ của một bài */
 	| { kind: 'groups'; loads: Load[]; rest?: boolean }
-	| { kind: 'motion'; exercise: Exercise; loads: Load[]; stretch: boolean }
+	| { kind: 'motion'; exercise: Exercise; loads: Load[]; stretch: boolean; wrong?: number }
 	| { kind: 'pose'; pose: FullPose; anchor: Anchor; y: number; cam: number; key: string; loads: Load[]; effort: number };
 
 /** Hình 3D nằm ở layout và sống suốt phiên; mỗi trang chỉ đổi cảnh. */

@@ -1,0 +1,180 @@
+{
+	"Barbell_Full_Squat": [
+		{
+			"vi": "Gối chụm vào trong",
+			"why": "Hai gối chụm vào trong làm lực đẩy yếu đi và đầu gối phải chịu nhiều lực hơn.",
+			"fix": "đẩy hai gối ra ngoài theo hướng mũi chân khi hạ xuống.",
+			"a": { "habd": -10, "hrot": -26 }
+		}
+	],
+	"Bodyweight_Squat": [
+		{
+			"vi": "Nhấc gót khỏi sàn",
+			"why": "Nhấc gót khỏi sàn làm lực đẩy từ đùi yếu đi và đầu gối phải chịu nhiều lực hơn.",
+			"fix": "giữ cả bàn chân áp sàn và dồn lực qua giữa bàn chân khi đứng lên.",
+			"a": { "flat": 0, "ankle": -30, "toe": 30 }
+		}
+	],
+	"Barbell_Deadlift": [
+		{
+			"vi": "Lưng cong tròn",
+			"why": "Lưng cong tròn đẩy lực sang lưng dưới và làm bạn khó giữ thân khi tạ nặng.",
+			"fix": "siết bụng, giữ lưng phẳng và ưỡn ngực nhẹ trước khi kéo.",
+			"a": { "flex": 34 },
+			"b": { "flex": 10 }
+		}
+	],
+	"Romanian_Deadlift": [
+		{
+			"vi": "Gập gối quá nhiều, thành squat",
+			"why": "Gập gối quá nhiều biến bài gập hông thành ngồi xổm, cơ đùi sau làm việc ít hơn.",
+			"fix": "đẩy hông ra sau, chỉ gập gối nhẹ và hạ tạ sát chân.",
+			"a": { "pitch": 38, "hip": 130, "knee": 118, "nflex": -12, "elev": 38 }
+		}
+	],
+	"Barbell_Bench_Press_-_Medium_Grip": [
+		{
+			"vi": "Khuỷu bè ngang vai",
+			"why": "Khuỷu bè ngang vai đặt vai vào thế khó giữ khi tạ nặng và lực đẩy từ ngực yếu đi.",
+			"fix": "xếp khuỷu chếch dưới tạ, gần thân hơn khi hạ xuống.",
+			"a": { "elev": 88, "plane": 90, "elbow": 92 }
+		}
+	],
+	"Dumbbell_Bench_Press": [
+		{
+			"vi": "Chỉ hạ nửa chừng",
+			"why": "Chỉ hạ nửa chừng làm ngực không kéo căng hết cỡ nên cơ ngực làm việc ít hơn.",
+			"fix": "hạ tạ xuống ngang ngực rồi mới đẩy lên.",
+			"a": { "elev": 76, "plane": 40, "elbow": 51 }
+		}
+	],
+	"Pushups": [
+		{
+			"vi": "Hông võng xuống",
+			"why": "Hông võng xuống làm cơ bụng làm việc ít hơn và lưng dưới phải chịu lực nhiều hơn.",
+			"fix": "siết cơ bụng và giữ thân thẳng từ đầu tới gót chân.",
+			"a": { "pitch": 88, "flex": -24 }
+		}
+	],
+	"Plank": [
+		{
+			"vi": "Hông võng xuống",
+			"why": "Hông võng xuống làm cơ bụng làm việc ít hơn và lưng dưới phải chịu lực nhiều hơn.",
+			"fix": "siết cơ bụng và giữ hông ngang vai, thân thẳng từ đầu tới gót chân.",
+			"all": { "flex": -24, "elev": 80, "elbow": 75 }
+		},
+		{
+			"vi": "Mông chổng lên",
+			"why": "Mông chổng lên làm cơ bụng làm việc ít hơn và vai phải chịu nhiều lực hơn.",
+			"fix": "hạ hông xuống ngang vai và giữ thân thẳng từ đầu tới gót chân.",
+			"all": { "flex": 20, "hip": 22 }
+		}
+	],
+	"Standing_Dumbbell_Press": [
+		{
+			"vi": "Ngả lưng ra sau",
+			"why": "Ngả lưng ra sau làm lưng dưới phải chịu nhiều lực hơn và vai khó đẩy thẳng lên.",
+			"fix": "siết bụng, giữ thân thẳng rồi đẩy tạ lên qua đầu.",
+			"all": { "flex": -24 }
+		}
+	],
+	"Side_Lateral_Raise": [
+		{
+			"vi": "Nhún vai lên sát tai",
+			"why": "Nhún vai làm cơ vai bên làm việc ít hơn, còn cơ vai trên và cổ phải gồng để giữ tạ.",
+			"fix": "hạ hai vai xuống thấp, giữ cổ thả lỏng rồi nâng tạ ngang vai.",
+			"all": { "shrug": 14 },
+			"b": { "shrug": 30 }
+		}
+	],
+	"Barbell_Curl": [
+		{
+			"vi": "Đung đưa thân để hất tạ",
+			"why": "Đung đưa thân để hất tạ làm cơ tay trước làm việc ít hơn và lưng dưới phải gánh thêm lực.",
+			"fix": "đứng yên, ép khuỷu vào thân và chỉ cuốn cẳng tay lên.",
+			"a": { "flex": 9 },
+			"b": { "flex": -20 }
+		}
+	],
+	"Triceps_Pushdown": [
+		{
+			"vi": "Khuỷu rời khỏi thân",
+			"why": "Khuỷu rời khỏi thân làm cơ tay sau khó kéo hết biên độ nên làm việc ít hơn.",
+			"fix": "ép khuỷu sát hai bên thân và chỉ duỗi cẳng tay xuống.",
+			"all": { "elev": 32, "plane": 52 }
+		}
+	],
+	"Wide-Grip_Lat_Pulldown": [
+		{
+			"vi": "Ngả người ra sau quá nhiều",
+			"why": "Ngả người ra sau quá nhiều làm cơ xô làm việc ít hơn và lưng dưới phải chịu thêm lực.",
+			"fix": "ngồi hơi ngả nhẹ, giữ ngực hướng lên và kéo khuỷu tay xuống hai bên.",
+			"all": { "flex": -30 }
+		}
+	],
+	"Pullups": [
+		{
+			"vi": "Chỉ kéo nửa chừng",
+			"why": "Chỉ kéo nửa chừng làm cơ xô co chưa hết biên độ nên làm việc ít hơn.",
+			"fix": "kéo người lên tới khi cằm gần xà rồi hạ xuống chậm.",
+			"b": {
+				"elev": 105,
+				"plane": 68,
+				"elbow": 75,
+				"reach": {
+					"handL": ["shoulderL", 0.14, 0.34, 0.15],
+					"handR": ["shoulderR", -0.14, 0.34, 0.15]
+				}
+			}
+		}
+	],
+	"Bent_Over_Barbell_Row": [
+		{
+			"vi": "Lưng cong tròn",
+			"why": "Lưng cong tròn đẩy lực sang lưng dưới và làm bạn khó giữ thân khi tạ nặng.",
+			"fix": "siết bụng, giữ lưng phẳng và kéo tạ về phía bụng.",
+			"all": { "flex": 34 }
+		}
+	],
+	"One-Arm_Dumbbell_Row": [
+		{
+			"vi": "Xoay cả thân theo tạ",
+			"why": "Xoay cả thân theo tạ làm cơ lưng xô làm việc ít hơn và cột sống phải chịu lực xoắn.",
+			"fix": "giữ hông và vai yên, chỉ kéo khuỷu tay về phía hông.",
+			"all": { "reach": { "handR": [-0.34, 0.46, 0.55] } },
+			"b": { "twist": 34 }
+		}
+	],
+	"Seated_Cable_Rows": [
+		{
+			"vi": "Ngả người lấy đà",
+			"why": "Ngả người lấy đà làm cơ lưng xô làm việc ít hơn và lưng dưới phải chịu lực kéo.",
+			"fix": "ngồi thẳng, giữ thân yên và kéo tay cầm về phía bụng.",
+			"b": { "flex": -38, "reach": { "handL": ["chest", 0.07, -0.09, 0.11], "handR": ["chest", -0.07, -0.09, 0.11] } }
+		}
+	],
+	"Dumbbell_Lunges": [
+		{
+			"vi": "Gối trước chụm vào trong",
+			"why": "Gối trước chụm vào trong làm đầu gối chịu nhiều lực hơn và lực đẩy từ đùi yếu đi.",
+			"fix": "đẩy gối trước ra ngoài theo hướng mũi chân, giữ gối ngay trên bàn chân.",
+			"a": { "l": { "habd": -20, "hrot": -20 } }
+		}
+	],
+	"Barbell_Hip_Thrust": [
+		{
+			"vi": "Ưỡn lưng ở trên cùng",
+			"why": "Ưỡn lưng ở trên cùng làm cơ mông co chưa hết nên làm việc ít hơn, còn lưng dưới phải chịu nhiều lực hơn.",
+			"fix": "siết mông và hơi đưa xương chậu vào trong ở trên cùng.",
+			"b": { "pitch": -86, "flex": -18, "hip": -6 }
+		}
+	],
+	"Crunches": [
+		{
+			"vi": "Kéo cổ gập về trước",
+			"why": "Kéo cổ gập về trước làm cơ bụng làm việc ít hơn, còn cổ và vai phải gánh lực kéo.",
+			"fix": "thả lỏng cổ, đặt tay nhẹ hai bên đầu và gập bụng để nâng vai lên.",
+			"b": { "nflex": 46 }
+		}
+	]
+}

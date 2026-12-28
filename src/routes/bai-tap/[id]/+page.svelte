@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { motionOf } from '#lib/body/moves.ts';
+	import { mistakesOf, motionOf } from '#lib/body/moves.ts';
 	import { BY_ID, EQUIP, EXERCISES, LEVEL, CATEGORY } from '#lib/data/exercises.ts';
 	import { shortName } from '#lib/data/heads.ts';
 	import { GROUPS, loads } from '#lib/data/muscles.ts';
@@ -11,16 +11,22 @@
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
 	const e = $derived(BY_ID.get(data.id)!), motion = $derived(motionOf(e));
+	const wrongs = $derived(mistakesOf(e));
 	const list = $derived(loads(e.p, e.s, motion));
 	const stretch = $derived(!!motion.stretch || e.c === 'stretching');
 	const moves = $derived(jointMoves(motion));
 	let english = $state(false);
 	let broken = $state(false);
+	let wrong = $state<number | undefined>(undefined);
 	const steps = $derived(english || !data.steps ? data.en : data.steps);
 	const similar = $derived(EXERCISES.filter((x) => x.id !== e.id && x.p[0] === e.p[0] && x.m === e.m).slice(0, 5));
 	const added = $derived(draft.items.some((i) => i.id === e.id));
 	const live = $derived(stage.scene.kind === 'motion' ? stage.effort : 0);
-	$effect(() => { broken = false; stage.playing = true; show({ kind: 'motion', exercise: e, loads: list, stretch }); });
+	$effect(() => { broken = false; stage.playing = true; wrong = undefined; show({ kind: 'motion', exercise: e, loads: list, stretch }); });
+	const setWrong = (i: number | undefined) => {
+		wrong = i;
+		if (stage.scene.kind === 'motion' && stage.scene.exercise.id === e.id) stage.scene = { ...stage.scene, wrong: i };
+	};
 	const IMG = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
 </script>
 
@@ -36,6 +42,24 @@
 		<div><dt>Dụng cụ</dt><dd>{EQUIP[e.q]}</dd></div><div><dt>Trình độ</dt><dd>{LEVEL[e.l]}</dd></div><div><dt>Loại</dt><dd>{CATEGORY[e.c]}</dd></div>
 	</dl>
 	<div>{#if draft.active}<a class="button solid" href={resolve('/buoi-tap')}>Về buổi đang tập</a>{/if}{#if !draft.locked(e.id)}<button class={{ solid: !added && !draft.active }} onclick={() => draft.toggle(e.id)}>{added ? 'Bỏ khỏi buổi tập' : 'Thêm vào buổi tập'}</button>{/if}</div>
+
+	{#if wrongs.length}
+		<section>
+			<h2>Lỗi hay gặp</h2>
+			<div class="mistakes" role="group" aria-label="Chọn dáng đúng hay sai">
+				<button aria-pressed={wrong === undefined} onclick={() => setWrong(undefined)}>Đúng</button>
+				{#each wrongs as w, i (w.vi)}<button aria-pressed={wrong === i} onclick={() => setWrong(i)}>{wrongs.length === 1 ? 'Sai' : `Sai ${i + 1}`}</button>{/each}
+			</div>
+			{#if wrong !== undefined}
+				{@const w = wrongs[wrong]}
+				<div class="wrongnote">
+					<p><strong>{w.vi}</strong></p>
+					<p>{w.why}</p>
+					<p>Sửa: {w.fix}</p>
+				</div>
+			{/if}
+		</section>
+	{/if}
 
 	<section>
 		<h2>{stretch ? 'Cơ được giãn' : 'Cơ hoạt động'}</h2>
@@ -105,6 +129,12 @@
 	ol { counter-reset: s; display: grid; gap: .75rem; max-width: 62ch; margin-bottom: 1rem; }
 	ol li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; }
 	ol li::before { content: counter(s); font: 400 1.25rem/1.2 var(--slab); }
+	.mistakes { display: flex; flex-wrap: wrap; gap: .4rem; }
+	.mistakes button { min-height: 2.75rem; min-width: 4.5rem; }
+	.mistakes button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+	.wrongnote { display: grid; gap: .25rem; margin-top: .7rem; max-width: 62ch; }
+	.wrongnote strong { color: var(--red-ink); }
+	.wrongnote p:last-child { font-weight: 600; }
 	.photos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .6rem; background: var(--stock); }
 	.one { grid-template-columns: 1fr; max-width: 32rem; }
 	img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; display: block; }

@@ -2,6 +2,7 @@ import { fullPose, lerpPose, type FullPose, type LimbPose, type Pose } from './r
 import { MOTIONS, type At, type Bar, type Frame, type Motion, type Prop } from './motions.ts';
 import { kitOf, type Kit } from './kit.ts';
 import raw from '../data/moves.json' with { type: 'json' };
+import missRaw from '../data/mistakes.json' with { type: 'json' };
 import type { Exercise } from '#lib/data/exercises.ts';
 
 /**
@@ -80,6 +81,20 @@ const MOVES = raw as unknown as Record<string, Move>, seen = new Map<string, Pla
 export function played(e: Exercise): Played {
 	let p = seen.get(e.id);
 	if (!p) seen.set(e.id, (p = playMove(e, resolveMove(e.id, MOVES))));
+	return p;
+}
+export type Mistake = { vi: string; why: string; fix: string; cam?: number; move: Move };
+const MISTAKES = missRaw as unknown as Record<string, Mistake[]>, wrongSeen = new Map<string, Played>();
+export const mistakesOf = (e: Exercise) => MISTAKES[e.id] ?? [];
+/** Động tác lỗi thứ `i` của bài, đã giải sẵn */
+export function wrongPlayed(e: Exercise, i: number): Played {
+	const key = `${e.id}:${i}`;
+	let p = wrongSeen.get(key);
+	if (!p) {
+		const w = mistakesOf(e)[i];
+		if (!w) throw new Error(`${e.id}: không có lỗi ${i}`);
+		wrongSeen.set(key, (p = playMove(e, w.move)));
+	}
 	return p;
 }
 export const motionOf = (e: Exercise) => played(e).motion;
