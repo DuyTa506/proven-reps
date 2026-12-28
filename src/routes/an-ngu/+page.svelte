@@ -8,6 +8,7 @@
 	import { bedtime, ENERGY, readiness, SLEEP_REF, sleepGoal, sleepWeek, SORE } from '#lib/data/recovery.ts';
 	import { shot } from '#lib/shot.svelte.ts';
 	import { show } from '#lib/stage.svelte.ts';
+	import Ask from '#lib/ui/Ask.svelte';
 	import Snap from '#lib/ui/Snap.svelte';
 	import { draft } from '#lib/workout.svelte.ts';
 
@@ -240,6 +241,7 @@
 			</div>
 		</details>
 		<p class="note">Số của mỗi món là ước tính từ nguyên liệu và khẩu phần thông thường, thực tế mỗi quán một khác. <a href={resolve('/nguon')}>Cách tính</a></p>
+		<Ask place="an-ngu" />
 		{:else}
 		<section class="rest">
 			<h2>Ngủ và hồi phục</h2>
@@ -270,6 +272,7 @@
 				<p class="note">Cân 2–3 buổi sáng mỗi tuần. Đủ hai tuần thì app so trung bình và chỉnh calo cho đúng cơ thể bạn{kgNow ? `, hiện đang tính theo ${n1(kgNow)} kg` : ''}.</p>
 			{/if}
 		</section>
+		<Ask place="ngu" />
 		{/if}
 	</div>
 {/if}

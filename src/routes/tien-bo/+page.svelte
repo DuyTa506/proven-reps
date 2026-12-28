@@ -7,6 +7,7 @@
 	import { weekStart } from '#lib/data/program.ts';
 	import { records, recovery, review, series, streak } from '#lib/data/progress.ts';
 	import { show } from '#lib/stage.svelte.ts';
+	import Ask from '#lib/ui/Ask.svelte';
 	import { draft } from '#lib/workout.svelte.ts';
 
 	let ready = $state(false), now = $state(0), chosen = $state('');
@@ -102,6 +103,7 @@
 			</section>
 		{/if}
 	{/if}
+	<Ask place="tien-bo" />
 </article>
 
 <style>

@@ -20,7 +20,7 @@
 	onMount(watchInstall);
 	onMount(watchAccount);
 	/** Trang không cần hình 3D trên điện thoại */
-	const PLAIN = new Set(['/tuan', '/bai-tap', '/an-ngu', '/ho-so', '/nguon', '/cai-dat', '/rieng-tu']);
+	const PLAIN = new Set(['/tuan', '/bai-tap', '/an-ngu', '/ho-so', '/hoi-dap', '/nguon', '/cai-dat', '/rieng-tu']);
 	const narrow = new MediaQuery('max-width: 860px');
 	const quiet = $derived(stage.quiet || PLAIN.has(page.route.id ?? '') || (page.route.id === '/buoi-tap' && !draft.active));
 	/** Hình phẳng 24×24 cho thanh tab trên điện thoại */
@@ -62,7 +62,7 @@
 	<main bind:this={pane}>
 		{#if !draft.saved}<p class="warn" role="alert">Trình duyệt không cho lưu dữ liệu nên nhật ký sẽ mất khi đóng trang. Tắt chế độ ẩn danh hoặc giải phóng bộ nhớ.</p>{/if}
 		{@render children()}
-		<footer><a href={resolve('/ho-so')}>Hồ sơ và sao lưu</a>{#if !install.done}<a href={resolve('/cai-dat')}>Cài lên điện thoại</a>{/if}<a href={resolve('/nguon')}>Nguồn dữ liệu và giấy phép</a><a href={resolve('/rieng-tu')}>Quyền riêng tư</a></footer>
+		<footer><a href={resolve('/ho-so')}>Hồ sơ và sao lưu</a>{#if !install.done}<a href={resolve('/cai-dat')}>Cài lên điện thoại</a>{/if}<a href={resolve('/hoi-dap')}>Hỏi nhanh</a><a href={resolve('/nguon')}>Nguồn dữ liệu và giấy phép</a><a href={resolve('/rieng-tu')}>Quyền riêng tư</a></footer>
 	</main>
 </div>
 
