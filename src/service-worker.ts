@@ -33,14 +33,19 @@ self.addEventListener('fetch', (e) => {
 	const file = FILES.has(url.pathname);
 	if (!file && e.request.mode !== 'navigate') return;
 	e.respondWith((async () => {
-		const c = await caches.open(url.pathname.endsWith('.wasm') ? HEAVY : CACHE);
-		if (file) { const hit = await c.match(url.pathname); if (hit) return hit; }
+		const c = await caches.open(lazy(url.pathname) ? HEAVY : CACHE);
+		// Model có ?v= là mã băm: đổi model thì khoá đổi theo, không dùng nhầm bản cũ
+		const ai = url.pathname.includes('/ai/'), key = ai ? url.pathname + url.search : url.pathname;
+		if (file) { const hit = await c.match(key); if (hit) return hit; }
 		try {
 			const r = await fetch(e.request);
-			if (r.status === 200 && !r.redirected) e.waitUntil(c.put(url.pathname, r.clone()));
+			if (r.status === 200 && !r.redirected) {
+				const copy = r.clone();
+				e.waitUntil((async () => { await c.put(key, copy); if (ai) for (const k of await c.keys()) { const u = new URL(k.url); if (u.pathname === url.pathname && u.search !== url.search) await c.delete(k); } })());
+			}
 			return r;
 		} catch (err) {
-			const hit = await c.match(url.pathname);
+			const hit = await c.match(key);
 			if (hit) return hit;
 			throw err;
 		}

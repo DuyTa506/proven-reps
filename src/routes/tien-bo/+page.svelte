@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { deload, stalls, volumeAdvice, type Stall } from '#lib/data/coach.ts';
 	import { BY_ID } from '#lib/data/exercises.ts';
 	import { GROUPS } from '#lib/data/muscles.ts';
 	import { weekStart } from '#lib/data/program.ts';
@@ -17,6 +18,18 @@
 	const start = $derived(weekStart(now));
 	const cur = $derived(review(draft.history, draft.days, start)), prev = $derived(review(draft.history, draft.days, weekStart(start - 3 * 864e5)));
 	const weeks = $derived(streak(draft.history, now));
+	const profile = $derived(draft.profile);
+	const stalled = $derived(stalls(draft.history, now));
+	const volumes = $derived(volumeAdvice(draft.history, profile, now, draft.program?.days).slice(0, 4).map((v) => ({
+		...v,
+		text: v.kind === 'high'
+			? `${GROUPS[v.group]}: trung bình ${n1(v.avg)} hiệp mỗi tuần, khá nhiều. Nếu mỏi lâu hoặc chững tạ thì bớt vài hiệp.`
+			: !v.avg ? `${GROUPS[v.group]}: mấy tuần nay chưa tập, nên khoảng ${n0(v.goal)} hiệp mỗi tuần.`
+			: `${GROUPS[v.group]}: trung bình ${n1(v.avg)} hiệp mỗi tuần, nên khoảng ${n0(v.goal)}.`
+	})));
+	const stallText = (s: Stall) => s.unit === 'kg'
+		? `${s.sessions} buổi liền chưa vượt ${n1(Math.round(s.best * 2) / 2)} kg (ước 1 lần), đã ${s.days} ngày.`
+		: `${s.sessions} buổi liền chưa vượt ${n1(s.best)} lần, đã ${s.days} ngày.`;
 	const best = $derived([...records(draft.history)].flatMap(([id, b]) => { const e = BY_ID.get(id); return e ? [{ id, e, b }] : []; }).sort((a, b) => b.b.at - a.b.at));
 	const pick = $derived(chosen || best.find((x) => series(x.id, draft.history).length > 1)?.id || best[0]?.id || '');
 	const line = $derived(pick ? series(pick, draft.history).slice(-20) : []);
@@ -49,6 +62,23 @@
 				{:else}<p>Tất cả đã nghỉ đủ, tập nhóm nào cũng được.</p>{/if}
 				<p class="note">Ước theo số hiệp đã tập: nghỉ 24 giờ cộng 6 giờ mỗi hiệp, tối đa 72 giờ. Đây là quy tắc thực hành, không đo cơ thể bạn. Còn đau hay mỏi thì nghỉ thêm.</p>
 			</section>
+			{#if stalled.length || volumes.length}
+				<section>
+					<h2>Nên chỉnh gì</h2>
+					{#if stalled.length}
+						<ul class="tips">{#each stalled.slice(0, 3) as s (s.id)}<li><a href={resolve('/bai-tap/[id]', { id: s.id })}>{BY_ID.get(s.id)?.vi}</a>: {stallText(s)}</li>{/each}</ul>
+						<p>{profile?.goal === 'fat' ? 'Giữ được mức tạ khi đang giảm cân đã là tốt, bạn cứ tập đều như vậy.' : 'Bạn thử thêm 1 lần mỗi hiệp trước khi tăng tạ, nghỉ giữa hiệp lâu hơn, xem lại giấc ngủ và ăn đủ đạm.'}</p>
+						{#if deload(stalled, weeks)}
+							<p>Nhiều bài cùng chững. Thử một tuần nhẹ: giữ mức tạ, bớt khoảng một nửa số hiệp, rồi tập lại như cũ.</p>
+							<p class="note">Đây là kinh nghiệm thực hành, nghiên cứu chưa cho thấy tuần nhẹ giúp tăng cơ hơn.</p>
+						{/if}
+					{/if}
+					{#if volumes.length}
+						<ul class="tips">{#each volumes as v (v.group)}<li>{v.text}</li>{/each}</ul>
+						<p class="note">Tính trên các tuần đã trọn gần đây.</p>
+					{/if}
+				</section>
+			{/if}
 			<section>
 				<h2>Tuần này so với tuần trước</h2>
 				<table><thead><tr><th></th><th>Tuần này</th><th>Tuần trước</th></tr></thead><tbody>{#each rows as [name, a, b, f] (name)}<tr><th scope="row">{name}</th><td>{a === null ? 'Chưa ghi' : f(a)}</td><td>{b === null ? 'Chưa ghi' : f(b)}</td></tr>{/each}</tbody></table>
@@ -78,6 +108,8 @@
 	h2 { margin-bottom: .6rem; }
 	h3 { margin-top: .8rem; }
 	.note { margin-top: .5rem; }
+	.tips { display: grid; gap: .5rem; margin-bottom: .6rem; }
+	.tips li { background: var(--stock); padding: .45rem .65rem; }
 	.rows { display: grid; gap: .35rem; margin-bottom: .6rem; }
 	.rows li { display: grid; grid-template-columns: 7rem 1fr 4rem; gap: .8rem; align-items: center; }
 	.track { height: .8rem; background: var(--stock); }

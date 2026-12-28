@@ -30,6 +30,17 @@ describe('mục tiêu ăn', () => {
 		expect(advice(p, weeks(80, 80), { ...PREFS, adjustedAt: NOW - 5 * 864e5 }, NOW)).toBeNull(); expect(advice(p, {}, PREFS, NOW)).toBeNull();
 		expect(weightNow(p, weeks(80, 78), NOW)).toBeCloseTo(78);
 	});
+	it('đang tăng cân mà đã chạm sàn thì không khen là giảm hợp lý', () => {
+		const p = who({ goal: 'fat', sex: 'f', born: 1966, cm: 150, kg: 48, job: 'sit', days: [0], minutes: 15 }), low = { ...PREFS, adjust: -400 };
+		const up = advice(p, weeks(48, 48.3), low, NOW)!;
+		expect(up.change).toBe(0); expect(up.text).toContain('đang tăng'); expect(up.text).toContain('sàn an toàn'); expect(up.text).not.toContain('hợp lý');
+	});
+	it('mục tiêu phụ chỉ tính khi mục tiêu chính không đụng tới cân nặng', () => {
+		const base = who({ goal: 'health', kg: 80 });
+		expect(full({ ...base, goal2: 'fat' }).kcal).toBe(full({ ...base, goal: 'fat' }).kcal);
+		expect(full({ ...base, goal2: 'fat' }).notes.join()).toContain('mục tiêu phụ');
+		expect(full(who({ goal: 'muscle', goal2: 'fat' })).kcal).toBe(full(who({ goal: 'muscle' })).kcal);
+	});
 });
 describe('món ăn', () => {
 	it('số liệu khớp với đạm, bột, béo và nằm trong khoảng hợp lý', () => {

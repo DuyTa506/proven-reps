@@ -176,11 +176,11 @@
 			<section class="remove">
 				<h2>Xoá người này</h2>
 				<div class="row">
-					<button type="button" onclick={() => (confirmRemove = true)}>Xoá hồ sơ và nhật ký</button>
+					<button type="button" disabled={!!draft.active} onclick={() => (confirmRemove = true)}>Xoá hồ sơ và nhật ký</button>
 				</div>
 				{#if confirmRemove}
 					<div class="confirm">
-						<p>Xoá hồ sơ, kế hoạch và {draft.history.length} buổi tập của {meName}? Không lấy lại được.</p>
+						<p>Xoá hết dữ liệu của {meName}: hồ sơ, kế hoạch, {draft.history.length} buổi tập, {Object.keys(draft.days).length} ngày ghi ăn uống, giấc ngủ, cân nặng{draft.templates.length ? `, ${draft.templates.length} buổi đã lưu` : ''} và các ghi chú? Không lấy lại được.</p>
 						<div class="row">
 							<button type="button" class="danger" onclick={removeCurrent}>Xoá hẳn</button>
 							<button type="button" onclick={() => (confirmRemove = false)}>Thôi</button>

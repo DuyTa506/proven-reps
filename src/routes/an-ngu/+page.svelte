@@ -30,13 +30,15 @@
 	let said = $state('');
 	let view = $state<'eat' | 'rest'>('eat');
 
+	const mealAt = (h: number): MealId => (h < 10 ? 'sang' : h < 15 ? 'trua' : h < 17 ? 'phu' : 'toi');
 	onMount(() => {
 		ready = true;
 		now = Date.now();
-		const h = new Date().getHours();
-		meal = h < 10 ? 'sang' : h < 15 ? 'trua' : h < 17 ? 'phu' : 'toi';
+		let usual = mealAt(new Date().getHours());
+		meal = usual;
 		body = { cm: draft.profile?.cm ?? null, kg: draft.profile?.kg ?? null };
-		const refresh = () => { now = Date.now(); };
+		// Mở app từ sáng rồi trưa quay lại: đổi sang bữa của giờ này, trừ khi vẫn trong cùng bữa
+		const refresh = () => { now = Date.now(); const m = mealAt(new Date().getHours()); if (m !== usual) meal = usual = m; };
 		document.addEventListener('visibilitychange', refresh);
 		return () => { document.removeEventListener('visibilitychange', refresh); };
 	});
@@ -95,6 +97,12 @@
 	</div>
 {/snippet}
 
+{#snippet meals()}
+	<div class="picks" role="group" aria-label="Bữa">
+		{#each MEAL_KEYS as m (m)}<button aria-pressed={meal === m} onclick={() => (meal = m)}>{MEALS[m]}</button>{/each}
+	</div>
+{/snippet}
+
 {#if ready}
 	<div class="stack">
 		<div class="date">
@@ -115,9 +123,7 @@
 			<h2>Chụp món, ra calo</h2>
 			<p>Chụp đĩa đồ ăn, app đoán món và ước lượng kcal, đạm. Ảnh không rời khỏi máy bạn.</p>
 			<Snap {meal} {prefs} onsave={(e) => { draft.addFood(key, e); said = `Đã thêm ${e.vi} vào ${mealName(meal)}.`; }} />
-			<div class="picks" role="group" aria-label="Bữa">
-				{#each MEAL_KEYS as m (m)}<button aria-pressed={meal === m} onclick={() => (meal = m)}>{MEALS[m]}</button>{/each}
-			</div>
+			{@render meals()}
 		</section>
 		<section class="card">
 			{#if !profile}
@@ -153,6 +159,7 @@
 
 		<section>
 			<h2>Hoặc gõ tên món</h2>
+			{@render meals()}
 			<div class="find">
 				<input type="search" bind:value={q} placeholder="pho bo, hoặc: 2 bát cơm, 1 trứng luộc" aria-label="Tìm món hoặc gõ cả bữa" />
 				{#if !lines.length}<select bind:value={kind} aria-label="Loại món"><option value="">Mọi loại</option>{#each Object.entries(KINDS) as [k, v] (k)}<option value={k}>{v}</option>{/each}</select>{/if}
@@ -162,7 +169,7 @@
 				<ul class="dishes">
 					{#each lines as l, i (i)}<li>{#if l.dish}<span class="what"><b>{l.dish.vi}</b><span>{n1(l.qty)} × {l.dish.serving}, {brief(eat(l.dish, meal, l.qty).n)}</span></span>{:else}<span class="what"><b>{l.text}</b><span>Chưa có món này</span></span>{/if}</li>{/each}
 				</ul>
-				{#if known.length}<button class="solid" onclick={addLines}>Thêm {known.length} món, {brief(known.reduce<Macro>((t, l) => plus(t, eat(l.dish!, meal, l.qty).n), ZERO))}</button>{/if}
+				{#if known.length}<button class="solid" onclick={addLines}>Thêm {known.length} món vào {mealName(meal)}, {brief(known.reduce<Macro>((t, l) => plus(t, eat(l.dish!, meal, l.qty).n), ZERO))}</button>{/if}
 			{/if}
 			{#if !typing && often.length}<h3>Món bạn hay ăn</h3>{/if}
 			{#if !lines.length}<ul class="dishes">

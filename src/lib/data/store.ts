@@ -1,14 +1,14 @@
-import type { Item, Options, Session, SetLog } from './plan.ts';
+import type { Item, Options, Session, SetLog, Template } from './plan.ts';
 import { PREFS, type DayLog, type Days, type Eaten, type Prefs } from './nutrition.ts';
 import { blankProfile, type Profile } from './profile.ts';
 import type { Program } from './program.ts';
 
 export type Active = { startedAt: number; index: number; logs: Record<string, SetLog[]>; restUntil: number; plan?: number; made?: number };
-export type Person = { id: string; profile: Profile | null; program: Program | null; items: Item[]; history: Session[]; active: Active | null; options: Options; days: Days; prefs: Prefs };
+export type Person = { id: string; profile: Profile | null; program: Program | null; items: Item[]; history: Session[]; active: Active | null; options: Options; days: Days; prefs: Prefs; /** Buổi tự soạn đã lưu */ saved: Template[]; /** Ghi nhớ theo bài, ví dụ nấc ghế */ notes: Record<string, string> };
 export type Db = { v: 1; me: string; people: Person[] };
 
 const OPTIONS: Options = { focus: 'full', goal: 'muscle', equip: ['body only', 'dumbbell', 'barbell'], level: 'beginner', count: 6 };
-export const blankPerson = (id: string): Person => ({ id, profile: null, program: null, items: [], history: [], active: null, options: { ...OPTIONS }, days: {}, prefs: { ...PREFS, avoid: [] } });
+export const blankPerson = (id: string): Person => ({ id, profile: null, program: null, items: [], history: [], active: null, options: { ...OPTIONS }, days: {}, prefs: { ...PREFS, avoid: [] }, saved: [], notes: {} });
 const arr = <T>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 const json = (s: string | null): unknown => { try { return JSON.parse(s ?? 'null'); } catch { return null; } };
 
@@ -35,7 +35,9 @@ export function parseBackup(text: string | null): Db | null {
 		profile: p.profile ? { ...blankProfile(), ...p.profile } : null,
 		program: p.program && Array.isArray(p.program.days) ? p.program : null,
 		items: arr<Item>(p.items), history: arr<Session>(p.history).filter((s) => s && Number.isFinite(s.at) && Array.isArray(s.items)), active: p.active ?? null, options: { ...OPTIONS, ...p.options },
-		days: readDays(p.days), prefs: { ...PREFS, ...p.prefs, avoid: arr<string>(p.prefs?.avoid) }
+		days: readDays(p.days), prefs: { ...PREFS, ...p.prefs, avoid: arr<string>(p.prefs?.avoid) },
+		saved: arr<Template>(p.saved).filter((t) => t && typeof t.id === 'string' && typeof t.name === 'string' && Array.isArray(t.items)),
+		notes: p.notes && typeof p.notes === 'object' ? Object.fromEntries(Object.entries(p.notes).filter(([, v]) => typeof v === 'string')) : {}
 	}));
 	if (!people.length) return null;
 	return { v: 1, me: people.some((p) => p.id === d.me) ? d.me! : people[0].id, people };

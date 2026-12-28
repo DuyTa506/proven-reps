@@ -86,7 +86,8 @@
 		const prog = program;
 		if (!prog) return [];
 		const done = doneSets(history, weekStart(now));
-		return plannedSets(prog.days)
+		// Lập lịch giữa tuần thì tuần này chỉ có vài buổi: chỉ đếm những buổi thật sự có trong lịch
+		return plannedSets(slots.length ? slots.map((s) => prog.days[s.plan]).filter(Boolean) : prog.days)
 			.filter(([, planned]) => planned >= 2)
 			.map(([group, planned]) => {
 				const d = done.get(group) ?? 0;
@@ -146,7 +147,7 @@
 					<h1>Hôm nay: {todayPlan.title}</h1>
 					<p>{profile.time}, khoảng {minutesOf(todayPlan.items).toLocaleString('vi-VN')} phút</p>
 					{#if todaySlot.moved}
-						<p class="note">Dời từ {DAYS[todaySlot.from ?? 0].toLowerCase()} sang.</p>
+						<p class="note">Dời từ {DAYS[todaySlot.from ?? 0].toLowerCase()} sang.{profile.fallback === 'short' ? ' Bạn đã hẹn: bận thì tập bản 15 phút, vẫn hơn là bỏ.' : ''}</p>
 					{/if}
 					{#if recover.level === 'light' || recover.level === 'rest'}
 						<p class="note">{recover.text} {recover.reasons.map((r, i) => (i ? r.toLowerCase() : r)).join(', ')}.</p>

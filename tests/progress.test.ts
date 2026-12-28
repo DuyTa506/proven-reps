@@ -61,5 +61,10 @@ describe('ghi bữa bằng một câu', () => {
 		expect(f('2 cơm')).toEqual([['Cơm trắng', 2]]);
 	});
 	it('món lạ thì nói là chưa có', () => { expect(f('1 sushi, 1 chuối')).toEqual([[null, 1], ['Chuối', 1]]); });
+	it('đếm bằng chữ', () => {
+		for (const q of ['một bát cơm trắng', 'hai quả trứng luộc', 'thêm 1 bát cơm trắng', 'nửa bát cơm']) expect(looksLikeMeal(q), q).toBe(true);
+		for (const q of ['ba chỉ', 'hải sản xào', 'nấm xào', 'ba chỉ kho']) expect(looksLikeMeal(q), q).toBe(false);
+		expect(parseMeal('thêm hai bát cơm trắng', PREFS)[0]).toMatchObject({ qty: 2, dish: { vi: expect.stringMatching(/cơm trắng/i) } });
+	});
 	it('tìm món bình thường không bị hiểu thành cả bữa', () => { for (const q of ['pho bo', 'cơm tấm', 'bún riêu', '2']) expect(looksLikeMeal(q)).toBe(false); });
 });

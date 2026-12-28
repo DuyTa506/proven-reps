@@ -10,7 +10,7 @@ let loading: Promise<Loaded> | null = null;
 const load = () => (loading ??= start().catch((e) => { loading = null; throw e; }));
 async function start(): Promise<Loaded> {
 	const get = async (u: string) => { const r = await fetch(u); if (!r.ok) throw new Error(`Không tải được ${u}`); return r; };
-	const [ort, model, bank] = await Promise.all([import('onnxruntime-web/wasm'), get(asset('ai/food.onnx')).then((r) => r.arrayBuffer()), get(asset('ai/vectors.json')).then((r) => r.json() as Promise<Bank>)]);
+	const [ort, model, bank] = await Promise.all([import('onnxruntime-web/wasm'), get(`${asset('ai/food.onnx')}?v=${__AI__}`).then((r) => r.arrayBuffer()), get(`${asset('ai/vectors.json')}?v=${__AI__}`).then((r) => r.json() as Promise<Bank>)]);
 	ort.env.wasm.wasmPaths = { wasm }; ort.env.wasm.numThreads = 1;
 	const s: InferenceSession = await ort.InferenceSession.create(new Uint8Array(model), { executionProviders: ['wasm'] });
 	return { bank, run: async (x) => (await s.run({ image: new ort.Tensor('float32', x, [1, 3, 224, 224]) })).vec.data as Float32Array };

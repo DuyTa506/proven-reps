@@ -19,7 +19,9 @@ export type Item = { id: string; sets: number; reps: number; rest: number };
 /** `rir`: còn làm được mấy lần nữa khi dừng hiệp */
 export type SetLog = { kg: number; reps: number; rir?: number };
 /** `plan` và `made` trỏ tới buổi trong kế hoạch tuần, không có nếu là buổi tự soạn */
-export type Session = { at: number; items: { id: string; sets: SetLog[] }[]; plan?: number; made?: number; /** Buổi kéo dài bao nhiêu phút */ min?: number };
+export type Session = { at: number; items: { id: string; sets: SetLog[] }[]; plan?: number; made?: number; /** Buổi kéo dài bao nhiêu phút */ min?: number; note?: string };
+/** Buổi tự soạn được lưu lại để dùng nhiều lần */
+export type Template = { id: string; name: string; items: Item[] };
 export type Options = { focus: Focus; goal: Goal; equip: string[]; level: Exercise['l']; count: number };
 
 /** Bài kế tiếp còn thiếu hiệp, tìm từ sau `index` rồi vòng lại đầu; −1 khi đã đủ hết */
@@ -39,7 +41,7 @@ export function recentGroups(history: Session[], byId: Map<string, Exercise>, no
 	return out;
 }
 
-const fits = (e: Exercise, o: Options) => ['strength', 'powerlifting'].includes(e.c) && o.equip.includes(e.q) && LV[e.l] <= LV[o.level];
+export const fits = (e: Exercise, o: Options) => ['strength', 'powerlifting'].includes(e.c) && o.equip.includes(e.q) && LV[e.l] <= LV[o.level];
 
 function rank(o: Options, seed: string, history: Session[], now: number) {
 	const last = new Map<string, number>();
@@ -78,3 +80,14 @@ export function swap(id: string, o: Options, taken: string[], seed: string): Exe
 	return EXERCISES.filter((e) => fits(e, o) && !taken.includes(e.id) && e.p[0] === cur?.p[0]).sort((a, b) => score(b, 0) - score(a, 0))[0];
 }
 export const volume = (s: Session) => s.items.reduce((t, i) => t + i.sets.reduce((u, x) => u + x.kg * x.reps, 0), 0);
+/** Tập lại một buổi cũ: số hiệp như đã làm, số lần lấy hiệp ít nhất, bài đã bị gỡ khỏi app thì bỏ */
+export function again(s: Session, byId: Map<string, Exercise>): Item[] {
+	return s.items.filter((i) => i.sets.length && byId.has(i.id)).map((i) => ({ id: i.id, sets: i.sets.length, reps: Math.min(15, Math.max(5, Math.min(...i.sets.map((x) => x.reps)))), rest: byId.get(i.id)!.k === 'isolation' ? 60 : 90 }));
+}
+/** Đổi bài giữa buổi. Hiệp đã ghi ở bài cũ được giữ: bài mới chỉ nhận phần hiệp còn lại. */
+export function replaceItem(items: Item[], logs: Record<string, SetLog[]>, i: number, id: string): { items: Item[]; index: number } {
+	const it = items[i], n = logs[it.id]?.length ?? 0, out = [...items];
+	if (!n) { out[i] = { ...it, id }; return { items: out, index: i }; }
+	out.splice(i, 1, { ...it, sets: n }, { ...it, id, sets: Math.max(1, it.sets - n) });
+	return { items: out, index: i + 1 };
+}

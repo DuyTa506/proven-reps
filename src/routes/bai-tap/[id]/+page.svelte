@@ -35,7 +35,7 @@
 	<dl>
 		<div><dt>Dụng cụ</dt><dd>{EQUIP[e.q]}</dd></div><div><dt>Trình độ</dt><dd>{LEVEL[e.l]}</dd></div><div><dt>Loại</dt><dd>{CATEGORY[e.c]}</dd></div>
 	</dl>
-	<div><button class={{ solid: !added }} onclick={() => draft.toggle(e.id)}>{added ? 'Bỏ khỏi buổi tập' : 'Thêm vào buổi tập'}</button></div>
+	<div>{#if draft.active}<a class="button solid" href={resolve('/buoi-tap')}>Về buổi đang tập</a>{/if}{#if !draft.locked(e.id)}<button class={{ solid: !added && !draft.active }} onclick={() => draft.toggle(e.id)}>{added ? 'Bỏ khỏi buổi tập' : 'Thêm vào buổi tập'}</button>{/if}</div>
 
 	<section>
 		<h2>{stretch ? 'Cơ được giãn' : 'Cơ hoạt động'}</h2>

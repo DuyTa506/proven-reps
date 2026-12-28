@@ -24,7 +24,7 @@ function match(q: string, prefs: Prefs): Dish | null {
 /** "2 bát cơm trắng, trứng luộc và 200g ức gà" thành từng món. Chạy trên máy, không cần mạng. */
 export function parseMeal(text: string, prefs: Prefs): Line[] {
 	const out: Line[] = [];
-	for (const raw of text.split(/(?<!\d),|,(?!\d)|[;+\n]|\s(?:và|với|rồi|thêm)\s/i)) {
+	for (const raw of text.replace(/^\s*thêm\s+/i, '').split(/(?<!\d),|,(?!\d)|[;+\n]|\s(?:và|với|rồi|thêm)\s/i)) {
 		const t = raw.trim(); let s = fold(t), n = 1, unit = '';
 		if (!s) continue;
 		const g = s.match(/^(\d+(?:[.,]\d+)?)\s*(kg|g|gr|gram|gam)\s+(.+)$/);
@@ -47,4 +47,6 @@ export function parseMeal(text: string, prefs: Prefs): Line[] {
 	}
 	return out;
 }
-export const looksLikeMeal = (q: string) => /^\s*\d|[,;+\n]|\s(và|với|rồi)\s/i.test(q.trim()) && q.trim().length > 4;
+/** "hai bát cơm": chữ số viết bằng chữ chỉ tính khi có đơn vị theo sau, vì "ba chỉ", "hải sản" là tên món */
+const WORDS = new RegExp(`^(?:them\\s+)?(?:\\d|(?:${Object.keys(NUM).join('|')})\\s+(?:${UNIT})\\s+[a-z])`);
+export const looksLikeMeal = (q: string) => (/^\s*\d|[,;+\n]|\s(và|với|rồi)\s/i.test(q.trim()) || WORDS.test(fold(q.trim()))) && q.trim().length > 4;

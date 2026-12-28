@@ -2,7 +2,7 @@ import { MOTIONS } from '#lib/body/motions.ts';
 import { jointMoves } from './analysis.ts';
 import { BY_ID, EXERCISES, type Exercise } from './exercises.ts';
 import { GROUPS, type Group } from './muscles.ts';
-import type { Item, Session, SetLog } from './plan.ts';
+import { fits, type Item, type Options, type Session, type SetLog } from './plan.ts';
 import { EXPS, SPLITS, GOALS, DAYS, equipOf, hasBar, isGentle, PAINS, type PainId, type Profile, type SplitId } from './profile.ts';
 import { STAPLES } from './staples.ts';
 
@@ -80,6 +80,21 @@ export function allowed(p: Profile): Exercise[] {
 	return EXERCISES.filter((e) =>
 		(e.c === 'strength' || e.c === 'powerlifting') && equip.includes(e.q) && (LV[e.l] <= level || (STAPLES.has(e.id) && !gentle && LV[e.l] <= level + 1 && p.exp !== 'none')) &&
 		(bar || !NEEDS_BAR.has(e.m)) && !(gentle && GENTLE_OUT.has(e.m)) && !((p.exp === 'none' || p.exp === 'back' || gentle) && (HARD.has(e.m) || HARDER.test(e.en))) && !PARTNER.test(e.en) && !p.pain.some((x) => hurts[x](e)));
+}
+
+/**
+ * Bài thay được bài `id` khi máy bận hay thiếu đồ: cùng nhóm cơ chính, ưu tiên cùng kiểu động tác và khác dụng cụ.
+ * Có `o` là buổi tự soạn, lọc theo dụng cụ đã chọn; không có thì lọc theo hồ sơ. Chỗ đau luôn được tránh.
+ */
+export function alternatives(id: string, p: Profile | null, o: Options | null, taken: string[], count = 5): Exercise[] {
+	const cur = BY_ID.get(id);
+	if (!cur) return [];
+	const pool = o || !p ? EXERCISES.filter((e) => (!o || fits(e, o)) && !PARTNER.test(e.en) && !p?.pain.some((x) => hurts[x](e))) : allowed(p);
+	const score = (e: Exercise) => (e.m === cur.m ? 2 : 0) + (STAPLES.has(e.id) ? 2 : 0) + (e.q !== cur.q ? 1.5 : 0) + (e.k === cur.k ? 1 : 0) + hash(id + e.id) * 0.5;
+	const list = pool.filter((e) => e.p[0] === cur.p[0] && !taken.includes(e.id) && e.id !== id && isHold(e) === isHold(cur)).sort((a, b) => score(b) - score(a));
+	// Mỗi dụng cụ tối đa hai bài, để máy bận thì vẫn còn lựa chọn khác
+	const by = new Map<string, number>();
+	return list.filter((e) => { const n = by.get(e.q) ?? 0; by.set(e.q, n + 1); return n < 2; }).slice(0, count);
 }
 
 /** Bài đa khớp thật sự: dữ liệu gốc ghi vài bài bụng là compound */

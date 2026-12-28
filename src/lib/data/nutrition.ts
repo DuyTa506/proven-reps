@@ -1,4 +1,4 @@
-import { ageOf, type Profile } from './profile.ts';
+import { ageOf, GOALS, type Profile } from './profile.ts';
 
 /** kcal, đạm, tinh bột, béo (gam) */
 export type Macro = [number, number, number, number];
@@ -32,7 +32,9 @@ export function weightNow(p: Profile, days: Days, now: number): number | null {
 	return last ? days[last].kg! : p.kg;
 }
 
-export type Targets = { kcal: number; p: number; f: [number, number]; c: number; bmr: number; tdee: number; notes: string[]; plain: boolean };
+/** Mục tiêu dùng cho ăn uống: mục tiêu chính không đụng tới cân nặng thì theo mục tiêu phụ */
+export const eatGoal = (p: Profile) => (SHIFT[p.goal] === 0 && p.goal2 ? p.goal2 : p.goal);
+export type Targets = { kcal: number; p: number; f: [number, number]; c: number; bmr: number; /** Không đặt mức ăn thấp hơn số này */ floor: number; tdee: number; notes: string[]; plain: boolean };
 export type NoTarget = { missing: 'body' } | { missing: 'minor' } | { missing: 'doctor'; text: string };
 const JOB = { sit: 1.4, stand: 1.5, walk: 1.6, heavy: 1.75, shift: 1.45 };
 const SHIFT = { fat: -0.15, muscle: 0.07, strong: 0.05, health: 0, move: 0 };
@@ -50,7 +52,9 @@ export function targets(p: Profile, days: Days, prefs: Prefs, now: number): Targ
 	const notes: string[] = [], bmi = kg / (p.cm / 100) ** 2, ill = p.health.includes('chronic') || p.health.includes('heart');
 	const bmr = 10 * kg + 6.25 * p.cm - 5 * age + (p.sex === 'm' ? 5 : -161);
 	const tdee = bmr * Math.min(2, JOB[p.job] + p.days.length * p.minutes * 0.0006);
-	let change = SHIFT[p.goal] * tdee;
+	const aim = eatGoal(p);
+	let change = SHIFT[aim] * tdee;
+	if (aim !== p.goal && change) notes.push(`Tính theo mục tiêu phụ của bạn: ${GOALS[aim].vi.toLowerCase()}.`);
 	if (change < 0 && bmi < 18.5) { change = 0; notes.push('Bạn đang thiếu cân nên app không cắt calo.'); }
 	if (change < 0 && ill) { change = 0; notes.push('Bạn đang điều trị bệnh nên app giữ mức đủ dùng, không cắt calo. Muốn giảm cân hãy hỏi bác sĩ.'); }
 	change = Math.max(-500, change);
@@ -59,10 +63,10 @@ export function targets(p: Profile, days: Days, prefs: Prefs, now: number): Targ
 	if (kcal < floor) { kcal = floor; notes.push('Đã chạm mức sàn an toàn. Muốn giảm nhanh hơn thì vận động thêm, đừng ăn ít hơn nữa.'); }
 	// Người thừa cân: tính đạm theo cân nặng đã hiệu chỉnh, không theo toàn bộ mỡ
 	const lean = 23 * (p.cm / 100) ** 2, ref = bmi > 27.5 ? lean + (kg - lean) * 0.4 : kg;
-	const rate = ill ? 1 : p.goal === 'fat' ? 1.8 : p.goal === 'muscle' || p.goal === 'strong' ? 1.6 : 1.2;
+	const rate = ill ? 1 : aim === 'fat' ? 1.8 : aim === 'muscle' || aim === 'strong' ? 1.6 : 1.2;
 	if (ill) notes.push('Mức đạm để vừa phải. Người có bệnh thận cần mức riêng do bác sĩ đặt.');
 	const protein = r(ref * rate, 5), k = r(kcal, 50), fat: [number, number] = [r((k * 0.2) / 9, 5), r((k * 0.3) / 9, 5)];
-	return { kcal: k, p: protein, f: fat, c: r((k - protein * 4 - ((fat[0] + fat[1]) / 2) * 9) / 4, 5), bmr: Math.round(bmr), tdee: r(tdee, 50), notes, plain: SHIFT[p.goal] === 0 };
+	return { kcal: k, p: protein, f: fat, c: r((k - protein * 4 - ((fat[0] + fat[1]) / 2) * 9) / 4, 5), bmr: Math.round(bmr), floor: Math.round(floor), tdee: r(tdee, 50), notes, plain: SHIFT[aim] === 0 };
 }
 
 export type Trend = { perWeek: number; pct: number; from: number; to: number } | null;
@@ -80,7 +84,12 @@ export function advice(p: Profile, days: Days, prefs: Prefs, now: number): Advic
 	if (!t || 'missing' in g || now - prefs.adjustedAt < 13 * 864e5) return null;
 	const pc = `${t.pct > 0 ? '+' : ''}${t.pct.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}% trong một tuần`;
 	if (t.pct < -1) return { text: `Cân nặng đang xuống khá nhanh (${pc}). Ăn thêm khoảng 150 kcal để giữ cơ.`, change: 150 };
-	if (p.goal === 'fat') return t.pct > -0.2 && g.kcal - 100 >= g.bmr ? { text: `Cân nặng gần như đứng yên (${pc}). Bớt khoảng 100 kcal mỗi ngày.`, change: -100 } : { text: `Tốc độ giảm hợp lý (${pc}). Giữ nguyên.`, change: 0 };
-	if (p.goal === 'muscle') return t.pct < 0.05 ? { text: `Cân nặng chưa tăng (${pc}). Ăn thêm khoảng 100 kcal mỗi ngày.`, change: 100 } : t.pct > 0.5 ? { text: `Cân nặng tăng hơi nhanh (${pc}), dễ thêm mỡ. Bớt khoảng 100 kcal.`, change: -100 } : { text: `Tốc độ tăng hợp lý (${pc}). Giữ nguyên.`, change: 0 };
+	const aim = eatGoal(p);
+	if (aim === 'fat' && t.pct > -0.2) {
+		const how = t.pct > 0.1 ? `Cân nặng đang tăng (${pc}).` : `Cân nặng gần như đứng yên (${pc}).`;
+		return g.kcal - 100 >= g.floor ? { text: `${how} Bớt khoảng 100 kcal mỗi ngày.`, change: -100 } : { text: `${how} Mức ăn đã chạm sàn an toàn nên đừng bớt nữa. Đi bộ thêm mỗi ngày và ghi bữa ăn kỹ hơn, vì dễ sót đồ uống và đồ ăn vặt.`, change: 0 };
+	}
+	if (aim === 'fat') return { text: `Tốc độ giảm hợp lý (${pc}). Giữ nguyên.`, change: 0 };
+	if (aim === 'muscle') return t.pct < 0.05 ? { text: `Cân nặng chưa tăng (${pc}). Ăn thêm khoảng 100 kcal mỗi ngày.`, change: 100 } : t.pct > 0.5 ? { text: `Cân nặng tăng hơi nhanh (${pc}), dễ thêm mỡ. Bớt khoảng 100 kcal.`, change: -100 } : { text: `Tốc độ tăng hợp lý (${pc}). Giữ nguyên.`, change: 0 };
 	return { text: `Cân nặng thay đổi ${pc}.`, change: 0 };
 }

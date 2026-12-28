@@ -5,8 +5,8 @@
 	import { BY_ID, EQUIP, LEVEL } from '#lib/data/exercises.ts';
 	import { GROUPS, loads, type Group, type Load } from '#lib/data/muscles.ts';
 	import { isGentle } from '#lib/data/profile.ts';
-	import { isHold, nextTarget } from '#lib/data/program.ts';
-	import { FOCUS, GOAL, nextItem, suggest, swap, volume, type Focus, type Goal, type Session } from '#lib/data/plan.ts';
+	import { alternatives, isHold, minutesOf, nextTarget } from '#lib/data/program.ts';
+	import { again, FOCUS, GOAL, nextItem, suggest, swap, volume, type Focus, type Goal, type Session } from '#lib/data/plan.ts';
 	import { weeklySets } from '#lib/data/analysis.ts';
 	import { show, stage } from '#lib/stage.svelte.ts';
 	import { draft } from '#lib/workout.svelte.ts';
@@ -69,6 +69,16 @@
 	const gentle = $derived(draft.profile ? isGentle(draft.profile) : false);
 	const target = $derived(curEx && cur ? nextTarget(curEx, cur, draft.history, gentle) : null);
 	$effect(() => { if (curId && target) untrack(() => { const last = done.at(-1); kg = last?.kg ?? target.kg; reps = last?.reps ?? target.reps; rir = null; }); });
+	// Đổi bài giữa buổi: buổi của kế hoạch thì theo hồ sơ, buổi tự soạn thì theo dụng cụ đã chọn
+	let swapFor = $state('');
+	const others = $derived(active && curId && swapFor === curId ? alternatives(curId, $state.snapshot(draft.profile), active.plan === undefined ? $state.snapshot(o) : null, draft.items.map((x) => x.id)) : []);
+	const trade = (id: string) => { if (draft.active) { draft.replace(draft.active.index, id); swapFor = ''; } };
+	let tplName = $state(''), dropping = $state('');
+	const clash = $derived(draft.templates.some((t) => t.name === tplName.trim()));
+	const keep = () => { const n = tplName.trim(); if (n) { draft.saveTemplate(n); tplName = ''; } };
+	const reuse = (items: typeof draft.items) => { draft.items = $state.snapshot(items); skipped = []; empty = false; draft.save(); document.getElementById('buoi')?.scrollIntoView({ block: 'start' }); };
+	let fixing = $state(0), erasing = $state(0);
+	const fix = (at: number, i: number, k: number, f: 'kg' | 'reps', el: HTMLInputElement) => { const v = el.valueAsNumber; if (Number.isFinite(v) && (f === 'kg' ? v >= 0 : Number.isInteger(v) && v > 0)) draft.fixSet(at, i, k, { [f]: v }); else el.value = String(draft.history.find((s) => s.at === at)?.items[i].sets[k][f] ?? ''); };
 	const week = $derived(ready ? weeklySets(draft.history, Date.now()) : []);
 	const day = new Intl.DateTimeFormat('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' });
 	const bar = $derived(curEx?.q === 'barbell');
@@ -83,7 +93,6 @@
 
 {#if ready}
 <div class="stack">
-	{#if !draft.saved}<p class="warn" role="alert">Trình duyệt không cho lưu dữ liệu nên nhật ký sẽ mất khi đóng trang. Tắt chế độ ẩn danh hoặc giải phóng bộ nhớ.</p>{/if}
 	{#if active && cur && curEx}
 		<div class="top">
 			<p>{logged} trên {total} hiệp, {Math.max(0, Math.floor((now - active.startedAt) / 6e4))} phút</p>
@@ -114,7 +123,7 @@
 				<form onsubmit={(e) => { e.preventDefault(); if (valid) { unlock(); draft.log(cur.id, { kg, reps, ...(rir === null ? {} : { rir }) }, cur.rest); now = Date.now(); rir = null; } }}>
 					<label>Tạ (kg)<input type="number" min="0" step="0.5" inputmode="decimal" bind:value={kg} /></label>
 					<label>{isHold(curEx) ? 'Nhịp thở' : 'Số lần'}<input type="number" min="1" step="1" inputmode="numeric" bind:value={reps} /></label>
-					{#if load}<p class="plates">{load.each.length ? `Mỗi bên đòn 20 kg lắp ${load.each.map(num).join(' + ')} kg` : 'Đòn không 20 kg'}{load.left ? `, còn lẻ ${num(load.left)} kg` : ''}.</p>{/if}
+					{#if load}<p class="plates">{load.each.length ? `Mỗi bên đòn 20 kg lắp ${load.each.map(num).join(' + ')} kg` : 'Chỉ đòn 20 kg, không lắp bánh'}{load.left ? `, còn lẻ ${num(load.left)} kg` : ''}.</p>{/if}
 					<fieldset class="rir"><legend>Còn làm được mấy lần nữa?</legend>{#each RIR as r, n (r)}<label><input type="radio" name="rir" value={n} bind:group={rir} />{r}</label>{/each}</fieldset>
 					<button class="solid" disabled={!valid}>Xong hiệp này</button>
 				</form>
@@ -123,7 +132,17 @@
 				<ol>{#each done as s, i (i)}<li>Hiệp {i + 1}: {s.kg ? `${s.kg} kg × ` : ''}{s.reps} {isHold(curEx) ? 'nhịp thở' : 'lần'}{s.rir === undefined ? '' : `, còn ${RIR[s.rir]} lần`}</li>{/each}</ol>
 				<button onclick={() => draft.undo(cur.id)}>Xoá hiệp cuối</button>
 			{/if}
-			<a href={resolve('/bai-tap/[id]', { id: curEx.id })}>Xem cách tập</a>
+			<label class="memo">Ghi nhớ cho bài này<input type="text" maxlength="200" placeholder="Ví dụ: ghế nấc 4" value={draft.notes[cur.id] ?? ''} onchange={(e) => draft.noteExercise(cur.id, e.currentTarget.value)} /></label>
+			<div class="row">
+				<a class="button" href={resolve('/bai-tap/[id]', { id: curEx.id })}>Xem cách tập</a>
+				{#if done.length < cur.sets}<button aria-expanded={swapFor === cur.id} onclick={() => (swapFor = swapFor === cur.id ? '' : cur.id)}>Đổi bài khác</button>{/if}
+			</div>
+			{#if swapFor === cur.id && done.length < cur.sets}
+				{#if others.length}
+					<p>Cùng tập {GROUPS[curEx.p[0]].toLowerCase()}{done.length ? `, làm tiếp ${cur.sets - done.length} hiệp còn lại` : ''}:</p>
+					<ul class="queue swap">{#each others as x (x.id)}<li><button onclick={() => trade(x.id)}><span>{x.vi}</span><b>{EQUIP[x.q]}</b></button></li>{/each}</ul>
+				{:else}<p>Không còn bài nào cùng nhóm cơ hợp với dụng cụ và trình độ của bạn.</p>{/if}
+			{/if}
 		</div>
 		{/if}
 		<section>
@@ -143,11 +162,23 @@
 				<dl class="sum"><div><dt>Thời gian</dt><dd>{summary.min} phút</dd></div><div><dt>Số hiệp</dt><dd>{summary.items.reduce((n, i) => n + i.sets.length, 0)}</dd></div>{#if volume(summary)}<div><dt>Tổng tạ</dt><dd>{Math.round(volume(summary)).toLocaleString('vi-VN')} kg</dd></div>{/if}</dl>
 				<p>{sumGroups.map(([g, n]) => `${GROUPS[g]} ${n} hiệp`).join(', ')}.</p>
 				{#if won.length}<h2>Kỷ lục mới</h2><ul>{#each won as w (w.id)}<li><b>{BY_ID.get(w.id)?.vi}</b>: {w.text}</li>{/each}</ul>{/if}
+				<label class="memo">Ghi chú buổi này<input type="text" maxlength="300" placeholder="Ví dụ: vai phải hơi nhói" onchange={(e) => draft.noteSession(summary!.at, e.currentTarget.value)} /></label>
 				<div class="row"><a class="button solid" href={resolve('/an-ngu')}>Ghi bữa ăn</a><a class="button" href={resolve('/tien-bo')}>Xem tiến bộ</a><button onclick={() => (summary = null)}>Đóng</button></div>
 			</div>
 		{/if}
 		<h1>Tự soạn một buổi</h1>
 		<p>Muốn có lịch cả tuần theo giờ rảnh thì vào <a href={resolve('/tuan')}>Tuần này</a>.</p>
+		{#if draft.templates.length}
+			<section>
+				<h2>Buổi đã lưu</h2>
+				<ul class="items">{#each draft.templates as t (t.id)}
+					<li><div><b>{t.name}</b><span>{t.items.length} bài, khoảng {minutesOf(t.items)} phút</span></div>
+						{#if dropping === t.id}<button class="solid" onclick={() => { draft.removeTemplate(t.id); dropping = ''; }}>Xoá hẳn</button><button onclick={() => (dropping = '')}>Giữ lại</button>
+						{:else}<button onclick={() => reuse(t.items)} aria-label="Dùng {t.name}">Dùng</button><button onclick={() => (dropping = t.id)} aria-label="Xoá {t.name}">Xoá</button>{/if}
+					</li>
+				{/each}</ul>
+			</section>
+		{/if}
 		<div class="card form">
 			<label>Trọng tâm<select value={o.focus} onchange={(e) => { o.focus = e.currentTarget.value as Focus; draft.save(); }}>{#each Object.entries(FOCUS) as [k, v] (k)}<option value={k}>{v.vi}</option>{/each}</select></label>
 			<label>Mục tiêu<select value={o.goal} onchange={(e) => { o.goal = e.currentTarget.value as Goal; draft.save(); }}>{#each Object.entries(GOAL) as [k, v] (k)}<option value={k}>{v.vi}, {v.sets} hiệp × {v.reps}</option>{/each}</select></label>
@@ -159,7 +190,7 @@
 		{#if skipped.length}<p class="note">Đã bỏ qua {skipped.map((g) => GROUPS[g].toLowerCase()).join(', ')} vì bạn vừa tập trong 48 giờ qua.</p>{/if}
 		{#if empty}<p>Không có bài nào hợp dụng cụ và trình độ này. Chọn thêm dụng cụ hoặc nâng trình độ.</p>{/if}
 		{#if draft.items.length}
-			<section>
+			<section id="buoi">
 				<h2>Buổi tập</h2>
 				<ol class="items">
 					{#each draft.items as it, i (it.id)}
@@ -171,6 +202,10 @@
 					{/each}
 				</ol>
 				<button class="solid start" onclick={begin}>Bắt đầu tập</button>
+				<form class="tpl" onsubmit={(e) => { e.preventDefault(); keep(); }}>
+					<label>Lưu để lần sau dùng lại<input type="text" maxlength="60" placeholder="Ví dụ: Ngực vai thứ hai" bind:value={tplName} /></label>
+					<button disabled={!tplName.trim()}>{clash ? 'Lưu đè' : 'Lưu'}</button>
+				</form>
 				<p class="note">Hình bên tô các cơ mà buổi này chạm tới.</p>
 			</section>
 		{/if}
@@ -186,7 +221,16 @@
 			{#if draft.history.length}<p><a href={resolve('/tien-bo')}>Xem tiến bộ và cơ đã hồi phục</a></p>{/if}
 			{#each draft.history as s (s.at)}
 				<details><summary>{day.format(s.at)}: {s.items.length} bài,{s.min ? ` ${s.min} phút,` : ''} {s.items.reduce((n, i) => n + i.sets.length, 0)} hiệp{volume(s) ? `, tổng ${Math.round(volume(s)).toLocaleString('vi-VN')} kg` : ''}</summary>
-					<ul>{#each s.items as i (i.id)}<li>{BY_ID.get(i.id)?.vi ?? i.id}: {i.sets.map((x) => (x.kg ? `${x.kg}×${x.reps}` : x.reps)).join(', ')}</li>{/each}</ul>
+					{#if fixing === s.at}
+						<ul class="fix">{#each s.items as i, n (i.id)}<li><b>{BY_ID.get(i.id)?.vi ?? i.id}</b>{#each i.sets as x, k (k)}<div><span>Hiệp {k + 1}</span><label>kg<input type="number" min="0" step="0.5" inputmode="decimal" value={x.kg} onchange={(e) => fix(s.at, n, k, 'kg', e.currentTarget)} /></label><label>lần<input type="number" min="1" step="1" inputmode="numeric" value={x.reps} onchange={(e) => fix(s.at, n, k, 'reps', e.currentTarget)} /></label></div>{/each}</li>{/each}</ul>
+					{:else}<ul>{#each s.items as i (i.id)}<li>{BY_ID.get(i.id)?.vi ?? i.id}: {i.sets.map((x) => (x.kg ? `${x.kg}×${x.reps}` : x.reps)).join(', ')}</li>{/each}</ul>{/if}
+					{#if s.note}<p>Ghi chú: {s.note}</p>{/if}
+					{#if erasing === s.at}
+						<p>Xoá buổi này? Kỷ lục và mức tạ gợi ý sẽ tính lại, không lấy lại được.</p>
+						<div class="row"><button class="solid" onclick={() => { draft.removeSession(s.at); erasing = 0; }}>Xoá hẳn</button><button onclick={() => (erasing = 0)}>Giữ lại</button></div>
+					{:else}
+						<div class="row"><button onclick={() => reuse(again(s, BY_ID))}>Dùng lại buổi này</button><button onclick={() => (fixing = fixing === s.at ? 0 : s.at)}>{fixing === s.at ? 'Sửa xong' : 'Sửa số'}</button><button onclick={() => (erasing = s.at)}>Xoá</button></div>
+					{/if}
 				</details>
 			{:else}<p>Chưa có buổi nào. Ghi xong hiệp đầu tiên rồi kết thúc buổi, nhật ký sẽ hiện ở đây.</p>{/each}
 		</section>
@@ -213,6 +257,14 @@
 	.rir label:has(:checked) { background: var(--ink); color: var(--paper); }
 	.rir label:focus-within { outline: 3px solid var(--red); outline-offset: 2px; }
 	.rir input { position: absolute; opacity: 0; pointer-events: none; }
+	.fix { list-style: none; display: grid; gap: .8rem; }
+	.fix div { display: grid; grid-template-columns: 3.6rem 1fr 1fr; gap: .6rem; align-items: center; margin-top: .35rem; max-width: 24rem; }
+	.fix label { display: flex; flex-direction: row-reverse; align-items: center; gap: .4rem; font-weight: 400; }
+	.fix input { min-width: 0; }
+	.memo { width: 100%; max-width: 26rem; }
+	.swap { width: 100%; }
+	.tpl { grid-template-columns: 1fr auto; width: 100%; max-width: 26rem; margin: .8rem 0; }
+	.tpl button { grid-column: auto; }
 	.row { display: flex; flex-wrap: wrap; gap: .5rem; }
 	.card h1 { margin: 0; }
 	.plates { grid-column: 1 / -1; }
@@ -240,6 +292,5 @@
 	.track span { display: block; height: 100%; background: var(--red); mix-blend-mode: multiply; }
 	summary { cursor: pointer; padding: .35rem 0; }
 	details ul { padding: .2rem 0 .7rem 1.1rem; }
-	.warn { background: var(--ochre); padding: .7rem 1rem; }
-	@media (max-width: 480px) { form { grid-template-columns: 1fr 1fr; } form button { grid-column: 1 / -1; } }
+	@media (max-width: 480px) { form:not(.tpl) { grid-template-columns: 1fr 1fr; } form:not(.tpl) button { grid-column: 1 / -1; } }
 </style>

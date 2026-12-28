@@ -60,6 +60,7 @@
 <div class="frame">
 	<div class={["fig", { quiet, tall: page.route.id === '/bai-tap/[id]' }]}><Stage asleep={quiet && narrow.current} /></div>
 	<main bind:this={pane}>
+		{#if !draft.saved}<p class="warn" role="alert">Trình duyệt không cho lưu dữ liệu nên nhật ký sẽ mất khi đóng trang. Tắt chế độ ẩn danh hoặc giải phóng bộ nhớ.</p>{/if}
 		{@render children()}
 		<footer><a href={resolve('/ho-so')}>Hồ sơ và sao lưu</a>{#if !install.done}<a href={resolve('/cai-dat')}>Cài lên điện thoại</a>{/if}<a href={resolve('/nguon')}>Nguồn dữ liệu và giấy phép</a><a href={resolve('/rieng-tu')}>Quyền riêng tư</a></footer>
 	</main>
@@ -83,6 +84,7 @@
 	nav a[aria-current] { background: var(--paper); color: var(--ink); }
 	.frame { display: grid; grid-template-columns: minmax(0, 1fr) minmax(25rem, 42%); height: calc(100dvh - 3.6rem); }
 	main { overflow-y: auto; padding: 1.9rem 2rem 1.5rem; display: flex; flex-direction: column; gap: 2.5rem; scrollbar-gutter: stable; }
+	.warn { background: var(--ochre); padding: .7rem 1rem; }
 	footer { margin-top: auto; font-size: .95rem; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
 	@media (max-width: 860px) {
 		header { gap: .5rem; padding: env(safe-area-inset-top) 1rem 0; height: calc(3rem + env(safe-area-inset-top)); justify-content: space-between; }
