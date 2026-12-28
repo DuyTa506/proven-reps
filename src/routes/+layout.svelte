@@ -22,6 +22,7 @@
 	/** Trang không cần hình 3D trên điện thoại */
 	const PLAIN = new Set(['/tuan', '/bai-tap', '/an-ngu', '/ho-so', '/nguon', '/cai-dat', '/rieng-tu']);
 	const narrow = new MediaQuery('max-width: 860px');
+	const inWorkout = $derived(page.route.id === '/buoi-tap' && !!draft.active);
 	const quiet = $derived(stage.quiet || PLAIN.has(page.route.id ?? '') || (page.route.id === '/buoi-tap' && !draft.active));
 	/** Hình phẳng 24×24 cho thanh tab trên điện thoại */
 	const ICON = {
@@ -57,8 +58,8 @@
 		<button class="cam mouse" onclick={live}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 4h8v3h6v13H2V7h6zM12 9a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM12 11.3a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4z" /></svg>Chụp món</button>
 	</nav>
 </header>
-<div class="frame">
-	<div class={["fig", { quiet, tall: page.route.id === '/bai-tap/[id]' }]}><Stage asleep={quiet && narrow.current} /></div>
+<div class={["frame", { live: inWorkout && narrow.current }]}>
+	<div class={["fig", { quiet, tall: page.route.id === '/bai-tap/[id]', mini: inWorkout && stage.mini && narrow.current }]}><Stage asleep={quiet && narrow.current} compact={inWorkout} /></div>
 	<main bind:this={pane}>
 		{#if !draft.saved}<p class="warn" role="alert">Trình duyệt không cho lưu dữ liệu nên nhật ký sẽ mất khi đóng trang. Tắt chế độ ẩn danh hoặc giải phóng bộ nhớ.</p>{/if}
 		{@render children()}
@@ -101,8 +102,10 @@
 		.frame { display: block; height: auto; }
 		.fig { position: sticky; top: 0; height: 46svh; z-index: 2; border-bottom: 2px solid var(--ink); }
 		.fig.tall { height: 54svh; }
+		.fig.mini { height: 20svh; }
 		.fig.quiet { position: absolute; width: 100%; visibility: hidden; pointer-events: none; }
 		main { overflow: visible; padding: 1.2rem 1rem calc(5rem + env(safe-area-inset-bottom)); gap: 1.8rem; }
+		.frame.live main { padding-top: .55rem; }
 	}
 	@media (max-width: 345px) { header { gap: .1rem; } .brand { font-size: 1rem; } .me { padding-left: .6rem; } }
 </style>

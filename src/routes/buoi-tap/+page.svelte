@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
+	import { MediaQuery } from 'svelte/reactivity';
 	import { resolve } from '$app/paths';
 	import { motionOf } from '#lib/body/moves.ts';
 	import { BY_ID, EQUIP, LEVEL } from '#lib/data/exercises.ts';
 	import { GROUPS, loads, type Group, type Load } from '#lib/data/muscles.ts';
 	import { isGentle } from '#lib/data/profile.ts';
-	import { alternatives, isHold, minutesOf, nextTarget } from '#lib/data/program.ts';
+	import { alternatives, isHold, minutesOf, nextTarget, weightStep } from '#lib/data/program.ts';
 	import { again, FOCUS, GOAL, nextItem, suggest, swap, volume, type Focus, type Goal, type Session } from '#lib/data/plan.ts';
 	import { weeklySets } from '#lib/data/analysis.ts';
 	import { show, stage } from '#lib/stage.svelte.ts';
@@ -23,10 +24,12 @@
 		ready = true; now = Date.now(); loadCue();
 		const t = setInterval(() => (now = Date.now()), 250), back = () => { if (draft.active) void awake(true); };
 		document.addEventListener('visibilitychange', back);
-		return () => { clearInterval(t); document.removeEventListener('visibilitychange', back); void awake(false); };
+		return () => { clearInterval(t); document.removeEventListener('visibilitychange', back); void awake(false); stage.mini = false; };
 	});
 
 	const o = $derived(draft.options), active = $derived(draft.active);
+	const narrow = new MediaQuery('max-width: 860px');
+	$effect(() => { stage.mini = narrow.current && !!active; });
 	const cur = $derived(active ? draft.items[active.index] : undefined);
 	const curEx = $derived(cur ? BY_ID.get(cur.id) : undefined);
 	const done = $derived(cur && active ? (active.logs[cur.id] ?? []) : []);
@@ -87,12 +90,14 @@
 	const won = $derived(summary ? wins(summary, draft.history.filter((h) => h.at < summary!.at)) : []);
 	const num = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
 	const valid = $derived(Number.isFinite(kg) && kg >= 0 && Number.isInteger(reps) && reps > 0);
+	const stepKg = (d: number) => { if (!curEx) return; const base = Number.isFinite(kg) ? kg : 0; kg = Math.max(0, Math.round((base + d * weightStep(curEx)) * 100) / 100); };
+	const stepReps = (d: number) => { const base = Number.isFinite(reps) ? Math.round(reps) : 0; reps = Math.max(1, base + d); };
 </script>
 
 <svelte:head><title>Buổi tập | Proven Reps</title><meta name="description" content="Lập buổi tập theo mục tiêu và dụng cụ, ghi từng hiệp, đếm giờ nghỉ." /></svelte:head>
 
 {#if ready}
-<div class="stack">
+<div class={["stack", { live: !!active && narrow.current }]}>
 	{#if active && cur && curEx}
 		<div class="top">
 			<p>{logged} trên {total} hiệp, {Math.max(0, Math.floor((now - active.startedAt) / 6e4))} phút</p>
@@ -100,32 +105,46 @@
 			<div class="all" aria-hidden="true"><span style:width="{(logged / Math.max(1, total)) * 100}%"></span></div>
 		</div>
 		{#if allDone}
-			<div class="card"><h1>Xong hết các bài</h1><p>Bạn đã làm đủ {total} hiệp. Kết thúc để lưu vào nhật ký, hoặc chọn một bài bên dưới để tập thêm.</p><button class="solid wide" onclick={finish}>Kết thúc và lưu</button></div>
+			<div class="card donecard"><h1>Xong hết các bài</h1><p>Bạn đã làm đủ {total} hiệp. Kết thúc để lưu vào nhật ký, hoặc chọn một bài bên dưới để tập thêm.</p><button class="solid wide" onclick={finish}>Kết thúc và lưu</button></div>
 		{:else}
-			<div>
+			<div class="head">
 				<p>{rest > 0 && !done.length ? 'Bài tiếp theo' : `Bài ${active.index + 1} trên ${draft.items.length}`}</p>
 				<h1>{curEx.vi}</h1>
-				<p lang="en">{curEx.en}</p>
+				<p class="en" lang="en">{curEx.en}</p>
 			</div>
 		{/if}
 		{#if !allDone || done.length > cur.sets}
-		<div class="card">
+		<div class="card maincard">
 			{#if rest > 0}
 				<p class="rest" role="timer">Nghỉ <b>{clock(rest)}</b></p>
 				<div class="left" aria-hidden="true"><span style:width="{Math.min(100, (rest / Math.max(1, cur.rest)) * 100)}%"></span></div>
-				<p>Tiếp theo: hiệp {done.length + 1} trên {cur.sets}{target ? `, ${kg ? `${kg} kg × ` : ''}${reps} ${isHold(curEx) ? 'nhịp thở' : 'lần'}` : ''}</p>
-				<div class="row"><button onclick={() => draft.extend(-15)}>Bớt 15 giây</button><button onclick={() => draft.extend(15)}>Thêm 15 giây</button><button class="solid" onclick={skipRest}>Tập luôn</button></div>
+				<p class="nextup">Tiếp theo: hiệp {done.length + 1} trên {cur.sets}{target ? `, ${kg ? `${kg} kg × ` : ''}${reps} ${isHold(curEx) ? 'nhịp thở' : 'lần'}` : ''}</p>
+				<div class="row restrow"><button onclick={() => draft.extend(-15)}>Bớt 15 giây</button><button onclick={() => draft.extend(15)}>Thêm 15 giây</button><button class="solid" onclick={skipRest}>Tập luôn</button></div>
 			{:else}
 				<p class="big">{done.length < cur.sets ? `Hiệp ${done.length + 1} trên ${cur.sets}` : `Đã xong ${done.length} hiệp`}</p>
 				{#if target && !done.length}<p class="note">{target.note}</p>{/if}
-				<p>Tập xong hiệp thì ghi lại, app sẽ đếm {clock(cur.rest)} nghỉ.</p>
-				{#if warm.length}<p>Khởi động trước: {warm.map((w) => `${num(w.kg)} kg × ${w.reps}`).join(', ')}. Không cần ghi lại.</p>{/if}
-				<form onsubmit={(e) => { e.preventDefault(); if (valid) { unlock(); draft.log(cur.id, { kg, reps, ...(rir === null ? {} : { rir }) }, cur.rest); now = Date.now(); rir = null; } }}>
-					<label>Tạ (kg)<input type="number" min="0" step="0.5" inputmode="decimal" bind:value={kg} /></label>
-					<label>{isHold(curEx) ? 'Nhịp thở' : 'Số lần'}<input type="number" min="1" step="1" inputmode="numeric" bind:value={reps} /></label>
+				<p class="hint"><span class="long">Tập xong hiệp thì ghi lại, app sẽ đếm {clock(cur.rest)} nghỉ.</span><span class="short">Ghi xong, app đếm {clock(cur.rest)} nghỉ.</span></p>
+				{#if warm.length}<p class="warm">Khởi động trước: {warm.map((w) => `${num(w.kg)} kg × ${w.reps}`).join(', ')}. Không cần ghi lại.</p>{/if}
+				<form class="setform" onsubmit={(e) => { e.preventDefault(); if (valid) { unlock(); draft.log(cur.id, { kg, reps, ...(rir === null ? {} : { rir }) }, cur.rest); now = Date.now(); rir = null; } }}>
+					<div class="field">
+						<label for="set-kg">Tạ (kg)</label>
+						<div class="stepper">
+							<button type="button" aria-label="Giảm tạ" onclick={() => stepKg(-1)}>−</button>
+							<input id="set-kg" type="number" min="0" step="0.5" inputmode="decimal" bind:value={kg} />
+							<button type="button" aria-label="Tăng tạ" onclick={() => stepKg(1)}>+</button>
+						</div>
+					</div>
+					<div class="field">
+						<label for="set-reps">{isHold(curEx) ? 'Nhịp thở' : 'Số lần'}</label>
+						<div class="stepper">
+							<button type="button" aria-label="Giảm số lần" onclick={() => stepReps(-1)}>−</button>
+							<input id="set-reps" type="number" min="1" step="1" inputmode="numeric" bind:value={reps} />
+							<button type="button" aria-label="Tăng số lần" onclick={() => stepReps(1)}>+</button>
+						</div>
+					</div>
 					{#if load}<p class="plates">{load.each.length ? `Mỗi bên đòn 20 kg lắp ${load.each.map(num).join(' + ')} kg` : 'Chỉ đòn 20 kg, không lắp bánh'}{load.left ? `, còn lẻ ${num(load.left)} kg` : ''}.</p>{/if}
 					<fieldset class="rir"><legend>Còn làm được mấy lần nữa?</legend>{#each RIR as r, n (r)}<label><input type="radio" name="rir" value={n} bind:group={rir} />{r}</label>{/each}</fieldset>
-					<button class="solid" disabled={!valid}>Xong hiệp này</button>
+					<button class="solid submit" disabled={!valid}>Xong hiệp này</button>
 				</form>
 			{/if}
 			{#if done.length}
@@ -139,13 +158,13 @@
 			</div>
 			{#if swapFor === cur.id && done.length < cur.sets}
 				{#if others.length}
-					<p>Cùng tập {GROUPS[curEx.p[0]].toLowerCase()}{done.length ? `, làm tiếp ${cur.sets - done.length} hiệp còn lại` : ''}:</p>
+					<p class="swapdesc">Cùng tập {GROUPS[curEx.p[0]].toLowerCase()}{done.length ? `, làm tiếp ${cur.sets - done.length} hiệp còn lại` : ''}:</p>
 					<ul class="queue swap">{#each others as x (x.id)}<li><button onclick={() => trade(x.id)}><span>{x.vi}</span><b>{EQUIP[x.q]}</b></button></li>{/each}</ul>
-				{:else}<p>Không còn bài nào cùng nhóm cơ hợp với dụng cụ và trình độ của bạn.</p>{/if}
+				{:else}<p class="swapdesc">Không còn bài nào cùng nhóm cơ hợp với dụng cụ và trình độ của bạn.</p>{/if}
 			{/if}
 		</div>
 		{/if}
-		<section>
+		<section class="today">
 			<h2>Các bài hôm nay</h2>
 			<ol class="queue">{#each draft.items as it, i (it.id)}
 				{const e = $derived(BY_ID.get(it.id))}{const n = $derived(active.logs[it.id]?.length ?? 0)}
@@ -154,7 +173,7 @@
 		</section>
 		{#if asking}
 			<div class="card" role="alert"><p>Còn {total - logged} hiệp chưa tập. Kết thúc luôn?</p><div class="row"><button class="solid" onclick={finish}>{logged ? 'Kết thúc và lưu' : 'Bỏ buổi này'}</button><button onclick={() => (asking = false)}>Tập tiếp</button></div></div>
-		{:else if !allDone}<button onclick={() => (asking = true)}>Kết thúc buổi tập</button>{/if}
+		{:else if !allDone}<button class="finish" onclick={() => (asking = true)}>Kết thúc buổi tập</button>{/if}
 	{:else}
 		{#if summary}
 			<div class="card" role="status">
@@ -248,6 +267,11 @@
 	legend { font-weight: 600; margin-bottom: .3rem; }
 	.chk { display: flex; align-items: center; gap: .4rem; font-weight: 400; min-height: 1.8rem; }
 	.big, .rest b { font: 400 1.6rem/1.2 var(--slab); }
+	.field { font-weight: 600; display: grid; gap: .15rem; min-width: 0; }
+	.field > label { font-weight: inherit; display: block; }
+	.stepper { display: contents; }
+	.stepper button { display: none; }
+	.short { display: none; }
 	.rest { font-size: 1.2rem; }
 	.rest b { font-size: 3.4rem; display: block; font-variant-numeric: tabular-nums; }
 	form { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 20rem); gap: .7rem; align-items: end; }
@@ -293,4 +317,54 @@
 	summary { cursor: pointer; padding: .35rem 0; }
 	details ul { padding: .2rem 0 .7rem 1.1rem; }
 	@media (max-width: 480px) { form:not(.tpl) { grid-template-columns: 1fr 1fr; } form:not(.tpl) button { grid-column: 1 / -1; } }
+	@media (max-width: 860px) {
+		.live { display: flex; flex-direction: column; gap: .45rem; }
+		.live > .top { order: 0; gap: .15rem .5rem; }
+		.live > .top > p { font-size: .95rem; line-height: 1.25; }
+		.live > .top > .all { flex: 1 0 100%; height: .45rem; }
+		.live > .top > .chk { font-size: .95rem; min-height: 1.8rem; }
+		.live > .head { order: 2; display: grid; gap: .05rem; }
+		.live > .head > p:first-child { font-size: .9rem; line-height: 1.2; }
+		.live > .head h1 { font-size: 1.5rem; line-height: 1.08; }
+		.live > .head .en { display: none; }
+		.live > .maincard, .live > .donecard { order: 3; }
+		.live > .card:not(.maincard):not(.donecard) { order: 4; }
+		.live > .today { order: 6; }
+		.live > .finish { order: 7; }
+		.live button, .live .button { min-height: 2.75rem; }
+		.live .maincard { padding: .65rem .7rem; display: flex; flex-direction: column; gap: .35rem; align-items: stretch; justify-items: stretch; }
+		.live .maincard > * { min-width: 0; }
+		.live .maincard > .big { order: 0; font-size: 1.3rem; line-height: 1.15; }
+		.live .maincard > .note { order: 1; font-size: .95rem; line-height: 1.3; max-width: none; }
+		.live .maincard > .hint { order: 2; font-size: .95rem; line-height: 1.3; }
+		.live .maincard > .hint .long { display: none; }
+		.live .maincard > .hint .short { display: inline; }
+		.live .maincard > form { order: 3; }
+		.live .maincard > .warm { order: 4; font-size: .9rem; line-height: 1.3; }
+		.live .maincard > ol { order: 5; font-size: .95rem; display: grid; gap: .1rem; }
+		.live .maincard > button { order: 6; }
+		.live .maincard > .memo { order: 7; }
+		.live .maincard > .row { order: 8; gap: .4rem; }
+		.live .maincard > .row.restrow { order: 4; }
+		.live .maincard > .swapdesc, .live .maincard > .swap { order: 9; }
+		.live .maincard > .rest { font-size: 1rem; line-height: 1.25; }
+		.live .maincard > .rest b { font-size: 2.8rem; line-height: 1.05; }
+		.live .maincard > .left { flex: 0 0 auto; height: .5rem; }
+		.live .maincard > .nextup { font-size: .95rem; line-height: 1.3; }
+		.live .maincard > .row button { padding-inline: .55rem; }
+		.live .setform { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; gap: .35rem .45rem; align-items: end; }
+		.live .setform .field { gap: .1rem; }
+		.live .setform .field > label { font-size: .95rem; line-height: 1.2; }
+		.live .setform .stepper { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; gap: .25rem; align-items: center; }
+		.live .setform .stepper button { display: inline-flex; grid-column: auto; width: 2.75rem; min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; font-size: 1.3rem; line-height: 1; }
+		.live .setform .stepper input { min-height: 2.75rem; min-width: 0; width: 100%; padding: .2rem .15rem; text-align: center; font-weight: 600; appearance: textfield; }
+		.live .setform .stepper input::-webkit-inner-spin-button, .live .setform .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+		.live .setform .plates { order: 4; font-size: .9rem; line-height: 1.3; }
+		.live .setform .rir { order: 2; gap: .25rem; }
+		.live .setform .rir legend { font-size: .95rem; line-height: 1.25; margin-bottom: .05rem; }
+		.live .setform .submit { order: 3; }
+		.live > .donecard { padding: .75rem; gap: .5rem; }
+		.live > .donecard h1 { font-size: 1.5rem; }
+	}
+	@media (max-width: 350px) { .live .setform { grid-template-columns: minmax(0, 1fr); } }
 </style>

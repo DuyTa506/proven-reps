@@ -243,6 +243,8 @@ export const dayName = (d: number) => DAYS[d];
 
 export type Target = { kg: number; reps: number; note: string };
 const round = (kg: number, step: number) => Math.round(kg / step) * step;
+/** Bước tăng tạ theo dụng cụ */
+export const weightStep = (e: Exercise) => e.q === 'barbell' || e.q === 'machine' || e.q === 'cable' ? 2.5 : e.q === 'dumbbell' ? 1 : e.q === 'kettlebells' ? 4 : 0.5;
 /** Mức cho buổi này, dựa trên lần gần nhất tập bài đó: đủ số lần thì tăng tạ, chưa đủ thì tăng số lần. */
 export function nextTarget(e: Exercise, item: Item, history: Session[], gentle = false): Target {
 	const [lo, hi] = repRange(item.reps), last = history.find((s) => s.items.some((i) => i.id === e.id && i.sets.length));
@@ -250,7 +252,7 @@ export function nextTarget(e: Exercise, item: Item, history: Session[], gentle =
 	if (!last) return { kg: 0, reps: lo, note: e.q === 'body only' ? `Lần đầu: làm chậm, dừng khi thấy còn làm được ${gentle ? 4 : 2} tới ${gentle ? 5 : 3} lần nữa.` : `Lần đầu: chọn mức tạ mà làm ${lo} lần xong vẫn còn sức cho khoảng ${gentle ? 4 : 3} lần nữa.` };
 	const sets = last.items.find((i) => i.id === e.id)!.sets, kg = Math.max(...sets.map((s) => s.kg)), top = sets.filter((s) => s.kg === kg), min = Math.min(...top.map((s) => s.reps));
 	const known = top.filter((s): s is SetLog & { rir: number } => s.rir !== undefined), rir = known.length ? Math.min(...known.map((s) => s.rir)) : null;
-	const step = e.q === 'barbell' || e.q === 'machine' || e.q === 'cable' ? 2.5 : e.q === 'kettlebells' ? 4 : 1;
+	const step = weightStep(e);
 	const floor = gentle ? 3 : 1;
 	if (kg > 0) {
 		if (min < lo && rir === 0) return { kg: Math.max(step, Math.min(kg - step, round(kg * 0.9, step))), reps: lo, note: `Lần trước hụt số lần dù đã hết sức. Giảm tạ để làm đủ ${lo} lần.` };

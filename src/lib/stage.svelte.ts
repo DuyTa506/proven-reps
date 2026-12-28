@@ -24,7 +24,9 @@ export const stage = $state({
 	effort: 0,
 	progress: 0,
 	/** Trên điện thoại, ẩn hình khi trang không cần tới nó */
-	quiet: false
+	quiet: false,
+	/** Trên điện thoại, thu hình 3D nhỏ lại trong lúc đang tập */
+	mini: false
 });
 export function show(scene: Scene) {
 	stage.scene = scene;
