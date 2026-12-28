@@ -11,6 +11,7 @@
 	import { dayKey } from '#lib/data/nutrition.ts';
 	import { lighten, readiness, sleepGoal } from '#lib/data/recovery.ts';
 	import { show } from '#lib/stage.svelte.ts';
+	import Ask from '#lib/ui/Ask.svelte';
 	import { draft } from '#lib/workout.svelte.ts';
 
 	let ready = $state(false);
@@ -251,6 +252,7 @@
 				</div>
 			</div>
 		{/if}
+		<Ask place="tuan" />
 	</div>
 {/if}
 

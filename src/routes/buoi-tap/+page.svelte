@@ -12,6 +12,7 @@
 	import { draft } from '#lib/workout.svelte.ts';
 	import { plates, warmups, wins } from '#lib/data/progress.ts';
 	import { awake, beep, cue, loadCue, setCue, unlock } from '#lib/cue.svelte.ts';
+	import Ask from '#lib/ui/Ask.svelte';
 
 	let ready = $state(false);
 	let skipped = $state<Group[]>([]);
@@ -234,6 +235,7 @@
 				</details>
 			{:else}<p>Chưa có buổi nào. Ghi xong hiệp đầu tiên rồi kết thúc buổi, nhật ký sẽ hiện ở đây.</p>{/each}
 		</section>
+		{#if !active}<Ask place="buoi-tap" />{/if}
 	{/if}
 </div>
 {/if}
