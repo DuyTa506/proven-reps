@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
-import { FOODS } from '../src/lib/data/cook.ts';
+import { FOODS, KINS } from '../src/lib/data/cook.ts';
 import { DISH } from '../src/lib/data/foods.ts';
 import { fromPhoto, guess, KNOWN, LABELS, UNKNOWN, type Bank } from '../src/lib/data/guess.ts';
 const bank = JSON.parse(fs.readFileSync('static/ai/vectors.json', 'utf8')) as Bank;
@@ -27,5 +27,14 @@ describe('nhận món từ ảnh', () => {
 	it('một món có nhiều vector mẫu thì lấy mẫu giống nhất, không cộng dồn', () => {
 		const many: Bank = { names: ['pho', 'banh-xeo', 'banh-xeo', 'banh-xeo'], vec: [[1, 0], [0, 1], [0, 1], [0, 1]] };
 		const g = guess(unit([1, 1]), many, { scale: 14, floor: 0.5, sure: 0.7 }); expect(g.kind).toBe('maybe'); if (g.kind !== 'none') expect(g.hits[0].p).toBeCloseTo(0.5, 2);
+	});
+	it('chắc là bún nước nhưng chưa rõ bún gì thì vẫn gọi tên món giống nhất và đưa cả họ để chọn', () => {
+		const soup: Bank = { names: ['bun-rieu', 'bun-bo-hue', 'com-tam'], vec: [[1, 0, 0], [0, 1, 0], [0, 0, 1]] }, g = guess(unit([1.05, 1, 0]), soup, { scale: 14, floor: 0.5, sure: 0.7 });
+		expect(g.kind).toBe('maybe'); if (g.kind === 'none') return;
+		expect(g.kin?.id).toBe('bun-nuoc'); expect(g.kinHits!.map((d) => d.id)).toEqual(['bun_rieu_cua', 'bun_bo_hue']); expect(g.hits[0].dish.id).toBe('bun_rieu_cua'); expect(g.n).toEqual(g.hits[0].dish.n);
+		const far = guess(unit([1, 0, 1]), soup, { scale: 14, floor: 0.5, sure: 0.7 }); if (far.kind !== 'none') expect(far.kin).toBeUndefined();
+	});
+	it('các họ món nhìn giống nhau: món có thật, model nhận được, không trùng họ', () => {
+		const known = new Set(Object.values(LABELS)), ids = KINS.flatMap((k) => k.dishes.map((d) => d?.id)); expect(ids.filter((i) => !known.has(i))).toEqual([]); expect(new Set(ids).size).toBe(ids.length);
 	});
 });

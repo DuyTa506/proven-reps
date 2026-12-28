@@ -1,4 +1,4 @@
-import { foodOf, type Food } from './cook.ts';
+import { foodOf, kinOf, type Food, type Kin } from './cook.ts';
 import { DISH, type Dish } from './foods.ts';
 import { plus, ZERO, type Eaten, type Macro, type MealId } from './nutrition.ts';
 
@@ -36,17 +36,18 @@ export const LABELS: Record<string, string> = {
 export const UNKNOWN = 'khong_biet';
 export type Bank = { names: string[]; vec: number[][] };
 export type Hit = { dish: Dish; p: number };
-/** food: nguyên liệu nhận ra khi các cách nấu của nó cộng lại đủ chắc; hits[0] là cách nấu giống nhất */
-export type Guess = { kind: 'none' } | { kind: 'sure' | 'maybe'; hits: Hit[]; n: Macro; food?: Food };
+/** food: nguyên liệu nhận ra khi các cách nấu của nó cộng lại đủ chắc; hits[0] là cách nấu giống nhất. kin: chắc là một trong các món nhìn giống nhau, `kinHits` xếp món giống nhất lên đầu */
+export type Guess = { kind: 'none' } | { kind: 'sure' | 'maybe'; hits: Hit[]; n: Macro; food?: Food; kin?: Kin; kinHits?: Dish[] };
 
 /**
- * Chọn trên tập validation (proven-reps-ml/eval.py): khi p ≥ 0,8 thì khoảng 95% ảnh test đúng món.
+ * Chọn trên tập validation (proven-reps-ml/nhin.py): khi p ≥ 0,8 thì khoảng 96% ảnh test đúng món.
+ * clear: lần nhìn đầu chưa chắc tới mức này thì nhìn thêm góc khác, gặp ở khoảng nửa số ảnh.
  * floor chặn ảnh quá khác; đồ lạ chủ yếu do nhãn khong_biet chặn, và vẫn lọt khoảng ba trên mười ảnh.
  */
-export const TUNE = { scale: 20, floor: 0.7, sure: 0.8 };
+export const TUNE = { scale: 20, floor: 0.7, sure: 0.8, clear: 0.97 };
 
 /** So vector ảnh với kho vector rồi tự ước lượng dinh dưỡng một phần. Khi phân vân thì lấy trung bình các món có khả năng. */
-export function guess(vec: ArrayLike<number>, bank: Bank, tune = TUNE): Guess {
+export function guess(vec: ArrayLike<number>, bank: Bank, tune: Omit<typeof TUNE, 'clear'> = TUNE): Guess {
 	const sim = bank.vec.map((v) => v.reduce((s, x, i) => s + x * vec[i], 0)), best = Math.max(...sim);
 	if (!(best >= tune.floor)) return { kind: 'none' };
 	// Một nhãn có thể có nhiều vector mẫu: lấy mẫu giống nhất
@@ -59,9 +60,17 @@ export function guess(vec: ArrayLike<number>, bank: Bank, tune = TUNE): Guess {
 	if (food && p >= tune.sure) { const way = known.find((h) => foodOf(h.dish) === food)!; return { kind: 'sure', hits: [way, ...known.filter((h) => h !== way).slice(0, 4)], n: way.dish.n, food }; }
 	const hits = known.slice(0, 5);
 	if (hits[0].p >= tune.sure) return { kind: 'sure', hits, n: hits[0].dish.n };
+	const fam = new Map<Kin, number>(); for (const h of known) { const k = kinOf(h.dish); if (k) fam.set(k, (fam.get(k) ?? 0) + h.p); }
+	const [kin, kp] = [...fam].sort((a, b) => b[1] - a[1])[0] ?? [undefined, 0];
+	if (kin && kp >= tune.sure) {
+		const mine = known.filter((h) => kin.dishes.includes(h.dish)), rest = known.filter((h) => !mine.includes(h));
+		return { kind: 'maybe', hits: [...mine, ...rest].slice(0, 5), n: mine[0].dish.n, kin, kinHits: mine.map((h) => h.dish) };
+	}
 	const w = hits.reduce((s, h) => s + h.p, 0);
 	return { kind: 'maybe', hits, n: hits.reduce((s, h) => plus(s, h.dish.n, h.p / w), ZERO) };
 }
+/** Đã đủ chắc ngay từ lần nhìn đầu, khỏi nhìn thêm góc khác */
+export const clear = (vec: ArrayLike<number>, bank: Bank): boolean => { const g = guess(vec, bank, { ...TUNE, sure: TUNE.clear }); return g.kind === 'sure' && !g.food; };
 /** Những món model đã học, để người dùng biết giới hạn */
 export const KNOWN = [...new Set(Object.values(LABELS))].map((id) => DISH.get(id)!.vi).sort((a, b) => a.localeCompare(b, 'vi'));
 /** Dòng nhật ký từ một lần chụp */

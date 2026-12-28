@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ALLERGENS, okFor, type Dish } from '#lib/data/foods.ts';
 	import { foodOf } from '#lib/data/cook.ts';
-	import { fromPhoto, guess, KNOWN, type Guess } from '#lib/data/guess.ts';
+	import { clear as plain, fromPhoto, guess, KNOWN, type Guess } from '#lib/data/guess.ts';
 	import { mealName, plus, ZERO, type Eaten, type Macro, type MealId, type Prefs } from '#lib/data/nutrition.ts';
 	import { shot } from '#lib/shot.svelte.ts';
 	import { untrack } from 'svelte';
@@ -23,6 +23,8 @@
 	const MAX = 10;
 	const amount = $derived(size * many);
 	const n1 = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+	/** Thêm bớt so với một phần chuẩn: thêm thịt, bỏ nước béo… Đây là chỗ ảnh không cho biết. */
+	let opts = $state<number[]>([]);
 	let turn = 0;
 	/** Mâm nhiều món: chạm vào món nào thì cắt ô vuông quanh chỗ đó rồi nhận riêng món ấy */
 	const CROP = 0.42;
@@ -33,13 +35,18 @@
 	const dish = $derived(fixed ?? hits[0]?.dish);
 	const sure = $derived(!!fixed || result.kind === 'sure');
 	const base: Macro = $derived(fixed ? fixed.n : result.kind === 'none' ? ZERO : result.n);
-	const now: Macro = $derived(plus(ZERO, base, amount));
-	const others = $derived(hits.map((h) => h.dish).filter((d) => d !== dish && !(food && foodOf(d) === food)).slice(0, 4));
+	const withOpts: Macro = $derived(opts.reduce((s, i) => (dish?.options[i] ? plus(s, dish.options[i].n) : s), base).map((x) => Math.max(0, x)) as Macro);
+	const now: Macro = $derived(plus(ZERO, withOpts, amount));
+	/** Chắc là một trong các món nhìn giống nhau nhưng chưa rõ món nào: gọi tên món giống nhất rồi hỏi lại */
+	const kin = $derived(result.kind === 'maybe' && result.kin ? { ask: result.kin.ask, dishes: result.kinHits! } : null);
+	let allKin = $state(false);
+	const others = $derived(hits.map((h) => h.dish).filter((d) => d !== dish && !(food && foodOf(d) === food) && !kin?.dishes.includes(d)).slice(0, 4));
 	/** Nguyên liệu nấu được nhiều cách thì cho đổi cách nấu */
 	const food = $derived(sure && dish ? foodOf(dish) : undefined);
 	const clash = $derived(dish && !okFor(dish, prefs) ? dish.allergens.filter((a) => prefs.avoid.includes(a)).map((a) => ALLERGENS[a].toLowerCase()) : []);
 
-	const fresh = () => { turn++; fixed = null; size = many = 1; };
+	const fresh = () => { turn++; fixed = null; size = many = 1; allKin = false; opts = []; };
+	const swap = (d: Dish) => { fixed = d; opts = []; };
 	const clear = () => { fresh(); if (url) URL.revokeObjectURL(url); url = ''; step = 'idle'; whole = null; tray = false; spot = null; saved = []; };
 	$effect(() => () => { if (url) URL.revokeObjectURL(url); });
 	async function take(f: Blob | undefined) {
@@ -51,7 +58,7 @@
 	}
 	async function see(get: () => Promise<Blob>) {
 		const mine = turn; step = 'busy';
-		try { const r = await look(await get()); if (mine === turn) { result = guess(r.vec, r.bank); step = 'done'; } }
+		try { const r = await look(await get(), plain); if (mine === turn) { result = guess(r.vec, r.bank); step = 'done'; } }
 		catch { if (mine === turn) step = 'error'; }
 	}
 	const openTray = () => { fresh(); tray = true; spot = null; step = 'done'; };
@@ -88,7 +95,7 @@
 	$effect(() => () => { gone = true; untrack(stop); });
 	$effect(() => { const { file, live: on } = shot; untrack(() => { if (file) { shot.file = null; void take(file); } else if (on) { shot.live = false; void live(); } }); });
 	const pick = (e: Event & { currentTarget: HTMLInputElement }) => { const f = e.currentTarget.files?.[0]; take(f); e.currentTarget.value = ''; };
-	const save = () => { if (dish) { onsave(fromPhoto(dish, base, meal, amount)); if (tray && spot) { saved = [...saved, { ...spot, vi: dish.vi }]; spot = null; fresh(); } else clear(); } };
+	const save = () => { if (dish) { onsave({ ...fromPhoto(dish, withOpts, meal, amount), opts: [...opts] }); if (tray && spot) { saved = [...saved, { ...spot, vi: dish.vi }]; spot = null; fresh(); } else clear(); } };
 </script>
 
 <div class="snap">
@@ -119,20 +126,22 @@
 				<div class="say"><p>Chưa nhận ra món này. Chụp gần hơn, thấy rõ cả món, hoặc tìm theo tên ở dưới.</p><div class="picks">{#if !tray}<button onclick={openTray}>Ảnh có nhiều món</button>{/if}<button onclick={clear}>Đóng</button></div></div>
 			{:else}
 				<div class="say">
-					<h3>{food ? food.vi : sure ? dish.vi : `Có thể là ${dish.vi.charAt(0).toLowerCase()}${dish.vi.slice(1)}`}</h3>
+					<h3>{sure ? dish.vi : `Có thể là ${dish.vi.charAt(0).toLowerCase()}${dish.vi.slice(1)}`}</h3>
 					{#if !prefs.hideKcal}<p class="big">Khoảng <span>{near(now[0])} kcal</span></p>{/if}
 					<p><span>Đạm {n0(now[1])} g,</span> <span>tinh bột {n0(now[2])} g,</span> <span>béo {n0(now[3])} g</span></p>
-					{#if !sure}<p class="note">Chưa chắc là món nào nên số này là trung bình của vài món giống nhất.</p>{/if}
+					{#if !sure && !kin}<p class="note">Chưa chắc là món nào nên số này là trung bình của vài món giống nhất.</p>{/if}
 					{#if clash.length}<p class="warn">Món này thường có {clash.join(', ')}, thứ bạn không ăn được.</p>{/if}
 				</div>
 				<div class="wide">
-					{#if food}<div class="ways" role="group" aria-label="Cách nấu"><span>Nấu kiểu nào?</span><div class="picks">{#each food.ways as w (w.dish.id)}<button aria-pressed={w.dish === dish} onclick={() => (fixed = w.dish)}>{w.vi}{#if !prefs.hideKcal}<small>{near(w.dish.n[0])} kcal, {near(w.dish.g)} g</small>{/if}</button>{/each}</div></div>{/if}
-					<div class="picks sizes" role="group" aria-label="Cỡ phần">{#each SIZES as s (s.k)}<button aria-pressed={size === s.k} onclick={() => (size = s.k)}>{s.vi}<small>{prefs.hideKcal ? `khoảng ${near(dish.g * s.k)} g` : `${near(base[0] * s.k)} kcal`}</small></button>{/each}</div>
+					{#if kin}<div class="ways" role="group" aria-label={kin.ask}><span>{kin.ask}</span><div class="picks">{#each allKin ? kin.dishes : kin.dishes.slice(0, 4) as d (d.id)}<button aria-pressed={d === dish} onclick={() => swap(d)}>{d.vi}{#if !prefs.hideKcal}<small>{near(d.n[0])} kcal</small>{/if}</button>{/each}{#if !allKin && kin.dishes.length > 4}<button onclick={() => (allKin = true)}>Món khác</button>{/if}</div></div>{/if}
+					{#if food && !kin}<div class="ways" role="group" aria-label="Cách nấu"><span>Nấu kiểu khác?</span><div class="picks">{#each food.ways as w (w.dish.id)}<button aria-pressed={w.dish === dish} onclick={() => swap(w.dish)}>{w.vi}{#if !prefs.hideKcal}<small>{near(w.dish.n[0])} kcal, {near(w.dish.g)} g</small>{/if}</button>{/each}</div></div>{/if}
+					<div class="picks sizes" role="group" aria-label="Cỡ phần">{#each SIZES as s (s.k)}<button aria-pressed={size === s.k} onclick={() => (size = s.k)}>{s.vi}<small>{prefs.hideKcal ? `khoảng ${near(dish.g * s.k)} g` : `${near(withOpts[0] * s.k)} kcal`}</small></button>{/each}</div>
 					<div class="many" role="group" aria-label="Số phần đã ăn"><span>Ăn mấy phần?</span><button aria-label="Bớt nửa phần" disabled={many <= 0.5} onclick={() => (many -= 0.5)}>−</button><output aria-live="polite">{n1(many)}</output><button aria-label="Thêm nửa phần" disabled={many >= MAX} onclick={() => (many += 0.5)}>+</button></div>
+					{#if sure || kin}{#if dish.options.length}<div class="opts" role="group" aria-label="Thêm bớt">{#each dish.options as o, i (o.vi)}<label class="check"><input type="checkbox" value={i} bind:group={opts} />{o.vi}</label>{/each}</div>{/if}{/if}
 					<p class="note">Một phần cỡ vừa là {dish.serving}, khoảng {near(dish.g)} g.{#if amount !== 1}{' '}Bạn đã ăn khoảng {near(dish.g * amount)} g.{/if}</p>
 					<div class="picks"><button class="solid" onclick={save}>Lưu vào {mealName(meal)}</button><button onclick={() => { if (tray) { spot = null; fresh(); } else clear(); }}>Bỏ</button></div>
 					{#if !tray}<button class="more" onclick={openTray}>Ảnh có nhiều món? Chạm từng món</button>{/if}
-					{#if others.length}<details><summary>Không phải món này?</summary><div class="picks">{#each others as d (d.id)}<button onclick={() => (fixed = d)}>{d.vi}</button>{/each}</div></details>{/if}
+					{#if others.length}<details><summary>Không phải món này?</summary><div class="picks">{#each others as d (d.id)}<button onclick={() => swap(d)}>{d.vi}</button>{/each}</div></details>{/if}
 				</div>
 			{/if}
 		</div>
@@ -153,7 +162,7 @@
 	.live { margin-top: .7rem; display: grid; gap: .5rem; }
 	video { display: block; width: 100%; max-height: 24rem; object-fit: cover; background: var(--ink); }
 	.button:focus-within { outline: 3px solid var(--red); outline-offset: 2px; }
-	input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 0; }
+	.button input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 0; }
 	.out { background: var(--stock); padding: .9rem; margin-top: .7rem; display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .8rem; align-items: start; }
 	img { width: 7rem; height: 7rem; object-fit: cover; display: block; }
 	.tray { display: block; position: relative; padding: 0; border: 0; width: fit-content; max-width: 100%; margin-inline: auto; cursor: crosshair; }
@@ -174,6 +183,7 @@
 	.sizes { display: grid; grid-template-columns: repeat(3, 1fr); }
 	.sizes button { display: grid; justify-items: center; padding-block: .45rem; }
 	small { font-size: .92rem; font-weight: 400; }
+	.opts { display: flex; flex-wrap: wrap; gap: 0 1rem; } .opts label { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; }
 	.many { display: flex; align-items: center; gap: .5rem; font-weight: 600; }
 	.many span { margin-right: auto; }
 	.many button { width: 2.75rem; padding: 0; font-size: 1.3rem; justify-content: center; }

@@ -15,3 +15,20 @@ export const FOODS: Food[] = [
 ];
 const OF = new Map(FOODS.flatMap((f) => f.ways.map((w) => [w.dish.id, f] as const)));
 export const foodOf = (d: Dish): Food | undefined => OF.get(d.id);
+
+/** Các món nhìn giống nhau. App vẫn gọi tên món giống nhất, còn họ chỉ dùng để hỏi lại bằng một chạm. */
+export type Kin = { id: string; ask: string; dishes: Dish[] };
+const kin = (id: string, ask: string, ids: string): Kin => ({ id, ask, dishes: ids.split(' ').map((d) => DISH.get(d)!) });
+export const KINS: Kin[] = [
+	kin('bun-nuoc', 'Đúng là bún, mì nước gì?', 'pho_bo_tai bun_bo_hue bun_rieu_cua bun_mam bun_cha_ca hu_tieu_nam_vang banh_canh_gio_heo banh_da_cua mi_goi'),
+	kin('bun-tron', 'Đúng là bún, mì trộn gì?', 'bun_thit_nuong mi_quang_ga_tom cao_lau banh_hoi'),
+	kin('nem-nuong', 'Đúng là món cuốn nướng gì?', 'nem_lui nem_nuong_nha_trang bo_la_lot'),
+	kin('canh', 'Đúng là canh gì?', 'canh_chua_ca_loc canh_cua canh_rau canh_bi_do canh_khoai_mo canh_kho_qua_nhoi_thit'),
+	kin('com-chien', 'Đúng là cơm chiên gì?', 'com_chien_duong_chau com_rang_dua_bo'),
+	kin('banh-nep', 'Đúng là bánh gì?', 'banh_chung banh_tet'),
+	kin('xoi', 'Đúng là xôi gì?', 'xoi_gac xoi_nep_than xoi_xeo'),
+	kin('thit-xao', 'Đúng là thịt gì xào?', 'thit_heo_xao_sa_ot bo_xao_hanh_tay bo_luc_lac'),
+	kin('chao-gang', 'Đúng là món gì?', 'banh_mi_chao bo_ne bit_tet')
+];
+const KIN = new Map(KINS.flatMap((k) => k.dishes.map((d) => [d.id, k] as const)));
+export const kinOf = (d: Dish): Kin | undefined => KIN.get(d.id);
