@@ -52,11 +52,10 @@ void main(){
   if (vSt.g < .05) gl_Position = vec4(2., 2., 2., 1.);
 }`;
 
-// Hai bản kẽm: bản mực đen khắc nét dọc thớ cơ và vòng quanh xương, bản mực màu chỉ in ở cơ đang làm việc.
+// Cơ và xương tô khối tròn như hình giải phẫu; cơ đang làm việc đỏ rực, cơ nghỉ hồng nhạt.
 const frag = /* glsl */ `
 uniform float uPick, uPx; uniform vec3 uInk, uPaper, uRed, uOchre, uMuscle;
 varying vec3 vN; varying vec3 vV; varying vec3 vInk; varying float vAo; flat varying vec4 vSt; flat varying float vSid;
-float hatch(float c, float w){ float f = fwidth(c); float d = abs(fract(c) - .5) * 2.; return (smoothstep(w + f * 1.6, w - f * 1.6, d) * step(f, .75) + w * step(.75, f)) * smoothstep(.01, .16, w); }
 void main(){
   if (uPick > .5) { gl_FragColor = vec4(floor(vSid / 256.) / 255., mod(vSid, 256.) / 255., 1., 1.); return; }
   if (vSt.g < .75 && mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y) * 2., 5.) > .5) discard;
@@ -67,20 +66,19 @@ void main(){
 #endif
   vec3 n = normalize(vN), v = normalize(vV);
   if (!gl_FrontFacing && bone > .5) n = -n;
-  float key = dot(n, normalize(vec3(-.45, .7, .65))) * .5 + .5, ao = smoothstep(.1, .95, vAo);
-  float light = clamp(key * mix(.5, 1., ao) * 1.08, 0., 1.), rim = abs(dot(n, v)), act = vSt.r;
-  float tendon = vInk.z * (1. - bone);
-  vec3 col = mix(mix(uMuscle, uPaper, tendon * .85), uPaper, bone);
-  col = mix(col, mix(uRed, uOchre, step(.5, vSt.a)), (act <= .01 ? 0. : mix(.3, 1., act)) * (1. - tendon * .6));
-  // Bước nét giữ quanh 4–8 điểm ảnh ở mọi khoảng cách, tính theo độ xa chứ không theo góc nghiêng
-  float px = length(vV) * uPx, lod = log2(max(px * 4.2, .0011) / .0011), oct = exp2(floor(lod)), nxt = fract(lod), dark = 1. - light;
-  float w = smoothstep(mix(.0, .24, bone), .95, dark) * .9, c = vInk.x / .0011;
-  float ink = mix(hatch(c / oct, w), hatch(c / (oct * 2.), w), smoothstep(.6, 1., nxt));
-  ink = max(ink, hatch((vInk.y + vInk.x * .5 * (1. - bone)) / .0013 / oct, smoothstep(.52, 1., dark) * .7)) * .84;
-  ink = max(ink, smoothstep(.32, .12, rim) * .95);
-  ink = max(ink, smoothstep(.45, .1, vAo) * mix(.5, .8, bone));
-  col = mix(col, uInk, ink * (act > .4 ? .82 : .9));
-  if (vSt.b > .5) col = mix(mix(col, vec3(1.), .25 * (1. - ink)), uInk, smoothstep(.52, .4, rim));
+  float ao = smoothstep(.12, .95, vAo), rim = abs(dot(n, v)), act = vSt.r, tendon = vInk.z * (1. - bone);
+  // Sợi cơ: vân mảnh dọc thớ, tự nhạt đi khi nhìn xa để không rối mắt
+  float c = vInk.x / .0016, f = fwidth(c), grain = (sin(c * 6.283 + sin(vInk.y * 90.) * .7) * .6 + sin(c * 2.4 + 1.7) * .4) * smoothstep(.9, .2, f) * (1. - bone);
+  vec3 L = normalize(vec3(-.45, .7, .65)), col = mix(mix(uMuscle, vec3(.93, .88, .8), tendon * .88), vec3(.93, .9, .8), bone);
+  col = mix(col, mix(uRed, uOchre, step(.5, vSt.a)), (act <= .01 ? 0. : mix(.35, 1., act)) * (1. - tendon * .7));
+  if (vSt.b > .5) col = mix(col, uOchre, bone > .5 ? 1. : .25);
+  // Đổ bóng tròn khối: sáng chính từ trên trái, sáng hắt lạnh bên phải, rãnh giữa các bó tối hẳn
+  float key = dot(n, L), wrap = smoothstep(-.45, 1., key), side = max(dot(n, normalize(vec3(.8, .1, .3))), 0.);
+  col *= mix(vec3(.36, .27, .29), vec3(1.12, 1.09, 1.04), wrap) + side * vec3(.1, .12, .16);
+  col *= mix(vec3(.42, .3, .3), vec3(1.), ao) * (1. + grain * .09);
+  col *= mix(.62, 1., smoothstep(.0, .5, rim));
+  float gloss = max(dot(n, normalize(L + v)), 0.); col += (pow(gloss, 22.) * mix(.2, .12, bone) + pow(gloss, 90.) * .12 * (1. - bone)) * ao * (1. + grain * .5);
+  if (vSt.b > .5) col = mix(col, uInk, smoothstep(.5, .36, rim));
   gl_FragColor = vec4(col, 1.);
 }`;
 
@@ -192,10 +190,10 @@ export class Viewer {
 		if (this.wanted === sex) return;
 		this.wanted = sex;
 		try {
-			const [buf, ...tex] = await Promise.all([this.file(`${root}body-${sex}.bin?v=${FIT.v}`), ...['skin', 'hair', 'face'].map((n) => new THREE.TextureLoader().loadAsync(`${root}${n}-${sex}.webp?v=${FIT.v}`))]);
+			const [buf, ...tex] = await Promise.all([this.file(`${root}body-${sex}.bin?v=${FIT.v}`), ...['skin', 'hair', 'face', 'relief'].map((n) => new THREE.TextureLoader().loadAsync(`${root}${n}-${sex}.webp?v=${FIT.v}`))]);
 			if (this.gone || this.wanted !== sex) return;
 			this.skin?.dispose();
-			this.skin = new Body(buf, tex as [THREE.Texture, THREE.Texture, THREE.Texture], this.inv); this.scene.add(this.skin.group);
+			this.skin = new Body(buf, tex as [THREE.Texture, THREE.Texture, THREE.Texture, THREE.Texture], this.inv, sex); this.scene.add(this.skin.group);
 			this.skinPosed = false; this.dirty = true;
 		} catch (e) { if (this.wanted === sex) this.wanted = undefined; throw e; }
 	}
@@ -255,10 +253,10 @@ export class Viewer {
 		}
 		this.state.needsUpdate = true;
 		const skin = this.layers.skin && !!this.skin && !only;
-		if (this.skin) this.skin.group.visible = skin;
+		if (this.skin) { this.skin.group.visible = skin; this.skin.alone = !outer && !deep && !bone; }
 		this.uni.uMuscle.value = skin ? this.tone[1] : this.tone[0];
 	}
-	private tone = ['#b7c4b4', '#a35c50'].map((h) => new THREE.Color().setStyle(h, THREE.LinearSRGBColorSpace));
+	private tone = ['#b98a80', '#ab5a4e'].map((h) => new THREE.Color().setStyle(h, THREE.LinearSRGBColorSpace));
 
 	// ── Chuyển động ──
 	setMotion(m: Motion | null, gear: Gear = null, refit = true, kit: Kit | null = null) {
@@ -340,7 +338,7 @@ export class Viewer {
 		const box = new THREE.Box3(), m = this.motion, v = new THREE.Vector3();
 		const eat = () => {
 			for (const b of this.skel.bones) box.expandByPoint(b.getWorldPosition(v));
-			box.expandByPoint(worldPoint(this.skel, 'head', [0, 1.72, 0]));
+			box.expandByPoint(worldPoint(this.skel, 'head', [0, 1.75, 0]));
 			for (const s of ['L', 'R'] as const) { const h = palm(this.skel, s); box.expandByPoint(h); if (this.gear === 'barbell') { box.expandByPoint(h.clone().add(v.set(s === 'L' ? 0.5 : -0.5, 0.16, 0))); box.expandByPoint(h.add(v.set(0, -0.16, 0))); } for (const p of solePoints(this.skel, s)) box.expandByPoint(p); }
 		};
 		if (m) { const T = duration(m); for (let i = 0; i < 10; i++) { this.place(sample(m, (i / 10) * T).pose, m.anchor, m.y); eat(); } }

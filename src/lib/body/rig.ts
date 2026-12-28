@@ -126,9 +126,11 @@ export function lerpPose(a: FullPose, b: FullPose, t: number): FullPose {
 	return { ...mix(a, b), L: mix(a.L, b.L), R: mix(a.R, b.R) };
 }
 
-/** Đầu thu nhỏ một chút so với bản vẽ gốc cho dáng người cao khoảng tám đầu */
-export const HEAD = 0.92, HEAD_AT: V3 = [0, 1.5, -0.008];
-export const headFit = (p: V3): V3 => [p[0] * HEAD, HEAD_AT[1] + (p[1] - HEAD_AT[1]) * HEAD, HEAD_AT[2] + (p[2] - HEAD_AT[2]) * HEAD];
+/** Đầu thu nhỏ một chút và cổ kéo dài thêm so với bản vẽ gốc: người cao khoảng tám đầu, cằm cách vai chừng nửa đầu */
+export const NECK = 0.03, HEAD = 0.92, HEAD_AT: V3 = [0, 1.5, -0.008];
+export const headFit = (p: V3): V3 => [p[0] * HEAD, HEAD_AT[1] + NECK + (p[1] - HEAD_AT[1]) * HEAD, HEAD_AT[2] + (p[2] - HEAD_AT[2]) * HEAD];
+/** Điểm trên bản vẽ gốc về đúng chỗ, theo khớp nó bám */
+export const placed = (joint: string, p: V3): V3 => joint === 'head' ? headFit(p) : joint === 'neck1' || joint === 'neck2' ? [p[0], p[1] + NECK * Math.min(1, Math.max(0, (p[1] - 1.43) / 0.11)), p[2]] : p;
 
 const X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 const rad = MathUtils.degToRad;
@@ -223,7 +225,7 @@ export const solePoints = (s: Skel, side: 'L' | 'R') => [
 ];
 
 const SURFACE: [string, number, number, number, number][] = [
-	['head', 0, 1.6, -0.09, 0.01], ['head', 0, 1.6, 0.1, 0.01], ['head', 0.075, 1.6, 0, 0.01], ['head', -0.075, 1.6, 0, 0.01], ['head', 0, 1.72, 0, 0.01],
+	['head', 0, 1.6, -0.09, 0.01], ['head', 0, 1.6, 0.1, 0.01], ['head', 0.075, 1.6, 0, 0.01], ['head', -0.075, 1.6, 0, 0.01], ['head', 0, 1.735, 0, 0.01],
 	['thorax', 0, 1.35, -0.125, 0.01], ['thorax', 0, 1.3, 0.11, 0.01], ['humerus.L', 0.21, 1.38, 0, 0.02], ['humerus.R', -0.21, 1.38, 0, 0.02],
 	['pelvis', 0.07, 0.9, -0.125, 0.01], ['pelvis', -0.07, 0.9, -0.125, 0.01], ['pelvis', 0, 0.95, 0.09, 0.01], ['pelvis', 0.16, 0.9, 0, 0.01], ['pelvis', -0.16, 0.9, 0, 0.01],
 	['ulna.L', 0.21, 1.089, -0.008, 0.04], ['ulna.R', -0.21, 1.089, -0.008, 0.04], ['tibia.L', 0.079, 0.487, 0, 0.055], ['tibia.R', -0.079, 0.487, 0, 0.055],

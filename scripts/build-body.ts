@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { Matrix4, Vector3 } from 'three';
-import { applyPose, BIND, buildBones, fullPose, HEAD, headFit, JOINT_INDEX, JOINTS, type Pose } from '../src/lib/body/rig.ts';
+import { applyPose, BIND, buildBones, fullPose, HEAD, headFit, NECK, JOINT_INDEX, JOINTS, type Pose } from '../src/lib/body/rig.ts';
 
 type V3 = [number, number, number];
 const dir = process.argv[2], text = (f: string) => readFileSync(`${dir}/${f}`, 'utf8');
@@ -39,19 +39,23 @@ const seg = (a: Vector3, b: Vector3, side: Vector3): Seg => { const u = b.clone(
 const fit = (a: Seg, b: Seg, k = 1, ks = k) => { const l = b.o.distanceTo(b.q) / a.o.distanceTo(a.q), s = [l, ks, k]; return (p: Vector3) => { const d = p.clone().sub(a.o), r = b.o.clone(); a.B.forEach((u, i) => r.addScaledVector(b.B[i], d.dot(u) * s[i])); return r; }; };
 
 type Part = { kind: number; pos: number[]; nor: number[]; uv: number[]; ji: number[]; jw: number[]; idx: number[] };
-function build(sex: 'male' | 'female', mus: number, hair: string, brow: string, lash: string) {
+function build(sex: 'male' | 'female', hair: string, brow: string, lash: string) {
 	const v = base.v.map((p) => [...p] as V3);
-	add(v, `caucasian-${sex}-young`, 1 - AGE[sex]); add(v, `caucasian-${sex}-old`, AGE[sex]); for (const [f, k] of Object.entries(FACE[sex])) add(v, f, k); add(v, `universal-${sex}-young-averagemuscle-averageweight`, 1 - mus); add(v, `universal-${sex}-young-maxmuscle-averageweight`, mus);
+	add(v, `caucasian-${sex}-young`, 1 - AGE[sex]); add(v, `caucasian-${sex}-old`, AGE[sex]); for (const [f, k] of Object.entries(FACE[sex])) add(v, f, k); 
+	// Dáng: pha cơ bắp vừa hay nhiều với cân nặng thường hay gọn, rồi kéo về tỉ lệ cân đối
+	const { muscle, lean, ideal } = SHAPE[sex]; for (const [m, a] of [['average', 1 - muscle], ['max', muscle]] as const) for (const [w, c] of [['average', 1 - lean], ['min', lean]] as const) if (a * c) { add(v, `universal-${sex}-young-${m}muscle-${w}weight`, a * c); add(v, `${sex}-young-${m}muscle-${w}weight-idealproportions`, a * c * ideal); }
 	const N = 13380, ys = v.slice(0, N).map((p) => p[1]), lo = Math.min(...ys), g = 1.722 / (Math.max(...ys) - lo), src = v.map((p) => new Vector3(p[0] * g, (p[1] - lo) * g, p[2] * g));
 	const J = (n: string) => { const i = rig.joints[n], c = new Vector3(); for (const k of i) c.add(src[k]); return c.divideScalar(i.length); }, H = (b: string) => J(`${b}____head`), T = (b: string) => J(`${b}____tail`);
 	const at = world(BIND), Z = new Vector3(0, 0, 1);
 	const map = new Map<string, (p: Vector3) => Vector3>();
 	// Thân: nắn theo độ cao, giữ nguyên bề ngang
-	const levels: [number, number, number][] = [[0, 0, 0], [H('upperleg01.L').y, 0.9, -H('upperleg01.L').z * HIP.up + HIP.z], [H('spine03').y, 1.066, TRUNK[sex][0]], [H('spine02').y, 1.123, TRUNK[sex][1]], [H('upperarm01.L').y, 1.401, TRUNK[sex][2]], [H('head').y, 1.556, TRUNK[sex][3]], [1.722, 1.728, TRUNK[sex][3]]];
+	const levels: [number, number, number][] = [[0, 0, 0], [H('upperleg01.L').y, 0.9, -H('upperleg01.L').z * HIP.up + HIP.z], [H('spine03').y, 1.066, TRUNK[sex][0]], [H('spine02').y, 1.123, TRUNK[sex][1]], [H('upperarm01.L').y, 1.401, TRUNK[sex][2]], [H('head').y, 1.556 + NECK, TRUNK[sex][3]], [1.722, 1.728, TRUNK[sex][3]]];
 	const plain = (p: Vector3) => { let i = 0; while (i < levels.length - 2 && p.y > levels[i + 1][0]) i++; const a = levels[i], b = levels[i + 1], t = (p.y - a[0]) / (b[0] - a[0]), e = Math.min(1, Math.max(0, t)); return new Vector3(p.x, a[1] + (b[1] - a[1]) * t, p.z + a[2] + (b[2] - a[2]) * e); };
 	// Thân: mỗi độ cao kéo lưng về sát gai sống, ngực về sát xương ức, sườn về sát xương sườn
 	const TK = /^(root|pelvis|spine|breast)/, tw = src.map(() => 0); for (const b in weights) if (TK.test(b)) for (const [i, w] of weights[b]) tw[i] += w;
-	const body0 = src.slice(0, N).map(plain), slab = LEVEL.map((y) => { const q = body0.filter((p, i) => Math.abs(p.y - y) < 0.016 && tw[i] > 0.7), c = q.filter((p) => Math.abs(p.x) < 0.02), B = BONE(y), back = Math.min(...c.map((p) => p.z)), front = Math.max(...c.map((p) => p.z)), wide = Math.max(...q.map((p) => p.x)), to = B.back - 0.005, k = B.front === null ? 1 : (B.front + 0.009 - to) / (front - back); return [back, to, k, y < 0.98 ? 1 : Math.max(1, (B.wide + 0.013) / wide)]; });
+	const widest: number[] = [], body0 = src.slice(0, N).map(plain), slab = LEVEL.map((y) => { const q = body0.filter((p, i) => Math.abs(p.y - y) < 0.016 && tw[i] > 0.7), c = q.filter((p) => Math.abs(p.x) < 0.02), B = BONE(y), back = Math.min(...c.map((p) => p.z)), front = Math.max(...c.map((p) => p.z)), wide = Math.max(...q.map((p) => p.x)), to = B.back - 0.005, k = B.front === null ? 1 : (B.front + 0.009 - to) / (front - back); widest.push(wide); return [back, to, k, y < 0.98 ? 1 : Math.max(1, (B.wide + (sex === 'male' ? 0.011 : 0.004)) / wide)]; });
+	// Eo không thắt gấp ngay trên mào chậu, khỏi thành ngấn mỡ ở cạp quần
+	if (sex === 'male') for (let r = 0; r < 40; r++) for (let i = 1; i < 6; i++) { const at = (n: number) => widest[n] * slab[n][3], need = (at(i - 1) + at(i + 1)) / 2 - 0.0025; if (at(i) < need) slab[i][3] = need / widest[i]; }
 	for (let i = 0; i < slab.length; i++) if (BONE(LEVEL[i]).front === null) { const n = slab.find((_, j) => j > i && BONE(LEVEL[j]).front !== null)!; slab[i][2] = 1 + (n[2] - 1) * Math.max(0, 1 - (LEVEL[slab.indexOf(n)] - LEVEL[i]) / 0.25); }
 	console.log(sex, 'thân', slab.map((a, i) => `${LEVEL[i]}:${((a[1] - a[0]) * 1000).toFixed(0)}/${a[2].toFixed(2)}/${a[3].toFixed(2)}`).join(' '));
 	const trunk = (p0: Vector3) => { const p = plain(p0), f = Math.min(LEVEL.length - 1.001, Math.max(0, (p.y - LEVEL[0]) / (LEVEL[1] - LEVEL[0]))), i = f | 0, t = f - i, g = [0, 1, 2, 3].map((k) => slab[i][k] * (1 - t) + slab[i + 1][k] * t), off = Math.max(0, p.y - 1.4) / 0.09, e = Math.max(0, 1 - off); let z = p.z + (g[1] + (p.z - g[0]) * g[2] - p.z) * e; if (sex === 'female' && p.y > 1.12 && p.y < 1.42) { const lim = 0.112; if (z > lim) z = lim + (z - lim) * 0.55; } return new Vector3(p.x * (1 + (g[3] - 1) * e), p.y, z); };
@@ -96,7 +100,13 @@ function build(sex: 'male' | 'female', mus: number, hair: string, brow: string, 
 	emit(0, base.f.get('body')!, out, base.t, J4);
 	// Đồ tập: lấy từ lớp áo bó có sẵn, cắt theo vùng
 	const tights = base.f.get('helper-tights')!, mid = (f: [number, number][]) => f.reduce((c, [i]) => c.add(out[i]), new Vector3()).divideScalar(f.length), inArm = (f: [number, number][]) => f.some(([i]) => [...W[i]].some(([b, w]) => w > 0.35 && /^(upperarm|lowerarm|wrist|finger)/.test(b)));
-	const cloth = tights.filter((f) => { const c = mid(f); if (c.y < 1.1 ? inArm(f) : f.some(([i]) => [...W[i]].some(([b, w]) => w > 0.3 && /^(upperarm|lowerarm|wrist|meta|finger)/.test(b)))) return false; return (c.y < WAIST[sex] + 0.03 && c.y > HEM[sex] - 0.1) || (sex === 'female' && c.y > 1.12 && c.y < 1.5); });
+	const cloth = tights.filter((f) => { const c = mid(f); if (c.y < 1.1 ? inArm(f) || f.some(([i]) => Math.abs(out[i].x) > 0.2) : f.some(([i]) => [...W[i]].some(([b, w]) => w > 0.62 && /^(upperarm|lowerarm|wrist|meta|finger)/.test(b)))) return false; return (c.y < WAIST[sex] + 0.03 && c.y > HEM[sex] - 0.1) || (sex === 'female' && c.y > 1.12 && c.y < 1.5); });
+	// Cạp quần ôm sát da: kéo điểm vải ở eo về cách mặt da 3 mm
+	{
+		const nb = out.map(() => new Vector3()), a = new Vector3(), b = new Vector3(); for (const f of base.f.get('body')!) for (let k = 1; k < f.length - 1; k++) { a.subVectors(out[f[k][0]], out[f[0][0]]); b.subVectors(out[f[k + 1][0]], out[f[0][0]]); a.cross(b); for (const i of [0, k, k + 1]) nb[f[i][0]].add(a); }
+		const near = [...new Set(base.f.get('body')!.flat().map(([i]) => i))].filter((i) => out[i].y > 0.88 && out[i].y < 1.14 && Math.abs(out[i].x) < 0.22 && [...J4[i]].reduce((c, [j, w]) => c + (/^(pelvis|lum|thorax|femur)/.test(JOINTS[j].name) ? w : 0), 0) > 0.7);
+		for (const i of new Set(cloth.flat().map(([i]) => i))) { const p = out[i], w = Math.min(1, Math.max(0, (p.y - WAIST[sex] + 0.055) / 0.035)); if (!w || p.y > 1.1) continue; let j = -1, d = 1; for (const q of near) { const e = out[q].distanceTo(p); if (e < d) { d = e; j = q; } } const n = nb[j].normalize(); p.addScaledVector(n, (0.003 - a.subVectors(p, out[j]).dot(n)) * w); J4[i] = new Map(w > 0.5 ? J4[j] : J4[i]); }
+	}
 	emit(1, cloth, out, base.t, J4);
 	// Vật đi kèm (mắt, mày, mi, tóc): mỗi điểm bám ba điểm của thân, theo tệp .mhclo
 	const wear = (kind: number, name: string, tile?: V3, keep: (p: Vector3) => boolean = () => true) => {
@@ -138,7 +148,8 @@ const FACE = {
 	male: { 'head-square': 0.35, 'head-rectangular': 0.2, 'head-fat-decr': 0.3, 'chin-width-incr': 0.4, 'chin-prominent-incr': 0.35, 'chin-bones-incr': 0.4, 'nose-scale-horiz-decr': 0.25, 'nose-volume-decr': 0.25, 'mouth-angles-up': 0.45, 'mouth-scale-horiz-incr': 0.2, 'eyebrows-trans-down': 0.2, 'neck-scale-horiz-incr': 0.6, 'neck-scale-depth-incr': 0.4, ...pair('cheek-bones-incr', 0.5), ...pair('cheek-volume-decr', 0.4) },
 	female: { 'head-oval': 0.45, 'head-fat-decr': 0.25, 'chin-triangle': 0.35, 'chin-width-decr': 0.3, 'nose-scale-horiz-decr': 0.45, 'nose-width3-decr': 0.3, 'nose-volume-decr': 0.4, 'nose-point-up': 0.25, 'mouth-angles-up': 0.55, 'mouth-upperlip-volume-incr': 0.45, 'mouth-lowerlip-volume-incr': 0.4, 'eyebrows-angle-down': 0.35, 'eyebrows-trans-up': 0.3, ...pair('cheek-bones-incr', 0.45), ...pair('cheek-volume-decr', 0.2), ...pair('eye-scale-incr', 0.35), ...pair('eye-corner2-up', 0.3) }
 } as Record<'male' | 'female', Record<string, number>>;
-const AGE = { male: 0.14, female: 0.0 } as const, TRUNK = { male: [-0.03, -0.022, -0.032, -0.046], female: [-0.05, -0.045, -0.045, -0.045] } as const, HIP = { up: 1, z: -0.036 } as const, ARM = { male: 1, female: 1 } as const, LEG = { male: 1.05, female: 1.04 } as const, WAIST = { male: 0.985, female: 1.0 } as const, HEM = { male: 0.7, female: 0.76 } as const;
+const SHAPE = { male: { muscle: 1, lean: 0.45, ideal: 0.7 }, female: { muscle: 0.6, lean: 0.4, ideal: 0.7 } } as const;
+const AGE = { male: 0.14, female: 0.0 } as const, TRUNK = { male: [-0.03, -0.022, -0.032, -0.046], female: [-0.05, -0.045, -0.045, -0.045] } as const, HIP = { up: 1, z: -0.036 } as const, ARM = { male: 1, female: 1 } as const, LEG = { male: 1.05, female: 1.04 } as const, WAIST = { male: 1.0, female: 1.045 } as const, HEM = { male: 0.7, female: 0.76 } as const;
 
 // Chọn tư thế gốc gần dáng đứng của MakeHuman nhất: in ra để chép vào rig.ts
 if (process.argv[3] === '--bind') {
@@ -150,4 +161,4 @@ if (process.argv[3] === '--bind') {
 	let c = cost(best); for (let st = 16; st > 0.2; st /= 2) for (let it = 0; it < 12; it++) for (const k in best) for (const s of [st, -st]) { const q = { ...best, [k]: best[k] + (k === 'grip' ? s / 80 : s) }, e = cost(q); if (e < c) { c = e; best = q; } }
 	console.log('BIND', JSON.stringify(best), c.toFixed(4)); process.exit();
 }
-build('male', 0.9, 'short02', 'eyebrow001', 'eyelashes01'); build('female', 0.55, 'ponytail01', 'eyebrow001', 'eyelashes02');
+build('male', 'short02', 'eyebrow001', 'eyelashes01'); build('female', 'ponytail01', 'eyebrow001', 'eyelashes02');

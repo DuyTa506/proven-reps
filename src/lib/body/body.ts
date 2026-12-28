@@ -7,7 +7,7 @@ type Kind = 0 | 1 | 2 | 3 | 4;
 
 const vert = /* glsl */ `
 attribute vec4 aJ; attribute vec4 aW; uniform vec4 uReal[JOINTS]; uniform vec4 uDual[JOINTS]; uniform float uNear;
-varying vec3 vN; varying vec3 vV; varying vec3 vP; varying vec2 vUv;
+varying vec4 vQ; varying vec3 vN; varying vec3 vV; varying vec3 vP; varying vec2 vUv;
 vec3 turn(vec4 q, vec3 v){ return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
 vec3 slide(vec4 a, vec4 b){ return 2. * (a.w * b.xyz - b.w * a.xyz + cross(a.xyz, b.xyz)); }
 void main(){
@@ -16,10 +16,15 @@ void main(){
 #if KIND == 1
   o += normal * .006;
 #endif
+#if KIND == 0
+  // Phần da nằm dưới quần lùi vào một chút để vải luôn ở ngoài
+  o -= normal * .011 * step(abs(o.x), .3) * smoothstep(HEM + .004, HEM + .03, o.y) * (1. - smoothstep(WAIST - .03, WAIST - .004, o.y));
+#endif
   for (int k = 0; k < 4; k++) { int j = int(aJ[k] + .5); vec4 a = uReal[j], b = uDual[j]; float w = aW[k] * (dot(q0, a) < 0. ? -1. : 1.); qr += a * w; qd += b * w; l += aW[k] * (turn(a, o) + slide(a, b)); }
   float ql = length(qr); qr /= ql; qd /= ql;
   vec3 p = turn(qr, o) + slide(qr, qd);
   p = mix(p, l, 1. - smoothstep(.12, .24, distance(vec3(abs(position.x), position.yz), vec3(.165, 1.35, -.02))));
+  vQ = qr;
   vec4 mv = modelViewMatrix * vec4(p, 1.);
   vN = normalize(normalMatrix * turn(qr, normal)); vV = -mv.xyz; vP = position; vUv = uv;
   gl_Position = projectionMatrix * mv;
@@ -27,21 +32,29 @@ void main(){
   vec4 q = projectionMatrix * vec4(mv.xy, mv.z + uNear, 1.); gl_Position.z = q.z / q.w * gl_Position.w;
 }`;
 const frag = /* glsl */ `
-uniform sampler2D uMap; uniform vec3 uCloth;
+uniform sampler2D uMap; uniform sampler2D uRelief; uniform vec3 uCloth; uniform float uSee; uniform mat3 normalMatrix;
+varying vec4 vQ;
+vec3 turn(vec4 q, vec3 v){ return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
 varying vec3 vN; varying vec3 vV; varying vec3 vP; varying vec2 vUv;
 void main(){
   vec3 n = normalize(vN), v = normalize(vV); if (!gl_FrontFacing) n = -n;
+#if KIND == 0
+  // Múi và rãnh cơ in sẵn, xoay theo khớp như pháp tuyến
+  vec4 g = texture2D(uRelief, vUv); float lone = smoothstep(SEE, LONE, uSee), cut = (1. - g.a) * mix(.35, 1., lone);
+  n = normalize(n + normalMatrix * turn(normalize(vQ), (g.rgb * 255. - 128.) / 127.) * mix(.5, GAIN, lone));
+#endif
   float rim = 1. - max(dot(n, v), 0.), key = dot(n, normalize(vec3(-.5, .65, .7))), fill = dot(n, normalize(vec3(.7, .1, .35))) * .5 + .5, a = 1.;
 #if KIND == 1
   // Áo ba lỗ: cổ khoét tròn, hai dây vai
   float ax = abs(vP.x), neck = 1.352 + 1.6 * ax * ax * step(0., vP.z) + .03 * step(vP.z, 0.);
   if (vP.y > 1.1 ? vP.y < 1.165 || (vP.y > neck && (ax < .078 || ax > .122)) || (vP.y > 1.36 && ax > .122) || ax > .15 - .3 * max(0., vP.y - 1.27) : vP.y < HEM || vP.y > WAIST) discard;
-  a = mix(vP.y > 1.1 ? .74 : .62, .97, pow(rim, 1.3));
-  vec3 c = uCloth * (abs(vP.y - WAIST + .012) < .0125 ? .7 : 1.);
+  a = max(mix(vP.y > 1.1 ? .74 : .62, .97, pow(rim, 1.3)), smoothstep(SEE, LONE, uSee));
+  float lit = .72 + .34 * max(key, 0.) + .12 * fill;
+  vec3 c = uCloth * mix(1., lit, smoothstep(SEE, LONE, uSee)) * (abs(vP.y - WAIST + .012) < .0125 ? .7 : 1.);
 #else
 #if KIND == 0
-  // Da nằm dưới đồ tập thì bỏ hẳn, khỏi lấn ra ngoài vải
-  if (abs(vP.x) < .3 && ((vP.y > HEM + .012 && vP.y < WAIST - .012))) discard;
+  // Đang nhìn thấu thì bỏ da dưới quần, khỏi chồng hai lớp màu
+  if (uSee < .4 && abs(vP.x) < .3 && ((vP.y > HEM + .012 && vP.y < WAIST - .012))) discard;
 #endif
   vec4 t = texture2D(uMap, vUv); vec3 c = t.rgb;
 #endif
@@ -51,15 +64,19 @@ void main(){
 #if KIND == 0
   // Ánh sáng ngấm qua da: vùng chuyển sáng tối ngả đỏ
   float d = smoothstep(-.35, 1., key); vec3 light = mix(vec3(.62, .46, .41), vec3(1.07, 1.03, .98), d) + fill * vec3(.1, .1, .12);
-  c *= light; c += pow(max(dot(n, normalize(v + normalize(vec3(-.5, .65, .7)))), 0.), 28.) * .1; c = mix(c, vec3(1., .86, .78), pow(rim, 3.5) * .35);
+  light = mix(light, mix(vec3(.38, .25, .22), vec3(1.1, 1.03, .97), smoothstep(-.3, .95, key)) + fill * vec3(.07, .07, .09), lone);
+  c *= light * mix(vec3(1.), vec3(.6, .44, .4), cut); c += pow(max(dot(n, normalize(v + normalize(vec3(-.5, .65, .7)))), 0.), 20.) * mix(.1, .05, lone); c = mix(c, vec3(1., .86, .78), pow(rim, 3.5) * .35);
   // Trong nhất ở thân, tay, chân nhìn thẳng mặt; mặt, bàn tay, bàn chân gần như đục
   float solid = max(smoothstep(1.47, 1.54, vP.y), smoothstep(.12, .07, vP.y)); solid = max(solid, smoothstep(.44, .5, abs(vP.x)));
-  a = mix(SEE, .995, max(solid, pow(rim, 1.6)));
+  a = mix(uSee, .995, max(solid, pow(rim, 1.6)));
 #else
   c *= .55 + .5 * max(key, 0.) + .2 * fill;
 #endif
 #if KIND == 2
   if (t.a < .5) discard; c = t.rgb * .95 + pow(max(dot(n, normalize(v + normalize(vec3(-.5, .65, .7)))), 0.), 60.) * .6;
+#endif
+#ifdef BACK
+  a = 1.;
 #endif
   gl_FragColor = vec4(c, a);
 }`;
@@ -89,16 +106,23 @@ export class Body {
 	private real = JOINTS.map(() => new THREE.Vector4());
 	private dual = JOINTS.map(() => new THREE.Vector4());
 	private tex: THREE.Texture[];
-	constructor(buf: ArrayBuffer, tex: [skin: THREE.Texture, hair: THREE.Texture, face: THREE.Texture], inv: THREE.Matrix4[]) {
+	private see = { value: 0.36 };
+	private lining?: THREE.Mesh;
+	/** Không còn lớp nào bên dưới thì da đục hẳn, có cơ xương thì da trong mờ để nhìn thấu */
+	set alone(on: boolean) { this.see.value = on ? 0.5 : 0.36; if (this.lining) this.lining.visible = on; }
+	constructor(buf: ArrayBuffer, tex: [skin: THREE.Texture, hair: THREE.Texture, face: THREE.Texture, relief: THREE.Texture], inv: THREE.Matrix4[], sex: Sex) {
+		const waist = sex === 'm' ? '1.' : '1.045';
 		this.tex = tex;
 		const s = buildBones(); applyPose(s, fullPose(BIND)); this.bind = s.bones.map((b, i) => new THREE.Matrix4().multiplyMatrices(b.matrixWorld, inv[i]).invert());
 		for (const t of tex) { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; }
 		for (const { kind, geo } of unpackBody(buf)) {
-			const make = (o: THREE.ShaderMaterialParameters, order: number) => {
-				const m = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, defines: { KIND: kind, JOINTS: JOINTS.length, SEE: '.36', WAIST: '.99', HEM: '.755' }, side: kind === 3 || kind === 4 ? THREE.DoubleSide : THREE.FrontSide, uniforms: { uReal: { value: this.real }, uDual: { value: this.dual }, uNear: { value: kind === 4 ? 0.034 : kind === 3 ? 0.033 : 0.03 }, uMap: { value: kind === 0 ? tex[0] : kind === 3 ? tex[1] : tex[2] }, uCloth: { value: new THREE.Color().setStyle('#2f3f4f', THREE.LinearSRGBColorSpace) } }, ...o });
-				const mesh = new THREE.Mesh(geo, m); mesh.frustumCulled = false; mesh.renderOrder = order; this.group.add(mesh);
+			const make = (o: THREE.ShaderMaterialParameters, order: number, back = false) => {
+				const m = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, defines: { KIND: kind, JOINTS: JOINTS.length, SEE: '.36', GAIN: '1.5', LONE: '.5', WAIST: waist, HEM: '.755', ...(back ? { BACK: 1 } : {}) }, side: kind === 3 || kind === 4 ? THREE.DoubleSide : THREE.FrontSide, uniforms: { uReal: { value: this.real }, uDual: { value: this.dual }, uNear: { value: back ? -0.03 : kind === 4 ? 0.034 : kind === 3 ? 0.033 : 0.03 }, uMap: { value: kind === 0 ? tex[0] : kind === 3 ? tex[1] : tex[2] }, uRelief: { value: tex[3] }, uSee: this.see, uCloth: { value: new THREE.Color().setStyle('#2f3f4f', THREE.LinearSRGBColorSpace) } }, ...o });
+				const mesh = new THREE.Mesh(geo, m); mesh.frustumCulled = false; mesh.renderOrder = order; this.group.add(mesh); if (back) this.lining = mesh;
 			};
 			// Da trong mờ: in độ sâu trước, nhờ vậy chỉ thấy mặt da gần nhất chứ không thấy cả mặt sau
+			// Lớp lót đục lùi vào 3 cm: khi chỉ bật da, cơ đang làm việc ửng lên giữa lớp lót và da, còn lại không nhìn xuyên ra nền
+			if (kind === 0) { make({}, -1, true); this.lining!.visible = false; }
 			if (kind < 2) { make({ colorWrite: false }, 2); make({ transparent: true, depthFunc: THREE.LessEqualDepth, depthWrite: false }, 3); }
 			else if (kind === 3) { make({ transparent: true }, 5); }
 			else if (kind === 4) make({ transparent: true, depthWrite: false }, 4);

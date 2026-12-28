@@ -42,7 +42,7 @@ Bản desktop: `cd desktop && npm install && npm run linux` hoặc `npm run wind
 ## Cách hoạt động
 
 - `scripts/build-figure.ts`: dựng 143 khối xương từ `src/lib/body/own/skeleton.ts`, ghi `static/model/bones.bin` (khoảng 1 MB). Cơ khai trong `own/flesh.ts`, tính đường thớ theo tư thế ở `own/fibres.ts`, dựng bề mặt trên card đồ hoạ.
-- `scripts/build-body.ts <thư mục MakeHuman>`: nắn thân nam, nữ của MakeHuman theo khung xương, ghi `body-m.bin`, `body-f.bin`. `scripts/body-textures.py` làm ảnh da, tóc, mắt. Sau đó chạy `scripts/fit-body.ts m --ghi` rồi `f --ghi` để ép cơ nằm trong da và ghi `own/fit.json`.
+- `scripts/build-body.ts <thư mục MakeHuman>`: nắn thân nam, nữ của MakeHuman theo khung xương, ghi `body-m.bin`, `body-f.bin`. `scripts/body-textures.py` làm ảnh da, tóc, mắt. Sau đó chạy `scripts/fit-body.ts m --ghi` rồi `f --ghi` để ép cơ nằm trong da và ghi `own/fit.json`, rồi `scripts/bake-relief.ts m` và `f --ma` để in khối cơ lên da (`relief-m.webp`, `relief-f.webp`).
 - `src/lib/body/drag.ts`: kéo thả cơ thể ở trang Khớp, giải góc khớp trong tầm vận động bình thường.
 - `src/lib/body/rig.ts`: khung xương và góc khớp theo thuật ngữ lâm sàng. Tâm hông và vai lấy bằng khớp mặt cầu vào chỏm xương.
 - `src/lib/body/motions.ts`: các mẫu chuyển động. Thêm mẫu mới bằng `rep('ten', 'Tên', tưThếĐầu, tưThếCuối, tuỳChọn)`.

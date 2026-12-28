@@ -1,5 +1,5 @@
 import { DataTexture, FloatType, NearestFilter, RGBAFormat, BufferAttribute, BufferGeometry, type Matrix4 } from 'three';
-import { headFit } from '../rig.ts';
+import { placed } from '../rig.ts';
 import { BLOCK, FLESH, type Belly } from './flesh.ts';
 
 const MID = new Set(['pelvis', 'lum1', 'lum2', 'thorax', 'neck1', 'neck2', 'head']);
@@ -25,7 +25,7 @@ export class Fibres {
 		let rows = 0;
 		for (const { def, sid, side } of list) {
 			const sx = side === 'L' ? 1 : -1, J = (n: string) => { const i = joint(MID.has(n) ? n : `${n}.${side}`); if (i < 0) throw new Error(`Không có khớp ${n}`); return i; };
-			const R = def.rows.map((r): Row => { const q = r.split(',').map((x) => x.trim().split(' ')); return { j: Uint8Array.from(q, (x) => J(x[0])), o: Float32Array.from(q.flatMap((x) => { const p: [number, number, number] = [+x[1] * sx, +x[2], +x[3]]; return x[0] === 'head' ? headFit(p) : p; })), p: new Float32Array(q.length * 3) }; });
+			const R = def.rows.map((r): Row => { const q = r.split(',').map((x) => x.trim().split(' ')); return { j: Uint8Array.from(q, (x) => J(x[0])), o: Float32Array.from(q.flatMap((x) => { const p: [number, number, number] = [+x[1] * sx, +x[2], +x[3]]; return placed(x[0], p); })), p: new Float32Array(q.length * 3) }; });
 			const o = def.out.split(' '), prof = new Float32Array(ALONG), [t0, t1] = def.ten;
 			for (let i = 0; i < ALONG; i++) { const f = i / (ALONG - 1), b = smooth(-0.02, Math.max(0.12, t0 + 0.18), f) * smooth(-0.02, Math.max(0.12, t1 + 0.18), 1 - f); prof[i] = i === 0 || i === ALONG - 1 ? 0.03 : 0.12 + 0.88 * (t0 >= 1 ? 1 : b); }
 			this.list.push({ def, sid, row: rows, rows: R, out: [J(o[0]), +o[1] * sx, +o[2], +o[3]], rest: 0, prof, at: 0, k: 1, sx, wrap: (def.wrap ?? []).map((w) => { const [n, c, r] = BLOCK[w]; return { j: J(n), c: [c[0] * sx, c[1], c[2]], r: [...r] }; }) });

@@ -12,7 +12,7 @@ const HEAVY = 'pr-heavy';
 const link = resolve as (p: string) => string;
 const all = [...immutable, ...assets].map((a) => link(a.path)).filter((p) => !p.endsWith('/_headers')); // Cloudflare đọc file này chứ không phát ra
 /** File có ?v= là mã băm của nội dung: đổi file thì khoá đổi theo, không dùng nhầm bản cũ */
-const hashed = (p: string) => p.includes('/ai/') || /\/model\/(body|skin|hair|face)-/.test(p);
+const hashed = (p: string) => p.includes('/ai/') || /\/model\/(body|skin|hair|face|relief)-/.test(p);
 const lazy = (p: string) => p.endsWith('.wasm') || hashed(p);
 const FILES = new Set(all), CORE = all.filter((p) => !lazy(p));
 const PAGES = ['/tuan', '/tien-bo', '/buoi-tap', '/an-ngu', '/bai-tap', '/', '/khop', '/ho-so', '/bat-dau', '/hoi-dap', '/nguon', '/cai-dat', '/rieng-tu'].map((p) => link(p));

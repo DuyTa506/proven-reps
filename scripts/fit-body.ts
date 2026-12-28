@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { Matrix4, Vector3 } from 'three';
 import { existsSync, writeFileSync } from 'node:fs';
-import { applyPose, BIND, buildBones, fullPose, headFit, JOINTS, type Pose } from '../src/lib/body/rig.ts';
+import { applyPose, BIND, buildBones, fullPose, placed, JOINTS, type Pose } from '../src/lib/body/rig.ts';
 import { ALONG, Fibres, type Fit } from '../src/lib/body/own/fibres.ts';
 import { FLESH } from '../src/lib/body/own/flesh.ts';
 import { unpackBody } from '../src/lib/body/body.ts';
@@ -24,7 +24,7 @@ function shell(M: Matrix4[]) {
 	const cell = 0.03, grid = new Map<string, number[]>(); V.forEach((v, i) => { const k = `${Math.floor(v.x / cell)},${Math.floor(v.y / cell)},${Math.floor(v.z / cell)}`; if (!grid.has(k)) grid.set(k, []); grid.get(k)!.push(i); });
 	return (q: Vector3, js: Set<number>) => { let b = -1, d = 1; const X = Math.floor(q.x / cell), Y = Math.floor(q.y / cell), Z = Math.floor(q.z / cell); for (let r = 1; r < 4 && b < 0; r++) for (let x = -r; x <= r; x++) for (let y = -r; y <= r; y++) for (let z = -r; z <= r; z++) for (const i of grid.get(`${X + x},${Y + y},${Z + z}`) ?? []) { if (!js.has(top[i])) continue; const e = V[i].distanceTo(q); if (e < d) { d = e; b = i; } } return b < 0 ? null : { e: a.subVectors(q, V[b]).dot(W[b]), n: W[b] }; };
 }
-const jid = (n: string) => JOINTS.findIndex((j) => j.name === n || j.name === `${n}.L`), pointsOf = (def: (typeof FLESH)[number]) => def.rows.map((r) => r.split(',').map((x) => { const [n, ...p] = x.trim().split(' '); return { j: jid(n), p: new Vector3(...(n === 'head' ? headFit([+p[0], +p[1], +p[2]]) : [+p[0], +p[1], +p[2]])) }; })), areas = FLESH.map((def) => near(pointsOf(def).flat().map((x) => x.j)));
+const jid = (n: string) => JOINTS.findIndex((j) => j.name === n || j.name === `${n}.L`), pointsOf = (def: (typeof FLESH)[number]) => def.rows.map((r) => r.split(',').map((x) => { const [n, ...p] = x.trim().split(' '); return { j: jid(n), p: new Vector3(...placed(n, [+p[0], +p[1], +p[2]])) }; })), areas = FLESH.map((def) => near(pointsOf(def).flat().map((x) => x.j)));
 /** Các điểm trên mặt ngoài của từng cơ */
 function* surface(D: Float32Array, M: Matrix4[]) {
 	let row = 0;
