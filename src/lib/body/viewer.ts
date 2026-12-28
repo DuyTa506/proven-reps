@@ -8,7 +8,7 @@ import { buildGear, type Gear } from './gear.ts';
 import { place } from './place.ts';
 import type { Kit } from './kit.ts';
 import { reach } from './drag.ts';
-import { Body, type Sex } from './body.ts';
+import { Body, LOOK, type Sex } from './body.ts';
 import FIT from './own/fit.json';
 import { boneSid, STRUCTURES } from './structures.ts';
 
@@ -54,7 +54,7 @@ void main(){
 
 // Cơ và xương tô khối tròn như hình giải phẫu; cơ đang làm việc đỏ rực, cơ nghỉ hồng nhạt.
 const frag = /* glsl */ `
-uniform float uPick, uPx; uniform vec3 uInk, uPaper, uRed, uOchre, uMuscle;
+uniform float uPick, uPx; uniform vec3 uInk, uPaper, uRed, uOchre, uMuscle, uSun, uDark, uFill; uniform float uGloss, uRim, uRimK;
 varying vec3 vN; varying vec3 vV; varying vec3 vInk; varying float vAo; flat varying vec4 vSt; flat varying float vSid;
 void main(){
   if (uPick > .5) { gl_FragColor = vec4(floor(vSid / 256.) / 255., mod(vSid, 256.) / 255., 1., 1.); return; }
@@ -69,15 +69,15 @@ void main(){
   float ao = smoothstep(.12, .95, vAo), rim = abs(dot(n, v)), act = vSt.r, tendon = vInk.z * (1. - bone);
   // Sợi cơ: vân mảnh dọc thớ, tự nhạt đi khi nhìn xa để không rối mắt
   float c = vInk.x / .0016, f = fwidth(c), grain = (sin(c * 6.283 + sin(vInk.y * 90.) * .7) * .6 + sin(c * 2.4 + 1.7) * .4) * smoothstep(.9, .2, f) * (1. - bone);
-  vec3 L = normalize(vec3(-.45, .7, .65)), col = mix(mix(uMuscle, vec3(.93, .88, .8), tendon * .88), vec3(.93, .9, .8), bone);
+  vec3 L = normalize(uSun), col = mix(mix(uMuscle, vec3(.93, .88, .8), tendon * .88), vec3(.93, .9, .8), bone);
   col = mix(col, mix(uRed, uOchre, step(.5, vSt.a)), (act <= .01 ? 0. : mix(.35, 1., act)) * (1. - tendon * .7));
   if (vSt.b > .5) col = mix(col, uOchre, bone > .5 ? 1. : .25);
   // Đổ bóng tròn khối: sáng chính từ trên trái, sáng hắt lạnh bên phải, rãnh giữa các bó tối hẳn
   float key = dot(n, L), wrap = smoothstep(-.45, 1., key), side = max(dot(n, normalize(vec3(.8, .1, .3))), 0.);
-  col *= mix(vec3(.36, .27, .29), vec3(1.12, 1.09, 1.04), wrap) + side * vec3(.1, .12, .16);
+  col *= mix(uDark, vec3(1.1, 1.08, 1.04), wrap) + side * uFill;
   col *= mix(vec3(.42, .3, .3), vec3(1.), ao) * (1. + grain * .09);
-  col *= mix(.62, 1., smoothstep(.0, .5, rim));
-  float gloss = max(dot(n, normalize(L + v)), 0.); col += (pow(gloss, 22.) * mix(.2, .12, bone) + pow(gloss, 90.) * .12 * (1. - bone)) * ao * (1. + grain * .5);
+  col *= mix(vec3(1.), mix(uInk, vec3(1.), smoothstep(0., uRim * 1.3, rim)), uRimK * .6);
+  float gloss = max(dot(n, normalize(L + v)), 0.); col += uGloss * (pow(gloss, 22.) * mix(.2, .12, bone) + pow(gloss, 90.) * .12 * (1. - bone)) * ao * (1. + grain * .5);
   if (vSt.b > .5) col = mix(col, uInk, smoothstep(.5, .36, rim));
   gl_FragColor = vec4(col, 1.);
 }`;
@@ -140,7 +140,7 @@ export class Viewer {
 	private last = 0;
 	private dirty = true;
 	private tween: { p0: THREE.Vector3; p1: THREE.Vector3; t0: THREE.Vector3; t1: THREE.Vector3; k: number } | null = null;
-	private view = { center: new THREE.Vector3(0, 0.87, 0), h: 1.85, w: 0.9, yaw: 18, top: false };
+	private view = { center: new THREE.Vector3(0, 0.87, 0), h: 1.85, w: 0.9, yaw: 18, top: false, whole: true };
 	private reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	/** Đang bị ẩn: không vẽ để đỡ tốn pin */
 	idle = false;
@@ -150,13 +150,13 @@ export class Viewer {
 	onframe?: (effort: number, progress: number) => void;
 
 	constructor(private host: HTMLElement) {
-		this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+		this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, stencil: true });
 		this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 		this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // màu mực khai báo thẳng theo sRGB
 		host.append(this.renderer.domElement);
 		const col = (h: string) => new THREE.Color().setStyle(h, THREE.LinearSRGBColorSpace);
 		this.state.needsUpdate = true;
-		this.uni = { uState: { value: this.state }, uN: { value: N }, uPick: { value: 0 }, uPx: { value: 0.001 }, uBones: { value: this.world }, uInk: { value: col(INK) }, uPaper: { value: col(PAPER) }, uRed: { value: col('#d5301f') }, uOchre: { value: col('#e2a11b') }, uMuscle: { value: col('#b7c4b4') } };
+		this.uni = { ...LOOK, uState: { value: this.state }, uN: { value: N }, uPick: { value: 0 }, uPx: { value: 0.001 }, uBones: { value: this.world }, uInk: { value: col(INK) }, uPaper: { value: col(PAPER) }, uRed: { value: col('#d5301f') }, uOchre: { value: col('#e2a11b') }, uMuscle: { value: col('#b98a80') } };
 		this.controls = new OrbitControls(this.camera, this.renderer.domElement);
 		this.controls.enableDamping = true;
 		this.controls.minDistance = 0.25;
@@ -169,7 +169,20 @@ export class Viewer {
 		this.resize();
 		this.frame(true);
 		this.raf = requestAnimationFrame(this.loop);
+		// Trang chủ có thể tự chuyển trang trước khi hình dựng xong, nên đọc địa chỉ lúc mới mở
+		if ([location.href, performance.getEntriesByType('navigation')[0]?.name].some((u) => u && new URL(u).searchParams.has('debug'))) void this.debug();
 	}
+	/** Bảng chỉnh ánh sáng, chỉ tải khi mở trang với ?debug */
+	private async debug() {
+		const { GUI } = await import('three/addons/libs/lil-gui.module.min.js'); if (this.gone) return;
+		const g = (this.gui = new GUI({ title: 'Ánh sáng và nét mực' })), num = (k: 'uShadeK' | 'uGloss' | 'uRim' | 'uRimK' | 'uLine', name: string, max: number) => g.add(LOOK[k], 'value', 0, max, 0.01).name(name);
+		for (const [k, n] of [['x', 'Sáng từ trái, phải'], ['y', 'Sáng từ dưới, trên'], ['z', 'Sáng từ sau, trước']] as const) g.add(LOOK.uSun.value, k, -1, 1, 0.01).name(n);
+		g.addColor(LOOK.uShade, 'value').name('Vùng tối của da'); num('uShadeK', 'Độ đậm vùng tối da', 1); g.addColor(LOOK.uDark, 'value').name('Vùng tối của cơ'); g.addColor(LOOK.uFill, 'value').name('Sáng hắt');
+		num('uGloss', 'Độ bóng', 2); num('uRim', 'Bề rộng rìa sẫm', 1); num('uRimK', 'Độ đậm rìa', 1); num('uLine', 'Nét viền (px)', 5);
+		g.add({ log: () => console.log(JSON.stringify(Object.fromEntries(Object.entries(LOOK).map(([k, { value: v }]) => [k, typeof v === 'number' ? v : 'isColor' in v ? `#${v.getHexString(THREE.LinearSRGBColorSpace)}` : v.toArray()])))) }, 'log').name('In thông số ra console');
+		g.onChange(() => { this.dirty = true; });
+	}
+	private gui?: { destroy(): void };
 
 	private async file(url: string, onprogress?: (f: number) => void) {
 		const res = await fetch(url);
@@ -190,10 +203,10 @@ export class Viewer {
 		if (this.wanted === sex) return;
 		this.wanted = sex;
 		try {
-			const [buf, ...tex] = await Promise.all([this.file(`${root}body-${sex}.bin?v=${FIT.v}`), ...['skin', 'hair', 'face', 'relief'].map((n) => new THREE.TextureLoader().loadAsync(`${root}${n}-${sex}.webp?v=${FIT.v}`))]);
+			const [buf, relief] = await Promise.all([this.file(`${root}body-${sex}.bin?v=${FIT.v}`), new THREE.TextureLoader().loadAsync(`${root}relief-${sex}.webp?v=${FIT.v}`)]);
 			if (this.gone || this.wanted !== sex) return;
 			this.skin?.dispose();
-			this.skin = new Body(buf, tex as [THREE.Texture, THREE.Texture, THREE.Texture, THREE.Texture], this.inv, sex); this.scene.add(this.skin.group);
+			this.skin = new Body(buf, relief, this.inv, sex); this.scene.add(this.skin.group);
 			this.skinPosed = false; this.dirty = true;
 		} catch (e) { if (this.wanted === sex) this.wanted = undefined; throw e; }
 	}
@@ -254,9 +267,7 @@ export class Viewer {
 		this.state.needsUpdate = true;
 		const skin = this.layers.skin && !!this.skin && !only;
 		if (this.skin) { this.skin.group.visible = skin; this.skin.alone = !outer && !deep && !bone; }
-		this.uni.uMuscle.value = skin ? this.tone[1] : this.tone[0];
 	}
-	private tone = ['#b98a80', '#ab5a4e'].map((h) => new THREE.Color().setStyle(h, THREE.LinearSRGBColorSpace));
 
 	// ── Chuyển động ──
 	setMotion(m: Motion | null, gear: Gear = null, refit = true, kit: Kit | null = null) {
@@ -352,7 +363,8 @@ export class Viewer {
 		const size = box.getSize(v.clone());
 		const a = THREE.MathUtils.degToRad(yaw);
 		box.getCenter(this.view.center);
-		this.view.h = size.y + 0.22;
+		this.view.h = size.y / 0.83; // đầu và chân gần máy quay hơn tâm nên chừa thêm, đo trên hình ra đúng 85% chiều cao khung
+		this.view.whole = true;
 		this.view.w = Math.abs(size.x * Math.cos(a)) + Math.abs(size.z * Math.sin(a)) + 0.28;
 		this.view.yaw = yaw;
 		this.view.top = false;
@@ -372,7 +384,7 @@ export class Viewer {
 		const s0 = STRUCTURES[ids[0]];
 		// Cơ nằm sau trục thân thì nhìn từ sau
 		const cam = s0.def?.cam, back = s0.c[2] < -0.012;
-		this.view.center.copy(c);
+		this.view.center.copy(c); this.view.whole = false;
 		this.view.h = Math.max(tiny ? 0.2 : 0.75, r * 2.6);
 		this.view.w = Math.max(tiny ? 0.16 : 0.55, r * 2);
 		this.view.yaw = typeof cam === 'number' ? cam : back && !cam ? 158 : 22;
@@ -384,14 +396,14 @@ export class Viewer {
 	set inset(v: [number, number] | null) { if (String(v) === String(this._inset)) return; this._inset = v; if (this.motion) this.frame(); }
 	private frame(instant = false) {
 		const f = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)), a = THREE.MathUtils.degToRad(this.view.yaw);
-		const H = this.host.clientHeight, small = H < 560, [top, bottom] = this._inset ?? [0, 0], free = this._inset ? Math.max(0.3, (H - top - bottom) / H) : 1;
-		const d = this._inset ? Math.max(this.view.h / 2 / f / free, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * 1.02 + 0.1 : Math.max(this.view.h / 2 / f, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * (small ? 1.22 : 1.06) + (this.view.h < 0.5 ? 0.06 : 0.25);
+		const H = this.host.clientHeight, small = H < 560, [top, bottom] = this._inset ?? [0, 0], { whole } = this.view, free = this._inset ? Math.max(0.3, (H - top - bottom) / H) : 1;
+		const d = this._inset ? Math.max(this.view.h / 2 / f / free, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * (whole ? 1 : 1.02) + (whole ? 0 : 0.1) : whole ? Math.max(this.view.h / 2 / f, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * (small ? 1.28 : 1) : Math.max(this.view.h / 2 / f, this.view.w / 2 / f / Math.max(0.2, this.camera.aspect)) * (small ? 1.22 : 1.06) + (this.view.h < 0.5 ? 0.06 : 0.25);
 		// Bài đu xà, nhảy cao cần lùi xa hơn mức thường, nếu không máy quay bị chặn lại và hình trôi khỏi khung
 		this.controls.maxDistance = Math.max(9, d * 1.25);
-		// Nhìn thẳng từ trên xuống một phần nhỏ thì vạch sàn chỉ làm rối
+		// Nhìn thẳng từ trên xuống một phần nhỏ thì bóng sàn chỉ làm rối
 		this.ground.visible = !(this.view.top && !this.motion);
-		// Chừa chỗ cho thanh điều khiển ở mép dưới
-		const t1 = this.view.center.clone(), drop = d * f * (this._inset ? (bottom - top) / H : small ? 0.13 : 0.06);
+		// Chừa chỗ cho thanh điều khiển ở mép dưới; khung nhỏ thì 85% tính trên phần không bị thanh che
+		const t1 = this.view.center.clone(), drop = d * f * (this._inset ? (bottom - top) / H : whole ? (small ? 0.24 : 0) : small ? 0.13 : 0.06);
 		if (this.view.top) t1.add(new THREE.Vector3(Math.sin(a) * drop, 0, Math.cos(a) * drop)); else t1.y -= drop;
 		const p1 = t1.clone().add(this.view.top ? new THREE.Vector3(Math.sin(a) * d * 0.09, d, Math.cos(a) * d * 0.09) : new THREE.Vector3(Math.sin(a) * d, d * (this.motion ? 0.1 : 0.035), Math.cos(a) * d));
 		if (instant || this.reduced) { this.camera.position.copy(p1); this.controls.target.copy(t1); this.controls.update(); this.dirty = true; }
@@ -440,17 +452,39 @@ export class Viewer {
 		this.updateProps = buildGear({ s: this.skel, P: this.props, m, piece: (g, f) => this.piece(g, f), at: (i) => this.place(m.frames[i].p, m.anchor, m.y) }, gear, kit);
 	}
 
+	/** Bóng tiếp xúc: mỗi phần thân gần sàn in một vệt elip mềm, càng nhấc cao càng loãng và rộng ra */
+	private shade = Array.from({ length: 9 }, () => ({ a: new THREE.Vector4(), r: new THREE.Vector2() }));
 	private floor() {
-		const m = new THREE.Mesh(new THREE.CircleGeometry(1.15, 64), new THREE.ShaderMaterial({
-			transparent: true, depthWrite: false,
-			uniforms: { uInk: { value: new THREE.Color().setStyle(INK, THREE.LinearSRGBColorSpace) } },
-			vertexShader: 'varying vec2 p; void main(){ p = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-			fragmentShader: 'uniform vec3 uInk; varying vec2 p; void main(){ float r = length(p) / 1.15; float c = p.y * 34.; float f = fwidth(c); float w = .62 * (1. - smoothstep(.1, 1., r)); float d = abs(fract(c) - .5) * 2.; float a = smoothstep(w + f, w - f, d); a = mix(a, w, smoothstep(.4, .9, f)); gl_FragColor = vec4(uInk, a * .6); }'
+		const m = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.ShaderMaterial({
+			transparent: true, depthWrite: false, defines: { BLOBS: this.shade.length },
+			uniforms: { uInk: this.uni.uInk, uA: { value: this.shade.map((b) => b.a) }, uR: { value: this.shade.map((b) => b.r) } },
+			vertexShader: 'varying vec2 p; void main(){ vec4 w = modelMatrix * vec4(position, 1.); p = w.xz; gl_Position = projectionMatrix * viewMatrix * w; }',
+			fragmentShader: `uniform vec3 uInk; uniform vec4 uA[BLOBS]; uniform vec2 uR[BLOBS]; varying vec2 p;
+void main(){
+  float keep = 1.;
+  for (int i = 0; i < BLOBS; i++) {
+    vec2 a = uA[i].xy, d = uA[i].zw - a; float L = length(d); vec2 u = L > 1e-4 ? d / L : vec2(1., 0.), q = p - a - d * .5;
+    float e = length(vec2(dot(q, u) / (L * .5 + uR[i].x), dot(q, vec2(-u.y, u.x)) / uR[i].x)); // elip dài theo phần thân
+    keep *= 1. - uR[i].y * pow(max(1. - e * e, 0.), 1.6);
+  }
+  gl_FragColor = vec4(uInk, 1. - keep);
+}`
 		}));
 		m.rotation.x = -Math.PI / 2;
 		m.position.y = -0.002;
-		m.renderOrder = -1;
+		m.renderOrder = -2;
 		return m;
+	}
+	private castShade() {
+		const at = (n: string) => this.skel.bones[JOINTS.findIndex((j) => j.name === n)].getWorldPosition(new THREE.Vector3());
+		const feet = (['L', 'R'] as const).map((s) => solePoints(this.skel, s)), blob = (i: number, a: THREE.Vector3, b: THREE.Vector3, r: number, ink: number, fade: number) => {
+			const h = Math.max(0, Math.min(a.y, b.y)), k = Math.exp(-h / fade); this.shade[i].a.set(a.x, a.z, b.x, b.z); this.shade[i].r.set(r * (1 + h * 0.8), ink * k);
+		};
+		feet.forEach((f, i) => { blob(i, f[0], f[2], 0.075, 0.62, 0.09); blob(i + 2, at(i ? 'tibia.R' : 'tibia.L'), f[0], 0.1, 0.4, 0.09); const p = palm(this.skel, i ? 'R' : 'L'); blob(i + 4, p, p, 0.09, 0.5, 0.08); });
+		blob(6, at('pelvis'), at('thorax'), 0.2, 0.4, 0.3);
+		// Quầng rộng rất nhạt gom cả người lại trên mặt sàn
+		const L = feet[0][1], R = feet[1][1], low = Math.min(...feet.flat().map((p) => p.y)); blob(7, L.clone().setY(low), R.clone().setY(low), 0.26, 0.2, 0.9);
+		blob(8, at('head'), at('neck1'), 0.12, 0.35, 0.2);
 	}
 
 	private resize() {
@@ -498,6 +532,7 @@ export class Viewer {
 			this.world.forEach((m, i) => m.multiplyMatrices(this.skel.bones[i].matrixWorld, this.inv[i]));
 			for (let i = 0; i < N; i++) this.pull[i] = this.stretch ? 0 : this.base[i] * this.effort;
 			this.fibres.update(this.world, this.pull);
+			this.castShade();
 			this.skinPosed = false;
 		}
 		if (this.skin?.group.visible && !this.skinPosed) { this.skinPosed = true; this.skin.pose(this.world); }
@@ -505,6 +540,7 @@ export class Viewer {
 	}
 	dispose() {
 		this.gone = true;
+		this.gui?.destroy();
 		this.skin?.dispose();
 		cancelAnimationFrame(this.raf);
 		this.ro.disconnect();
