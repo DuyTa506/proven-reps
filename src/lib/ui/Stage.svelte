@@ -9,7 +9,7 @@
 	import { activation, muscleOf, nameOf, PARTS, partsOf, type Load } from '#lib/data/muscles.ts';
 	import { stage } from '#lib/stage.svelte.ts';
 
-	let { asleep = false }: { asleep?: boolean } = $props();
+	let { asleep = false, compact = false }: { asleep?: boolean; compact?: boolean } = $props();
 	let host: HTMLElement;
 	let viewer = $state.raw<Viewer>();
 	let progress = $state(0);
@@ -30,6 +30,7 @@
 	});
 	let barH = $state(0), narrow = $state(false);
 	$effect(() => { const q = matchMedia('(max-width: 860px)'), f = () => (narrow = q.matches); f(); q.addEventListener('change', f); return () => q.removeEventListener('change', f); });
+	const mini = $derived(compact && narrow && stage.mini);
 	const go = (at: number) => { stage.playing = false; viewer?.stepTo(at, () => {}); };
 	const loadList = $derived<Load[]>(scene.kind === 'map' ? [] : scene.loads);
 	const picked = $derived(stage.picked >= 0 ? { ...nameOf(stage.picked), muscle: muscleOf(stage.picked) } : null);
@@ -61,8 +62,14 @@
 	});
 
 	$effect(() => { if (viewer) viewer.idle = asleep; });
+	$effect(() => {
+		if (!viewer) return;
+		viewer.controls.enabled = !mini;
+		// Trong hình thu nhỏ, kéo trên hình phải cuộn được trang; OrbitControls đặt touch-action: none lên canvas con
+		viewer.renderer.domElement.style.touchAction = mini ? 'pan-y' : 'none';
+	});
 	// Hình phải nằm lọt giữa hàng nút trên và cụm nút dưới. Luôn chừa sẵn chỗ cho dòng chữ hiện lúc dừng.
-	$effect(() => { if (viewer) viewer.inset = motion && barH ? [narrow ? 48 : 62, untrack(() => barH + (stage.playing && steps.length ? 30 : 0)) + 2] : null; });
+	$effect(() => { if (viewer) viewer.inset = !mini && motion && barH ? [narrow ? 48 : 62, untrack(() => barH + (stage.playing && steps.length ? 30 : 0)) + 2] : null; });
 	$effect(() => { viewer?.setLayers({ ...stage.layers }); });
 	$effect(() => { if (viewer) viewer.only = stage.alone; });
 	$effect(() => { if (viewer) { viewer.playing = stage.playing; viewer.speed = stage.speed; } });
@@ -94,6 +101,7 @@
 	const release = (e: PointerEvent) => {
 		down.n = Math.max(0, down.n - 1);
 		if (!viewer || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
+		if (mini) { stage.mini = false; return; }
 		const sid = viewer.pick(e.clientX, e.clientY), m = sid >= 0 ? muscleOf(sid) : null;
 		if (scene.kind === 'map' && m) { stage.picked = -1; goto(resolve('/co/[id]', { id: m.id })); }
 		else stage.picked = sid;
@@ -110,7 +118,7 @@
 
 {#snippet lone()}<button class="lone" aria-pressed={stage.alone} onclick={() => (stage.alone = !stage.alone)}>Tách riêng</button>{/snippet}
 
-<section class="stage" aria-label="Mô hình 3D cơ xương">
+<section class={["stage", { mini }]} aria-label="Mô hình 3D cơ xương">
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class={["canvas", { hit: hover.sid >= 0 }]} bind:this={host} onpointerdown={press} onpointerup={release} onpointermove={move} onpointercancel={() => (down.n = 0)} onpointerleave={() => (hover.sid = -1)}></div>
 
@@ -121,50 +129,59 @@
 		</div>
 	{/if}
 
-	{#if hover.sid >= 0}{const n = $derived(nameOf(hover.sid))}<div class="tip" style:left="{hover.x}px" style:top="{hover.y}px">{n.vi}<span lang="en">{n.en}</span></div>{/if}
-
-	<div class={["views", { film: !!motion }]}>
-		<button class="z" onclick={() => viewer?.zoom(0.75)} aria-label="Phóng to">+</button>
-		<button class="z" onclick={() => viewer?.zoom(1.33)} aria-label="Thu nhỏ">−</button>
-		{#if motion}{#each angles as a (a.vi)}<button onclick={() => viewer?.look(a.yaw, a.top)}>{a.vi}</button>{/each}
-		{:else}<button onclick={() => viewer?.turn(90)}>Xoay 90°</button>{/if}
-		<button class="z" onclick={() => viewer?.fit()}>Toàn thân</button>
-		{#if focus}{@render lone()}{/if}
-	</div>
-
-	{#if picked}
-		<div class="picked" aria-live="polite">
-			<div><strong>{picked.vi}</strong><span lang="en">{picked.en}</span>{#if role}<span>{role}</span>{/if}</div>
-			{#if picked.muscle}<a href={resolve('/co/[id]', { id: picked.muscle.id })}>Xem cơ này</a>{/if}
-			{@render lone()}
-			<button class="x" onclick={() => { stage.picked = -1; stage.alone = false; }} aria-label="Bỏ chọn">×</button>
-		</div>
+	{#if mini}
+		<button class="fold" onclick={() => { stage.mini = false; }}>Xem to</button>
 	{/if}
 
-	<div class={["bar", { film: !!motion }]} bind:clientHeight={barH}>
-		{#if motion}
-			{#if steps.length}
-				{#if !stage.playing}<p class={["doing", { brief: !doing }]}><span>{doing || steps[step]?.vi}</span></p>{/if}
-				<div class="steps" role="group" aria-label="Dừng ở từng bước">{#each steps as s, i (s.vi)}<button aria-pressed={i === step} aria-label="{i + 1}. {s.vi}" onclick={() => go(s.at)}><b>{i + 1}</b>{#if !s.vi.startsWith('Nhịp')}<span>{s.vi}</span>{/if}</button>{/each}</div>
-			{/if}
-			<div class="play">
-				<button class="solid" onclick={() => (stage.playing = !stage.playing)}>{stage.playing ? 'Dừng' : 'Chạy'}</button>
-				<input type="range" min="0" max="1" step="0.005" value={stage.progress} aria-label="Vị trí trong động tác" oninput={(e) => { stage.playing = false; viewer?.seek(+e.currentTarget.value); }} />
-				<button onclick={() => (stage.speed = stage.speed === 1 ? 0.5 : stage.speed === 0.5 ? 0.25 : 1)} aria-label="Tốc độ {stage.speed} lần">{stage.speed}×</button>
+	{#if !mini}
+		{#if hover.sid >= 0}{const n = $derived(nameOf(hover.sid))}<div class="tip" style:left="{hover.x}px" style:top="{hover.y}px">{n.vi}<span lang="en">{n.en}</span></div>{/if}
+
+		<div class={["views", { film: !!motion, compact: compact && narrow }]}>
+			<button class="z" onclick={() => viewer?.zoom(0.75)} aria-label="Phóng to">+</button>
+			<button class="z" onclick={() => viewer?.zoom(1.33)} aria-label="Thu nhỏ">−</button>
+			{#if motion}{#each angles as a (a.vi)}<button onclick={() => viewer?.look(a.yaw, a.top)}>{a.vi}</button>{/each}
+			{:else}<button onclick={() => viewer?.turn(90)}>Xoay 90°</button>{/if}
+			<button class="z" onclick={() => viewer?.fit()}>Toàn thân</button>
+			{#if focus}{@render lone()}{/if}
+			{#if compact && narrow}<button class="shrink" onclick={() => { stage.mini = true; stage.picked = -1; }}>Thu nhỏ</button>{/if}
+		</div>
+
+		{#if picked}
+			<div class="picked" aria-live="polite">
+				<div><strong>{picked.vi}</strong><span lang="en">{picked.en}</span>{#if role}<span>{role}</span>{/if}</div>
+				{#if picked.muscle}<a href={resolve('/co/[id]', { id: picked.muscle.id })}>Xem cơ này</a>{/if}
+				{@render lone()}
+				<button class="x" onclick={() => { stage.picked = -1; stage.alone = false; }} aria-label="Bỏ chọn">×</button>
 			</div>
 		{/if}
-		<div class="layers">
-			{#each layers as [k, label] (k)}<label><input type="checkbox" bind:checked={stage.layers[k]} />{label}</label>{/each}
-			{#if scene.kind !== 'map'}
-				<span class="key">{#if scene.kind === 'motion' && scene.stretch}<i class="o"></i>Đang giãn{:else if scene.kind === 'groups' && scene.rest}<i></i>Cần nghỉ <i class="s"></i>Sắp hồi phục{:else}<i></i>Cơ chính <i class="s"></i>Cơ phụ{/if}</span>
+
+		<div class={["bar", { film: !!motion }]} bind:clientHeight={barH}>
+			{#if motion}
+				{#if steps.length}
+					{#if !stage.playing}<p class={["doing", { brief: !doing }]}><span>{doing || steps[step]?.vi}</span></p>{/if}
+					<div class="steps" role="group" aria-label="Dừng ở từng bước">{#each steps as s, i (s.vi)}<button aria-pressed={i === step} aria-label="{i + 1}. {s.vi}" onclick={() => go(s.at)}><b>{i + 1}</b>{#if !s.vi.startsWith('Nhịp')}<span>{s.vi}</span>{/if}</button>{/each}</div>
+				{/if}
+				<div class="play">
+					<button class="solid" onclick={() => (stage.playing = !stage.playing)}>{stage.playing ? 'Dừng' : 'Chạy'}</button>
+					<input type="range" min="0" max="1" step="0.005" value={stage.progress} aria-label="Vị trí trong động tác" oninput={(e) => { stage.playing = false; viewer?.seek(+e.currentTarget.value); }} />
+					<button onclick={() => (stage.speed = stage.speed === 1 ? 0.5 : stage.speed === 0.5 ? 0.25 : 1)} aria-label="Tốc độ {stage.speed} lần">{stage.speed}×</button>
+				</div>
 			{/if}
+			<div class="layers">
+				{#each layers as [k, label] (k)}<label><input type="checkbox" bind:checked={stage.layers[k]} />{label}</label>{/each}
+				{#if scene.kind !== 'map'}
+					<span class="key">{#if scene.kind === 'motion' && scene.stretch}<i class="o"></i>Đang giãn{:else if scene.kind === 'groups' && scene.rest}<i></i>Cần nghỉ <i class="s"></i>Sắp hồi phục{:else}<i></i>Cơ chính <i class="s"></i>Cơ phụ{/if}</span>
+				{/if}
+			</div>
 		</div>
-	</div>
+	{/if}
 </section>
 
 <style>
 	.stage { position: relative; background: var(--stock); overflow: hidden; height: 100%; }
 	.canvas { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+	.stage.mini .canvas { touch-action: pan-y; cursor: pointer; }
+	.fold { position: absolute; z-index: 2; top: .6rem; right: .6rem; min-height: 2.75rem; padding: .2rem .55rem; background: var(--paper); }
 	.canvas.hit { cursor: pointer; }
 	.canvas:active { cursor: grabbing; }
 	.canvas :global(canvas) { display: block; }
@@ -204,6 +221,8 @@
 		.views button { padding: .2rem .5rem; }
 		/* Đang diễn bài: chụm ngón để phóng, nên chỉ giữ một hàng góc nhìn */
 		.views.film { flex-direction: row; left: .6rem; }
+		.views.film.compact button { font-size: clamp(.82rem, 3.4vw, .95rem); padding-inline: .1rem; }
+		.views.film .shrink { min-height: 2.75rem; }
 		.film .z { display: none; }
 		.views.film button { flex: 1; padding-inline: .2rem; }
 		.film ~ .picked { top: auto; bottom: 7.6rem; z-index: 1; right: .6rem; max-width: none; flex-wrap: wrap; gap: .1rem .5rem; padding: .3rem .3rem .4rem .6rem; line-height: 1.25; }
