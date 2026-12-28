@@ -11,6 +11,7 @@
 	"scripts": {
 		"build:figure": "node scripts/build-figure.ts",
 		"build:exercises": "node scripts/build-exercises.mjs",
+		"build:mistakes": "node scripts/build-mistakes.mjs",
 		"build:foods": "node scripts/build-foods.mjs",
 		"test": "vitest run",
 		"dev": "vite dev",

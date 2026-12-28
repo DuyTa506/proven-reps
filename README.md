@@ -48,6 +48,7 @@ Bản desktop: `cd desktop && npm install && npm run linux` hoặc `npm run wind
 - `src/lib/body/motions.ts`: các mẫu chuyển động. Thêm mẫu mới bằng `rep('ten', 'Tên', tưThếĐầu, tưThếCuối, tuỳChọn)`.
 - `src/lib/data/joints.ts`, `muscles.ts`: bảng khớp, cơ chính, cơ phụ, chỗ bám.
 - `scripts/build-exercises.mjs`: ghép free-exercise-db với `data/exercises.vi.json`. Muốn đổi mẫu chuyển động của một bài, thêm vào `data/motion-fixes.json`.
+- `data/mistakes.json`: lỗi hay gặp của 20 bài (nút Đúng, Sai). Sửa xong chạy `npm run build:mistakes`.
 
 - `src/lib/data/profile.ts`: 10 câu hỏi lúc mở app và cách chọn ngày tập.
 - `src/lib/data/program.ts`: xếp lịch tuần, dời buổi lỡ, bản 15 phút, gợi ý mức tạ. `staples.ts` là danh sách bài nền được ưu tiên.

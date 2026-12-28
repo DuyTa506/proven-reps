@@ -3,7 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { Viewer } from '#lib/body/viewer.ts';
-	import { motionOf, played } from '#lib/body/moves.ts';
+	import { mistakesOf, played, wrongPlayed } from '#lib/body/moves.ts';
 	import { anglesOf, stepAt, stepsOf } from '#lib/body/steps.ts';
 	import { jointMoves } from '#lib/data/analysis.ts';
 	import { activation, muscleOf, nameOf, PARTS, partsOf, type Load } from '#lib/data/muscles.ts';
@@ -20,7 +20,9 @@
 	let coarse = false;
 
 	const scene = $derived(stage.scene);
-	const motion = $derived(scene.kind === 'motion' ? motionOf(scene.exercise) : null);
+	const playedNow = $derived(scene.kind === 'motion' ? (scene.wrong !== undefined ? wrongPlayed(scene.exercise, scene.wrong) : played(scene.exercise)) : null);
+	const motion = $derived(playedNow?.motion ?? null);
+	const wrongMistake = $derived(scene.kind === 'motion' && scene.wrong !== undefined ? mistakesOf(scene.exercise)[scene.wrong] : null);
 	const steps = $derived(motion ? stepsOf(motion) : []), angles = $derived(motion ? anglesOf(motion) : []);
 	const step = $derived(stepAt(steps, stage.progress));
 	/** Khớp nào đang làm gì ở mốc này */
@@ -81,11 +83,24 @@
 	$effect(() => { viewer?.setActivation(oneSide(scene.kind === 'map' ? new Map((scene.focus ? partsOf(scene.focus) : []).map((p) => [p, 1])) : activation(scene.loads.map((l) => scene.kind === 'pose' ? { ...l, heads: undefined, level: l.level * scene.effort } : l))), scene.kind === 'motion' && scene.stretch); });
 	/** Chỉ một tay hay một chân làm việc thì không tô bên kia */
 	const oneSide = (m: Map<number, number>) => { const side = scene.kind === 'pose' ? scene.side : undefined; return side ? new Map([...m].filter(([p]) => STRUCTURES[p].s === 'M' || STRUCTURES[p].s === side)) : m; };
-	const motionKey = $derived(scene.kind === 'motion' ? scene.exercise.id : '');
+	let shown = '', shownViewer: Viewer | undefined;
 	$effect(() => {
 		if (!viewer) return;
-		if (motionKey && scene.kind === 'motion') { const { motion, gear, kit } = played(scene.exercise); viewer.setMotion(motion, gear, true, kit); }
-		else if (scene.kind === 'map' || scene.kind === 'groups') viewer.setMotion(null, null, scene.kind === 'map' ? !scene.focus : true);
+		if (scene.kind === 'motion') {
+			const key = `${scene.exercise.id}:${scene.wrong ?? ''}`;
+			if (key === shown && viewer === shownViewer) return;
+			const prev = shown, v0 = shownViewer;
+			shown = key; shownViewer = viewer;
+			const own = scene.wrong !== undefined ? mistakesOf(scene.exercise)[scene.wrong] : null;
+			const same = !!v0 && prev.startsWith(`${scene.exercise.id}:`);
+			const prevCam = same && scene.wrong === undefined ? mistakesOf(scene.exercise)[Number(prev.slice(prev.indexOf(':') + 1))]?.cam : undefined;
+			const refit = !same || own?.cam !== undefined || prevCam !== undefined;
+			const { motion: m, gear, kit } = playedNow!;
+			viewer.setMotion(m, gear, refit, kit);
+		} else {
+			shown = ''; shownViewer = undefined;
+			if (scene.kind === 'map' || scene.kind === 'groups') viewer.setMotion(null, null, scene.kind === 'map' ? !scene.focus : true);
+		}
 	});
 	let poseKey = '';
 	$effect(() => {
@@ -176,6 +191,7 @@
 		{/if}
 
 		<div class={["bar", { film: !!motion }]} bind:clientHeight={barH}>
+			{#if wrongMistake}<p class="wrong">Sai: {wrongMistake.vi}</p>{/if}
 			{#if motion}
 				{#if steps.length}
 					{#if !stage.playing}<p class={["doing", { brief: !doing }]}><span>{doing || steps[step]?.vi}</span></p>{/if}
@@ -226,6 +242,7 @@
 	.steps button { flex: 1; min-width: 0; min-height: 2.75rem; padding: .2rem .3rem; display: flex; flex-wrap: wrap; gap: 0 .4rem; align-items: center; justify-content: center; line-height: 1.15; }
 	.steps b { font: 400 1.15rem/1 var(--slab); }
 	.steps button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+	.wrong { width: fit-content; max-width: 100%; color: var(--red-ink); background: var(--paper); border: 2px solid var(--red-ink); padding: .2rem .55rem; font-weight: 700; line-height: 1.25; }
 	.doing { font-weight: 600; pointer-events: none; }
 	.doing span { display: inline-block; max-width: 100%; background: var(--paper); padding: .25rem .6rem; }
 	.brief { display: none; }
@@ -267,6 +284,7 @@
 		.layers { gap: .2rem .6rem; font-size: .92rem; padding: 0 .3rem; margin-left: -.3rem; }
 		.layers label { gap: .25rem; white-space: nowrap; }
 		.film .layers { order: 5; }
+		.film .wrong { order: 0; flex: 1 0 100%; }
 		.film .doing { order: 0; flex: 1 0 100%; min-width: 0; }
 		.film .doing span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
 		.steps span, .steps + .play ~ .layers .key { display: none; }
